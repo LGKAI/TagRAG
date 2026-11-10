@@ -1,3 +1,63 @@
 # TagRAG
 
 Đồ án Xử lý ngôn ngữ tự nhiên
+
+Nghiên cứu, thực nghiệm và cài đặt lại (reproduce) mô hình **TagRAG** dựa trên bài báo khoa học:
+
+> **TagRAG: Tag-guided Hierarchical Knowledge Graph Retrieval-Augmented Generation**  
+> *Wenbiao Tao, Xinyuan Li, Yunshi Lan, Weining Qian (East China Normal University).*  
+> Công bố tại: **Findings of the Association for Computational Linguistics (ACL 2026)**, pages 6434–6456.  
+> Xếp hạng (Rank): **A\* (CORE Ranking) / Q1 (Scopus)**.
+
+---
+
+## 1. Tổng quan về Bài nghiên cứu TagRAG
+
+### 1.1 Bối cảnh & Vấn đề giải quyết
+* **Hạn chế của NaiveRAG (RAG truyền thống)**: Chỉ chia nhỏ văn bản thành các đoạn rời rạc (chunks) rồi tìm kiếm tương đồng vector. Cách này chỉ phù hợp với các câu hỏi tra cứu dữ kiện cục bộ (local facts), nhưng thất bại hoàn toàn trước các câu hỏi tổng hợp toàn cục (Query-Focused Summarization - QFS) trên toàn bộ kho tri thức.
+* **Hạn chế của GraphRAG (Microsoft)**: Trích xuất thực thể và dùng thuật toán gom cụm cộng đồng (Leiden). Mặc dù có tầm nhìn toàn cục nhưng GraphRAG cực kỳ **tốn kém tài nguyên**, **thời gian xây dựng lâu** (phụ thuộc vào các LLM khổng lồ như GPT-4o), và **không hỗ trợ cập nhật tăng dần** (thêm tài liệu mới là phải chạy phân cụm lại toàn bộ đồ thị từ đầu).
+
+### 1.2 TagRAG hoạt động như thế nào?
+TagRAG giải quyết triệt để hai bài toán trên bằng cách kết hợp hướng tiếp cận từ dưới lên (Bottom-up) và từ trên xuống (Top-down) qua 2 giai đoạn:
+
+1. **Giai đoạn 1: Xây dựng Đồ thị Tri thức Phân cấp (Construction)**
+   - **Trích xuất Nhãn Thực thể (Object Tags - $\mathcal{V}_o, \mathcal{E}_o$)**: Rút trích các từ khóa chuyên ngành cấp thấp và quan hệ giữa chúng từ các đoạn văn bản.
+   - **Tổ chức Chuỗi Nhãn Miền (Domain Tag Chains - $\mathcal{V}_d, \mathcal{E}_d$)**: Dựa vào một **Nhãn Miền Gốc** định trước ($\hat{v}$ - ví dụ: *Computer Science*), LLM trừu xuất các nhãn thực thể thành các chuỗi phân cấp nhiều tầng và hợp nhất thành một **Đồ thị có hướng không chu trình (DAG)**.
+   - **Hợp nhất Tri thức Tâm Miền (Knowledge Fusion)**: Đóng gói sẵn thông tin của chuỗi miền và các thực thể lân cận thành bản tóm tắt: $s = \text{LLM}(\text{Chain}(v_d), \text{Nei}(v_d))$ rồi lưu vào cơ sở dữ liệu vector.
+   - **Cập nhật Tri thức Tăng dần (Incremental Insertion)**: Khi bổ sung tài liệu mới, hệ thống chỉ cần gắn nhánh mới vào khung DAG sẵn có và tóm tắt lại các nút cục bộ bị ảnh hưởng, không cần dựng lại toàn bộ đồ thị.
+
+2. **Giai đoạn 2: Truy xuất & Sinh câu trả lời (Inference)**
+   - **Định vị Tâm Miền (Domain-centric Retrieval)**: Tìm kiếm vector để xác định top-$k$ nhãn miền sát nhất với câu hỏi.
+   - **Tích hợp Chuỗi Phân cấp (Chain Integration)**: Lần theo đồ thị DAG để lấy các nhãn cha/con trên chuỗi, giúp mô hình nắm bắt bức tranh toàn cảnh từ vĩ mô đến vi mô.
+   - **Sinh phản hồi Tổng hợp (Generation)**: Đưa các bản tóm tắt miền đã được tinh lọc vào LLM để sinh câu trả lời toàn diện, sâu sắc và đa dạng góc nhìn.
+
+---
+
+## 2. Cấu trúc Thư mục Dự án (Project Structure)
+
+Toàn bộ mã nguồn và tài liệu của đồ án được tổ chức theo cấu trúc sau:
+
+```text
+Project_TagRAG/
+├── data/                    # Chứa dữ liệu văn bản phục vụ nghiên cứu
+│   └── .gitkeep
+├── src/                     # Mã nguồn nòng cốt của mô hình TagRAG
+│   ├── __init__.py
+│   ├── config.py            # Cấu hình siêu tham số (chunk size, model, top-k)
+│   ├── build_graph.py       # Pha 1: Trích xuất Tag & xây dựng đồ thị DAG
+│   ├── retriever.py         # Pha 2: Tìm kiếm nhãn tâm miền & mở rộng chuỗi
+│   └── pipeline.py          # Nối toàn bộ luồng TagRAG và cập nhật tăng dần
+├── baselines/               # Mô hình cơ sở để làm thực nghiệm đối chứng
+│   └── naive_rag.py         # Cài đặt NaiveRAG (truy xuất vector đoạn văn bản truyền thống)
+├── evaluation/              # Bộ công cụ đánh giá thực nghiệm (LLM-as-a-Judge)
+│   └── .gitkeep
+├── notebooks/               # Jupyter Notebooks phục vụ EDA và thử nghiệm nhanh
+│   └── .gitkeep
+├── docs/                    # Tài liệu tham khảo và bài báo khoa học gốc
+│   ├── Paper TagRAG - 2026.pdf
+│   └── Tổng quan bài báo TagRAG.pdf
+├── .env.example             # Mẫu cấu hình API Key (OpenAI, Gemini, Ollama)
+├── .gitignore               # Bộ lọc chặn commit file rác, dữ liệu nặng và API key
+├── requirements.txt         # Danh sách các thư viện Python cần thiết
+└── README.md                # Tài liệu hướng dẫn và giới thiệu tổng quan đồ án
+```
