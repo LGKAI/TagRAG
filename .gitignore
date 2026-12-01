@@ -16,6 +16,7 @@ env/
 data/*
 !data/.gitkeep
 chroma_db/
+storage/
 *.db
 *.sqlite3
 
