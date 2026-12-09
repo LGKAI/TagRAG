@@ -1,0 +1,83 @@
+{
+  "config": {
+    "est_tokens_per_viet_word": 1.45,
+    "target_chunk_words": 820,
+    "target_overlap_words": 70
+  },
+  "books": {
+    "VPO_01": {
+      "title": "Hán Văn Tinh Túy (Lãng Nhân)",
+      "source_type": "VietOCR + layout_summary (375 pages)",
+      "raw_pages": 375,
+      "kept_pages": 374,
+      "raw_chars": 172916,
+      "clean_chars": 133039,
+      "raw_words": 36604,
+      "clean_words": 27756,
+      "dropped_lines": 450,
+      "cleaned_artifacts": 7,
+      "word_retention_pct": 75.83,
+      "num_docs": 24,
+      "num_chunks": 47,
+      "est_tokens_total": 42721,
+      "avg_chunk_words": 626.8
+    },
+    "VPO_02": {
+      "title": "Thể Loại Từ Việt Nam Thời Trung Đại (Phạm Văn Ánh)",
+      "source_type": "PDF embedded text layer (pages 6–544 / 645)",
+      "raw_pages": 539,
+      "kept_pages": 539,
+      "raw_chars": 546775,
+      "clean_chars": 528270,
+      "raw_words": 119570,
+      "clean_words": 116235,
+      "dropped_lines": 1114,
+      "cleaned_artifacts": 2171,
+      "word_retention_pct": 97.21,
+      "num_docs": 31,
+      "num_chunks": 173,
+      "est_tokens_total": 183976,
+      "avg_chunk_words": 733.4
+    },
+    "VPO_03": {
+      "title": "Thơ Văn Lý – Trần Tập II, Quyển Thượng (Nguyễn Huệ Chi chủ biên)",
+      "source_type": "VietOCR (795 pages) + page 25 clean text supplement",
+      "raw_pages": 796,
+      "kept_pages": 739,
+      "raw_chars": 1052033,
+      "clean_chars": 1037662,
+      "raw_words": 232814,
+      "clean_words": 228290,
+      "dropped_lines": 1426,
+      "cleaned_artifacts": 1507,
+      "word_retention_pct": 98.06,
+      "num_docs": 44,
+      "num_chunks": 323,
+      "est_tokens_total": 361948,
+      "avg_chunk_words": 772.8
+    }
+  },
+  "total": {
+    "num_books": 3,
+    "raw_pages": 1710,
+    "kept_pages": 1652,
+    "num_docs": 99,
+    "num_chunks": 543,
+    "raw_words": 388988,
+    "clean_words": 372281,
+    "word_retention_pct": 95.71,
+    "clean_chars": 1698971,
+    "est_tokens_total": 588645,
+    "avg_chunk_words": 747.6,
+    "avg_chunk_est_tokens": 1084.1,
+    "min_chunk_words": 77,
+    "max_chunk_words": 820,
+    "total_dropped_lines": 2990,
+    "total_cleaned_artifacts": 3685
+  },
+  "reference_baseline_ultradomain_mix": {
+    "num_docs": 61,
+    "num_chunks": 579,
+    "tokens": 619009
+  }
+}

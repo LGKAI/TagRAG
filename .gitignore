@@ -1,7 +1,12 @@
 # Python cache & compiled files
-__pycache__/
+**/__pycache__/
 *.py[cod]
 *$py.class
+*.egg-info/
+
+# OS
+.DS_Store
+Thumbs.db
 
 # Môi trường ảo (Virtual environments)
 venv/
@@ -15,10 +20,18 @@ env/
 # Dữ liệu lớn & Cơ sở dữ liệu vector sinh ra khi chạy
 data/*
 !data/.gitkeep
+!data/processed/
+!data/processed/**
+!data/eval/
+!data/eval/**
+artifacts/
+outputs/kaggle_*/
 chroma_db/
 storage/
 *.db
 *.sqlite3
+*.log
+*.zip
 
 # Cấu hình IDE & Jupyter Notebook
 .vscode/

@@ -1,0 +1,113 @@
+{
+  "mode": "incremental",
+  "model": "Qwen/Qwen3-4B",
+  "rounds": [
+    {
+      "round": "v1_vpo01",
+      "num_chunks_in_round": 47,
+      "elapsed_sec": 1178.502,
+      "llm_stats": {
+        "total_calls": 819,
+        "failed_calls": 0,
+        "prompt_tokens": 549771,
+        "completion_tokens": 194882,
+        "total_latency_sec": 14766.663858629016
+      },
+      "graph_counts": {
+        "Vo": 295,
+        "Eo": 269,
+        "Vd": 477,
+        "Ed": 500,
+        "Eod": 295,
+        "max_dag_depth": 3,
+        "is_valid_dag": true
+      },
+      "improvements": {
+        "ocr_merges_total": 11,
+        "cycles_prevented_total": 10
+      },
+      "fusion_counts": {
+        "new_domains_fused": 477,
+        "existing_domains_resummarized": 0,
+        "unchanged_domains_skipped": 0
+      },
+      "parse_quality": {
+        "parse_success_chunks": 47,
+        "parse_error_chunks": 0
+      },
+      "artifacts_dir": "artifacts/tagrag_v1"
+    },
+    {
+      "round": "v2_add_vpo02",
+      "num_chunks_in_round": 173,
+      "elapsed_sec": 3911.506,
+      "llm_stats": {
+        "total_calls": 2450,
+        "failed_calls": 0,
+        "prompt_tokens": 1752905,
+        "completion_tokens": 610386,
+        "total_latency_sec": 48172.200678316076
+      },
+      "graph_counts": {
+        "Vo": 1219,
+        "Eo": 1250,
+        "Vd": 1682,
+        "Ed": 1796,
+        "Eod": 1219,
+        "max_dag_depth": 3,
+        "is_valid_dag": true
+      },
+      "improvements": {
+        "ocr_merges_total": 82,
+        "cycles_prevented_total": 39
+      },
+      "fusion_counts": {
+        "new_domains_fused": 1205,
+        "existing_domains_resummarized": 74,
+        "unchanged_domains_skipped": 403
+      },
+      "parse_quality": {
+        "parse_success_chunks": 220,
+        "parse_error_chunks": 0
+      },
+      "artifacts_dir": "artifacts/tagrag_v2"
+    },
+    {
+      "round": "v3_add_vpo03",
+      "num_chunks_in_round": 323,
+      "elapsed_sec": 6999.766,
+      "llm_stats": {
+        "total_calls": 4157,
+        "failed_calls": 0,
+        "prompt_tokens": 3058636,
+        "completion_tokens": 1054284,
+        "total_latency_sec": 85208.51480117431
+      },
+      "graph_counts": {
+        "Vo": 2724,
+        "Eo": 3171,
+        "Vd": 3637,
+        "Ed": 3935,
+        "Eod": 2724,
+        "max_dag_depth": 3,
+        "is_valid_dag": true
+      },
+      "improvements": {
+        "ocr_merges_total": 287,
+        "cycles_prevented_total": 75
+      },
+      "fusion_counts": {
+        "new_domains_fused": 1955,
+        "existing_domains_resummarized": 187,
+        "unchanged_domains_skipped": 1495
+      },
+      "parse_quality": {
+        "parse_success_chunks": 543,
+        "parse_error_chunks": 0
+      },
+      "artifacts_dir": "artifacts/tagrag_v3"
+    }
+  ],
+  "total_elapsed_sec": 12089.774,
+  "total_llm_calls": 7426
+}

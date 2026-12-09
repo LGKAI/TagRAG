@@ -61,3 +61,21 @@ Project_TagRAG/
 ├── requirements.txt         # Danh sách các thư viện Python cần thiết
 └── README.md                # Tài liệu hướng dẫn và giới thiệu tổng quan đồ án
 ```
+
+---
+
+## 3. Pipeline Thực Nghiệm Đã Hoàn Thiện (Giai đoạn 1 — Khoa)
+
+- **Dữ liệu đã làm sạch (`data/processed/`)**: `src/preprocess_corpus.py` chuẩn hóa và tách **543 chunks** (99 docs, ~588K tokens) từ 3 bộ tư liệu Hán–Việt (`VPO_01`, `VPO_02`, `VPO_03`).
+- **Builder TagRAG tiếng Việt (`Qwen/Qwen3-4B` + `BAAI/bge-m3`)**:
+  - `config.json`: Cấu hình chung LLM / Embedding / DAG Root Domain (`"VĂN HỌC VÀ TƯ TƯỞNG HÁN–VIỆT TRUNG ĐẠI"`).
+  - `src/openai_llm_client.py`: Client OpenAI-compatible (hỗ trợ round-robin nhiều vLLM replica & `MockLLMClient`).
+  - `src/prompts_vi.py`: Bộ prompt tiếng Việt tinh chỉnh từ Appendix C.
+  - `src/tagrag_builder.py`: Trích xuất Object Tags, gộp biến thể OCR nhẹ, dựng DAG chống chu trình (Algorithm 1), Knowledge Fusion song song theo tầng và index `nano-vectordb`.
+  - `notebooks/01_kaggle_tagrag_build.ipynb`: Notebook chạy trên Kaggle `GPU T4 x2`.
+- **Kết quả Build 3 vòng tăng dần (`outputs/tagrag_build_metrics.json`)**:
+  - `v1_vpo01` (47 chunks): `Vo = 295`, `Vd = 477`, `Ed = 500`, `1,178.5s`
+  - `v2_add_vpo02` (+173, tổng 220): `Vo = 1,219`, `Vd = 1,682`, `Ed = 1,796`, `3,911.5s`
+  - `v3_add_vpo03` (+323, tổng 543): `Vo = 2,724`, `Vd = 3,637`, `Ed = 3,935`, `6,999.8s`
+  - Tổng cộng **12,089.77s (~3.36h)**, **7,426 LLM calls** (`0` failed calls, `0/543` parse errors, `287` OCR merges, `75` cycles prevented, `is_valid_dag = true`).
+  - *(Ghi chú: bộ snapshot nặng `artifacts/tagrag_v1..v3/` được ignore khỏi Git và chia sẻ qua file nén `tagrag_artifacts_v1_v3.zip` trên Drive).*
