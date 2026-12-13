@@ -8,7 +8,7 @@
     "max_tokens": 1024,
     "enable_thinking": false,
     "concurrency": 8,
-    "timeout_sec": 120,
+    "timeout_sec": 240,
     "max_retries": 4
   },
   "embedding": {
@@ -21,7 +21,7 @@
     "root_domain_name": "VĂN HỌC VÀ TƯ TƯỞNG HÁN–VIỆT TRUNG ĐẠI",
     "root_domain_description": "Kho tri thức văn học, sử học và tư tưởng Hán–Việt thời trung đại (Hán văn cổ điển, Thể loại Từ Việt Nam thời trung đại, Thơ văn Lý–Trần cùng tư tưởng Nho–Phật–Thiền và chú thích khảo chứng).",
     "top_k_domains": 3,
-    "max_context_tokens": 4096,
+    "max_context_tokens": 3200,
     "max_tags_per_chunk": 8
   },
   "paths": {

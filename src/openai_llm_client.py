@@ -43,6 +43,8 @@ def load_config(config_path: str | Path = "config.json") -> dict[str, Any]:
         llm_cfg["model"] = os.environ["LLM_MODEL"]
     if os.environ.get("LLM_CONCURRENCY"):
         llm_cfg["concurrency"] = int(os.environ["LLM_CONCURRENCY"])
+    if os.environ.get("LLM_TIMEOUT_SEC"):
+        llm_cfg["timeout_sec"] = float(os.environ["LLM_TIMEOUT_SEC"])
     return cfg
 
 
@@ -135,9 +137,16 @@ class OpenAICompatibleClient:
                     self._stats.completion_tokens += int(usage.get("completion_tokens", 0))
                 return strip_thinking_tags(content)
             except (urllib.error.HTTPError, urllib.error.URLError, TimeoutError, KeyError, json.JSONDecodeError) as exc:
-                last_err = exc
-                if isinstance(exc, urllib.error.HTTPError) and exc.code not in (429, 500, 502, 503, 504):
-                    break
+                if isinstance(exc, urllib.error.HTTPError):
+                    try:
+                        err_body = exc.read().decode("utf-8", errors="replace")[:500]
+                    except Exception:
+                        err_body = ""
+                    last_err = RuntimeError(f"HTTP {exc.code}: {err_body or exc.reason}")
+                    if exc.code not in (429, 500, 502, 503, 504):
+                        break
+                else:
+                    last_err = exc
                 if attempt < self.max_retries:
                     time.sleep(min(2.0 ** attempt, 16.0))
 

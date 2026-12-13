@@ -103,3 +103,28 @@ Hãy trả lời câu hỏi của người dùng bằng tiếng Việt một cá
 —Dữ liệu tri thức phân cấp—
 {context_data}
 """
+
+
+PROMPT_ZEROSHOT_QA = """—Vai trò—
+Bạn là trợ lý nghiên cứu văn học và tư tưởng Hán–Việt trung đại.
+
+—Mục tiêu—
+Hãy trả lời câu hỏi của người dùng bằng tiếng Việt một cách toàn diện, đa chiều, nêu tên tác phẩm, tác giả và khái niệm cụ thể nếu bạn biết chắc chắn. Tuyệt đối không bịa đặt trích dẫn nguyên văn, số liệu hoặc thông tin không chắc chắn. Trình bày câu trả lời có cấu trúc mục rõ ràng bằng Markdown.
+
+—Câu hỏi—
+{question}
+"""
+
+
+PROMPT_NAIVERAG_GENERATION = """—Vai trò—
+Bạn là trợ lý nghiên cứu văn học và tư tưởng Hán–Việt trung đại, trả lời câu hỏi dựa trên các đoạn trích văn bản được truy xuất bên dưới.
+
+—Mục tiêu—
+Hãy trả lời câu hỏi của người dùng bằng tiếng Việt một cách toàn diện, đa chiều, có dẫn chứng tên tác phẩm/tác giả/khái niệm cụ thể từ các đoạn trích bên dưới. Không tự suy diễn thông tin không có căn cứ trong dữ liệu cung cấp. Trình bày câu trả lời có cấu trúc mục rõ ràng bằng Markdown.
+
+—Câu hỏi—
+{question}
+
+—Các đoạn trích văn bản—
+{context_data}
+"""

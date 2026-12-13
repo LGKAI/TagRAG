@@ -1,0 +1,20 @@
+{
+  "method": "zeroshot",
+  "model": "Qwen/Qwen3-4B",
+  "num_questions": 84,
+  "max_tokens": 768,
+  "wall_elapsed_sec": 540.8917,
+  "latency_sec": {
+    "avg": 38.5838,
+    "median": 38.5942,
+    "p95": 38.9745
+  },
+  "avg_context_est_tokens": 0.0,
+  "llm_stats": {
+    "total_calls": 84,
+    "failed_calls": 0,
+    "prompt_tokens": 14830,
+    "completion_tokens": 64512,
+    "total_latency_sec": 3241.0328238139964
+  }
+}
