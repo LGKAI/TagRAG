@@ -97,9 +97,9 @@ Project1_TagRAG/
 
 Dữ liệu trên main đã đủ 8 phương pháp × 84 câu, gồm LightRAG. Kiểm tra cục bộ bằng `python src/evaluate.py --stage check` và `python -m unittest discover -s tests`.
 
-1. Tạo Kaggle Notebook và chọn **File → Import Notebook** để nhập [notebook 04](notebooks/04_kaggle_evaluation.ipynb). Bật **Internet** và **GPU T4 × 2**. Cell 1 tải repo công khai từ main và in commit được sử dụng.
-2. Để thử, đặt `LIMIT_QUESTIONS = 2` trong Cell 1 và chạy cả 5 cell. Lớp tự động vẫn chấm đủ Group B. Hai judge tạo 28 phiếu thử trong `stage4_pilot.zip`.
-3. Đặt lại `LIMIT_QUESTIONS = 0` và chọn **Save Version → Save & Run All**. Mỗi judge chấm 7 cặp × 84 câu theo hai thứ tự. Một phiếu gộp hai chiều, mỗi bên nhận 0,5 khi hai chiều chọn khác nhau. Kappa toàn bộ dùng ba nhãn A, B và hòa theo vai trò trong từng cặp.
+1. Tạo Kaggle Notebook và chọn **File → Import Notebook** để nhập [notebook 04](notebooks/04_kaggle_evaluation.ipynb). Bật **Internet**. Mặc định `CPU_ONLY = True` kiểm tra dữ liệu, ROUGE-L và KFR từ khóa, xuất `stage4_cpu_check.json`. Cell 1 tải repo công khai từ main và in commit được sử dụng.
+2. Để thử với model, chọn **GPU T4 × 2**, đặt `CPU_ONLY = False` và `LIMIT_QUESTIONS = 2` trong Cell 1 và chạy cả 5 cell. Lớp tự động vẫn chấm đủ Group B. Hai judge tạo 28 phiếu thử trong `stage4_pilot.zip`.
+3. Giữ `CPU_ONLY = False`, đặt `LIMIT_QUESTIONS = 0` và chọn **Save Version → Save & Run All**. Mỗi judge chấm 7 cặp × 84 câu theo hai thứ tự. Một phiếu gộp hai chiều, mỗi bên nhận 0,5 khi hai chiều chọn khác nhau. Kappa toàn bộ dùng ba nhãn A, B và hòa theo vai trò trong từng cặp.
 4. Tải `stage4_eval_outputs.zip` trong Output. Kiểm tra 14 file phiếu, mỗi file 84 dòng, cùng `eval_auto_metrics.json`, `eval_summary.json`, `eval_report.md` và `revision.txt`. Đối chiếu các ví dụ được đề xuất với văn bản gốc trước khi kết luận về lỗi OCR hoặc mất chi tiết.
 
 Khi bị gián đoạn, chạy lại trong cùng phiên. Để chuyển phiên, lưu các file `judge_*.jsonl` từ `/kaggle/working/stage4/full/` rồi gắn một bộ checkpoint đã giải nén làm Input. Mỗi bản ghi được kiểm tra với dữ liệu và model hiện tại. Các phiếu cũ thiếu mã kiểm tra sẽ được chấm lại. Khi server khởi động lỗi, xem log `/kaggle/working/vllm_*.log`.
