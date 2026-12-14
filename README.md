@@ -35,31 +35,44 @@ TagRAG giải quyết triệt để hai bài toán trên bằng cách kết hợ
 
 ## 2. Cấu trúc Thư mục Dự án (Project Structure)
 
-Toàn bộ mã nguồn và tài liệu của đồ án được tổ chức theo cấu trúc sau:
+Toàn bộ mã nguồn, dữ liệu, kết quả thực nghiệm và tài liệu của đồ án được tổ chức như sau:
 
 ```text
-Project_TagRAG/
-├── data/                    # Chứa dữ liệu văn bản phục vụ nghiên cứu
-│   └── .gitkeep
-├── src/                     # Mã nguồn nòng cốt của mô hình TagRAG
-│   ├── __init__.py
-│   ├── config.py            # Cấu hình siêu tham số (chunk size, model, top-k)
-│   ├── build_graph.py       # Pha 1: Trích xuất Tag & xây dựng đồ thị DAG
-│   ├── retriever.py         # Pha 2: Tìm kiếm nhãn tâm miền & mở rộng chuỗi
-│   └── pipeline.py          # Nối toàn bộ luồng TagRAG và cập nhật tăng dần
-├── baselines/               # Mô hình cơ sở để làm thực nghiệm đối chứng
-│   └── naive_rag.py         # Cài đặt NaiveRAG (truy xuất vector đoạn văn bản truyền thống)
-├── evaluation/              # Bộ công cụ đánh giá thực nghiệm (LLM-as-a-Judge)
-│   └── .gitkeep
-├── notebooks/               # Jupyter Notebooks phục vụ EDA và thử nghiệm nhanh
-│   └── .gitkeep
-├── docs/                    # Tài liệu tham khảo và bài báo khoa học gốc
-│   ├── Paper TagRAG - 2026.pdf
-│   └── Tổng quan bài báo TagRAG.pdf
-├── .env.example             # Mẫu cấu hình API Key (OpenAI, Gemini, Ollama)
-├── .gitignore               # Bộ lọc chặn commit file rác, dữ liệu nặng và API key
-├── requirements.txt         # Danh sách các thư viện Python cần thiết
-└── README.md                # Tài liệu hướng dẫn và giới thiệu tổng quan đồ án
+Project1_TagRAG/
+├── config.json                        # Cấu hình chung LLM (Qwen3-4B), Embedding (bge-m3) & Root Domain
+├── requirements.txt                   # Danh sách thư viện Python cho toàn pipeline
+├── data/
+│   ├── processed/                     # Ngữ liệu Vi-HanNom-RAG sau làm sạch (543 chunks, 99 docs)
+│   │   ├── corpus_chunks.jsonl
+│   │   ├── corpus_docs.jsonl
+│   │   ├── corpus_stats.json
+│   │   └── DATA_REPORT.md
+│   └── eval/                          # Bộ 84 câu hỏi đánh giá (60 Group A + 24 Group B, 99 key_facts)
+│       ├── questions.jsonl
+│       └── EVAL_DATASET_REPORT.md
+├── src/
+│   ├── openai_llm_client.py           # Client OpenAI-compatible (hỗ trợ đa replica vLLM & MockLLMClient)
+│   ├── prompts_vi.py                  # Bộ prompt tiếng Việt tinh chỉnh từ Appendix C bài báo TagRAG
+│   ├── preprocess_corpus.py           # Tiền xử lý & tách chunks cho 3 tác phẩm Hán–Việt (VPO_01..03)
+│   ├── tagrag_builder.py              # Pha 1: Trích xuất Object Tags, OCR-merge, DAG chống chu trình & Fusion
+│   ├── tagrag_infer.py                # Pha 2: Truy xuất miền, tích hợp chuỗi DAG & Ablation (w/o Chain, Fusion)
+│   ├── analyze_graph.py               # Phân tích cấu trúc DAG, Semantic Inheritance & kiểm toán OCR-merge
+│   ├── baseline_zeroshot.py           # Baseline 1: Zero-shot LLM
+│   ├── baseline_naiverag.py           # Baseline 2: NaiveRAG (Dense Retrieval)
+│   ├── baseline_lightrag.py           # Baseline 3: LightRAG (Graph-RAG nhẹ)
+│   ├── build_eval_dataset.py          # Sinh & kiểm chứng bộ câu hỏi đánh giá (84 câu)
+│   ├── build_efficiency_table.py      # Tổng hợp bảng so sánh Performance–Efficiency
+│   └── evaluate.py                    # GĐ 4: Đánh giá 3 lớp (ROUGE-L/BERTScore/KFR, LLM-as-a-Judge, Error Analysis)
+├── notebooks/
+│   ├── 01_kaggle_tagrag_build.ipynb         # Kaggle T4 x2: Build đồ thị TagRAG tăng dần v1 -> v3
+│   ├── 02_kaggle_stage2_experiments.ipynb   # Kaggle T4 x2: Inference, Ablation, Zero-shot & NaiveRAG
+│   ├── 03_kaggle_lightrag_baseline.ipynb    # Kaggle T4 x2: Chạy LightRAG baseline (hỗ trợ resume)
+│   └── 04_kaggle_evaluation.ipynb           # Kaggle T4 x2: Đánh giá Lớp 1 + 2 Open-Weights Judges + Tổng hợp
+├── outputs/                           # Kết quả suy luận (.jsonl), thống kê đồ thị, hiệu năng & báo cáo
+├── docs/                              # Bài báo gốc, hướng dẫn đề tài LM, kế hoạch phân công & bàn giao
+├── tests/
+│   └── test_evaluate_offline.py       # Unit test offline cho pipeline đánh giá GĐ 4
+└── README.md
 ```
 
 ---
