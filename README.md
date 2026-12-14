@@ -93,7 +93,27 @@ Project1_TagRAG/
   - Tổng cộng **12,089.77s (~3.36h)**, **7,426 LLM calls** (`0` failed calls, `0/543` parse errors, `287` OCR merges, `75` cycles prevented, `is_valid_dag = true`).
   - *(Ghi chú: bộ snapshot nặng `artifacts/tagrag_v1..v3/` được ignore khỏi Git và chia sẻ qua file nén `tagrag_artifacts_v1_v3.zip` trên Drive).*
 
-## 4. Chạy đánh giá trên Kaggle
+## 4. Kết quả đánh giá trên Kaggle
+
+Nhóm đã chạy đủ 8 phương pháp trên 84 câu hỏi với mã nguồn [5d785fa](https://github.com/LGKAI/TagRAG/commit/5d785fa). Xem [báo cáo](outputs/eval_report.md), [điểm theo nhóm câu hỏi và phạm vi sách](outputs/eval_summary.json) và [kết quả tự động](outputs/eval_auto_metrics.json).
+
+Bảng ghi điểm Overall của A. Mỗi giám khảo chấm từng câu theo hai thứ tự. A được 1 điểm nếu thắng cả hai lượt, 0,5 nếu thắng một lượt và 0 nếu thua cả hai. Mỗi cặp có 168 phiếu sau khi gộp hai lượt.
+
+| Phương pháp A | Phương pháp B | Qwen 14B | Aya 8B | Trung bình |
+|---|---|---:|---:|---:|
+| `tagrag_full` | `zeroshot` | 64.88% | 58.93% | 61.90% |
+| `tagrag_full` | `naiverag` | 60.12% | 53.57% | 56.85% |
+| `tagrag_full` | `tagrag_wo_chain` | 49.40% | 54.17% | 51.79% |
+| `tagrag_full` | `tagrag_wo_fusion` | 64.29% | 55.36% | 59.82% |
+| `tagrag_v2` | `tagrag_v1` | 63.69% | 49.40% | 56.55% |
+| `tagrag_full` | `tagrag_v2` | 54.76% | 48.21% | 51.49% |
+| `tagrag_full` | `lightrag` | 82.74% | 57.74% | 70.24% |
+
+Trên 24 câu nhóm B, NaiveRAG đạt ROUGE-L F1 cao nhất (0,1318) và khớp 52/99 ý theo từ khóa. TagRAG Full đạt 0,1189 và khớp 35/99 ý. Các chỉ số này đo mức trùng khớp với đáp án tham chiếu.
+
+**Hạn chế khi diễn giải điểm Overall.** Aya chọn câu trả lời đứng thứ hai ở 1.070/1.176 lượt (90,99%). Sau đảo vị trí, Aya có 488/588 phiếu hòa và Qwen có 177/588. Hai giám khảo đồng thuận 37,93% (κ = 0,0881). Khi phân tích, cần trình bày riêng điểm từng giám khảo và đối chiếu ví dụ với nguồn.
+
+## 5. Chạy lại đánh giá trên Kaggle
 
 Dữ liệu trên main đã đủ 8 phương pháp × 84 câu, gồm LightRAG. Kiểm tra cục bộ bằng `python src/evaluate.py --stage check` và `python -m unittest discover -s tests`.
 
