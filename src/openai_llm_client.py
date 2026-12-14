@@ -93,6 +93,7 @@ class OpenAICompatibleClient:
         system_prompt: str | None = None,
         temperature: float | None = None,
         max_tokens: int | None = None,
+        structured_choices: list[str] | None = None,
     ) -> str:
         messages: list[dict[str, str]] = []
         if system_prompt:
@@ -110,6 +111,8 @@ class OpenAICompatibleClient:
         if not self.enable_thinking and "qwen3" in self.model.lower():
             payload["chat_template_kwargs"] = {"enable_thinking": False}
 
+        if structured_choices:
+            payload["structured_outputs"] = {"choice": structured_choices}
         body = json.dumps(payload).encode("utf-8")
         with self._lock:
             ep = self.base_urls[self._rr_counter % len(self.base_urls)]

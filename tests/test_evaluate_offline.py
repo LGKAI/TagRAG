@@ -118,6 +118,16 @@ class TestEvaluateStage4Offline(unittest.TestCase):
             summary = ev.aggregate_all_results(questions, methods, folder, judge_tags=["one", "two"])
             self.assertEqual(summary["global_inter_judge_agreement"]["Overall Winner"]["n"], 14)
 
+    def test_constrained_retry_preserves_all_vote_combinations(self) -> None:
+        from unittest.mock import Mock
+
+        client = Mock()
+        client.complete.side_effect = ["incomplete", ev.JUDGE_CHOICES[5]]
+        result = ev.judge_direction(client, "test", 512)
+        self.assertNotIn("structured_choices", client.complete.call_args_list[0].kwargs)
+        self.assertEqual(len(set(client.complete.call_args.kwargs["structured_choices"])), 16)
+        self.assertEqual([result[c]["Winner"] for c in ev.CRITERIA], ["Answer 1", "Answer 2"] * 2)
+
     def test_cohens_kappa(self) -> None:
         perfect = ev.compute_cohens_kappa(["A", "B", "A", "Tie"], ["A", "B", "A", "Tie"])
         self.assertEqual(perfect["raw_agreement_pct"], 100.0)

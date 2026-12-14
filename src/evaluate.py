@@ -30,6 +30,7 @@ import math
 import re
 import sys
 import hashlib
+from itertools import product
 import time
 import unicodedata
 from collections import Counter, defaultdict
@@ -617,12 +618,25 @@ def _truncate_for_judge(text: str, max_chars: int = 3800) -> str:
     return text[:max_chars].rstrip() + " [...]"
 
 
+# Every combination of four independent binary decisions is allowed.
+JUDGE_CHOICES = [
+    json.dumps({key: {"Winner": winner} for key, winner in zip(CRITERIA, votes)})
+    for votes in product(("Answer 1", "Answer 2"), repeat=len(CRITERIA))
+]
+
+
 def judge_direction(client, prompt, max_tokens):
-    for suffix in ("", "\nUse exactly four Winner fields. Limit each reason to ten words."):
-        result = parse_judge_json(client.complete(prompt + suffix, temperature=0.0, max_tokens=max_tokens))
+    for retry in (False, True):
+        options = {}
+        if retry:
+            prompt = prompt.rsplit("---Required JSON Output Format---", 1)[0]
+            prompt += "\nReturn only the four Winner fields in JSON, without explanations."
+            options["structured_choices"] = JUDGE_CHOICES
+        raw = client.complete(prompt, temperature=0.0, max_tokens=max_tokens, **options)
+        result = parse_judge_json(raw)
         if all(result[c]["Winner"] in ("Answer 1", "Answer 2") for c in CRITERIA):
             return result
-    raise ValueError("Judge did not return four valid winners")
+    raise ValueError(f"Judge did not return four valid winners. Response prefix: {raw[:250]!r}")
 
 
 def checkpoint_key(question, methods, method_a, method_b, model, max_chars):
