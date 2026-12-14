@@ -93,10 +93,12 @@ def main() -> None:
     if lightrag_stats:
         idx_llm = lightrag_stats.get("index_llm_stats", {})
         q_llm = lightrag_stats.get("llm_stats", {})
-        methods["lightrag"] = {
+        is_partial_resume_toks = bool(idx_llm.get("prior_total_calls", 0) > 0 and "prior_prompt_tokens" not in idx_llm)
+        session_idx_toks = (idx_llm.get("prompt_tokens", 0) + idx_llm.get("completion_tokens", 0)) if idx_llm else None
+        lr_entry: dict[str, Any] = {
             "index_elapsed_sec": lightrag_stats.get("index_elapsed_sec"),
             "index_llm_calls": idx_llm.get("total_calls"),
-            "index_total_tokens": (idx_llm.get("prompt_tokens", 0) + idx_llm.get("completion_tokens", 0)) if idx_llm else None,
+            "index_total_tokens": None if is_partial_resume_toks else session_idx_toks,
             "graph_stats": lightrag_stats.get("graph_stats"),
             "query_wall_elapsed_sec": lightrag_stats.get("query_elapsed_sec"),
             "query_latency_avg_sec": lightrag_stats.get("latency_sec", {}).get("avg"),
@@ -105,6 +107,10 @@ def main() -> None:
             "query_llm_calls": q_llm.get("total_calls"),
             "query_total_tokens": (q_llm.get("prompt_tokens", 0) + q_llm.get("completion_tokens", 0)),
         }
+        if is_partial_resume_toks:
+            lr_entry["index_session_tokens_partial"] = session_idx_toks
+            lr_entry["index_session_calls_partial"] = idx_llm.get("session_total_calls")
+        methods["lightrag"] = lr_entry
 
     tagrag_cum_map = {
         "tagrag_v1": ["v1_vpo01"],
@@ -220,6 +226,19 @@ def main() -> None:
             f"{fmt_num(m.get('avg_context_est_tokens'), 1)} | {fmt_num(m.get('query_llm_calls'), 0)} | "
             f"{fmt_num(m.get('query_total_tokens'), 0)} |"
         )
+
+    lr_m = methods.get("lightrag", {})
+    if lr_m.get("index_session_tokens_partial") is not None:
+        md_lines.extend([
+            "",
+            (
+                f"> *Note (`lightrag`):* Index time (`{fmt_num(lr_m.get('index_elapsed_sec'), 1)}s`) and LLM calls "
+                f"(`{fmt_num(lr_m.get('index_llm_calls'), 0)}`) are cumulative across the initial 429-chunk session (v3) "
+                f"and the 114-chunk resume session (v4). Exact index token count (`{fmt_num(lr_m.get('index_session_tokens_partial'), 0)}`) "
+                f"was logged only for the resumed v4 session (`{fmt_num(lr_m.get('index_session_calls_partial'), 0)}` calls), "
+                f"so total index tokens are marked `N/A`."
+            ),
+        ])
 
     if incremental_rows:
         md_lines.extend([

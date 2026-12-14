@@ -1,0 +1,38 @@
+{
+  "method": "lightrag",
+  "model": "Qwen/Qwen3-4B",
+  "query_mode": "hybrid",
+  "num_chunks_indexed": 543,
+  "num_questions": 84,
+  "max_tokens": 768,
+  "index_elapsed_sec": 33125.0738,
+  "index_llm_stats": {
+    "total_calls": 1367,
+    "failed_calls": 0,
+    "prompt_tokens": 854403,
+    "completion_tokens": 297951,
+    "total_latency_sec": 23430.63450110199,
+    "session_total_calls": 315,
+    "prior_total_calls": 1052,
+    "session_elapsed_sec": 6463.0738,
+    "prior_elapsed_sec": 26662.0
+  },
+  "graph_stats": {
+    "num_entities": 8531,
+    "num_relations": 6191
+  },
+  "query_elapsed_sec": 3284.9542,
+  "latency_sec": {
+    "avg": 39.1064,
+    "median": 39.3508,
+    "p95": 46.4927
+  },
+  "avg_context_est_tokens": 2237.2,
+  "llm_stats": {
+    "total_calls": 168,
+    "failed_calls": 0,
+    "prompt_tokens": 267279,
+    "completion_tokens": 59515,
+    "total_latency_sec": 3217.9101617150027
+  }
+}
