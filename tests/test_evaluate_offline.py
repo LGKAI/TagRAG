@@ -85,6 +85,39 @@ class TestEvaluateStage4Offline(unittest.TestCase):
         self.assertEqual(parsed["Diversity"]["Winner"], "Answer 2")
         self.assertEqual(parsed["Overall Winner"]["Winner"], "Answer 1")
 
+    def test_invalid_judge_is_not_cached_as_tie(self) -> None:
+        from unittest.mock import Mock
+
+        client = Mock(model="incomplete")
+        client.complete.return_value = '{"Overall Winner":{"Winner":"Answer 1"}}'
+        with self.assertRaises(ValueError):
+            ev.judge_direction(client, "test", 512)
+        self.assertEqual(client.complete.call_count, 2)
+
+    def test_full_dataset_and_resume(self) -> None:
+        questions = ev.load_questions(_ROOT / "data/eval/questions.jsonl")
+        methods = ev.discover_method_outputs(_ROOT / "outputs")
+        ev.validate_stage4_inputs(questions, methods)
+        with tempfile.TemporaryDirectory() as tmpdir:
+            folder = Path(tmpdir)
+            for tag in ("one", "two"):
+                client = FakeJudgeClient(tag)
+                paths = ev.run_judge_for_pairs(
+                    questions, methods, client, judge_tag=tag, outputs_dir=folder, limit_questions=2,
+                )
+                self.assertEqual(len(paths), 7)
+                self.assertEqual(client.calls, 28)
+            with paths[-1].open("a", encoding="utf-8") as stream:
+                stream.write('{"qid":')
+            methods["lightrag"][questions[0]["qid"]]["answer"] = "changed"
+            ev.run_judge_for_pairs(
+                questions, methods, client, judge_tag="two", outputs_dir=folder, limit_questions=2,
+            )
+            self.assertEqual(client.calls, 30)
+            (folder / "judge_old.jsonl").write_text("invalid", encoding="utf-8")
+            summary = ev.aggregate_all_results(questions, methods, folder, judge_tags=["one", "two"])
+            self.assertEqual(summary["global_inter_judge_agreement"]["Overall Winner"]["n"], 14)
+
     def test_cohens_kappa(self) -> None:
         perfect = ev.compute_cohens_kappa(["A", "B", "A", "Tie"], ["A", "B", "A", "Tie"])
         self.assertEqual(perfect["raw_agreement_pct"], 100.0)

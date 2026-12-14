@@ -14,7 +14,7 @@
 | **GĐ 2 — Đồ thị TagRAG (`v1→v3`) & Phân tích DAG** | Hoàn tất | `outputs/graph_metrics.json`, `outputs/graph_analysis_report.md`, `outputs/dag_sample.svg` | `v3`: `\|Vo\|=2,724`, `\|Vd\|=3,637`, `\|Ed\|=3,935`, DAG hợp lệ (`valid_dag=True`), Semantic Inheritance `+0.1755`, reuse `88.88%` |
 | **GĐ 3 — Stage 2 Inference & Ablation + 2 Baselines** | Hoàn tất (**7/8**) | `outputs/tagrag_full.jsonl`, `tagrag_wo_chain.jsonl`, `tagrag_wo_fusion.jsonl`, `tagrag_inc_v1_v2.jsonl`, `zeroshot.jsonl`, `naiverag.jsonl` + `outputs/*_stats.json` | 100% 84/84 câu, 0 lỗi, 0 `<think>` leak; bảng hiệu năng tại `outputs/efficiency_comparison.md` |
 | **GĐ 3.5 — LightRAG Baseline (`lightrag-hku`)** | **Hoàn tất (8/8)** | `outputs/lightrag.jsonl`, `outputs/lightrag_stats.json`, `outputs/efficiency_comparison.{json,md}` | Index đủ **543/543 chunks** (v3+v4): **`8,531` entities**, **`6,191` relations**, index cộng dồn `33,125.1s` (~9.20h, `1,367` calls); query `84/84` (`wall 3,285.0s`, `avg 39.106s/q`, `0` lỗi) |
-| **GĐ 4 (Mã nguồn) — Pipeline Đánh giá 3 Lớp** | Đã có code (`094b219`) | `src/evaluate.py`, `notebooks/04_kaggle_evaluation.ipynb`, `tests/test_evaluate_offline.py` | Đã kiểm thử offline (`4/4` tests PASS); sẵn sàng chạy Kaggle `GPU T4 x2` trên **đủ 8/8 phương pháp** |
+| **GĐ 4 (Mã nguồn) — Pipeline Đánh giá 3 Lớp** | Đã tích hợp LightRAG | `src/evaluate.py`, `notebooks/04_kaggle_evaluation.ipynb`, `tests/test_evaluate_offline.py` | Đã kiểm thử offline (`6/6` tests PASS); sẵn sàng chạy Kaggle `GPU T4 x2` trên **đủ 8/8 phương pháp** |
 
 > **Cập nhật quan trọng:** Toàn bộ **8/8 phương pháp** (gồm cả `outputs/lightrag.jsonl`) đã có đầy đủ trên `main` và Khánh đã commit sẵn pipeline `src/evaluate.py` + `notebooks/04_kaggle_evaluation.ipynb`. Nhóm có thể chạy một lượt trọn vẹn **tất cả 7/7 cặp so sánh** (bao gồm `tagrag_full` vs `lightrag`) trên Kaggle mà không cần chạy bổ sung lẻ tẻ.
 
@@ -23,7 +23,7 @@
 ## 2. GĐ 4 — Chấm Điểm Toàn Diện & Phân Tích Lỗi (`Khánh` chính • `Hiếu` & `Kin` phối hợp)
 
 ### 2.1. Lớp 1 — Độ đo Tự động trên Group B (`24 câu`, `99 key_facts`)
-Xây dựng `src/evaluate.py` tính đủ 3 chỉ số so với `reference_answer` và `key_facts` trong `data/eval/questions.jsonl` cho toàn bộ phương pháp (`zeroshot`, `naiverag`, `tagrag_full`, `tagrag_wo_chain`, `tagrag_wo_fusion`, `tagrag_v1`, `tagrag_v2`, và bổ sung `lightrag`):
+Dùng `src/evaluate.py` tính đủ 3 chỉ số so với `reference_answer` và `key_facts` trong `data/eval/questions.jsonl` cho toàn bộ phương pháp (`zeroshot`, `naiverag`, `tagrag_full`, `tagrag_wo_chain`, `tagrag_wo_fusion`, `tagrag_v1`, `tagrag_v2`, và bổ sung `lightrag`):
 - **`ROUGE-L`** (hỗ trợ tiếng Việt, chuẩn hóa tách từ/ký tự rõ ràng và ghi rõ tokenizer sử dụng trong ACL Paper).
 - **`BERTScore` (multilingual)** (dùng `xlm-roberta-large` hoặc `BAAI/bge-m3` cosine similarity).
 - **`Key-Fact Recall`**: tỷ lệ ý nguyên tử khớp từ 99 `key_facts` (kết hợp đối khớp từ khóa/niên đại chuẩn hóa + NLI/LLM verification hoặc ngưỡng cosine nhất quán).

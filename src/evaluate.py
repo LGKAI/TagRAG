@@ -9,11 +9,10 @@ Implements all 3 evaluation layers specified in docs/Next_Steps_Stage4_5.md:
       - BGE-M3 Semantic Cosine Similarity [optional GPU]
       - Key-Fact Recall (lexical/entity-year recall + optional BGE-M3 semantic recall)
   Layer 2 (--stage judge):
-    Pairwise LLM-as-a-Judge across all 7 comparison pairs (auto-skips missing methods
-    such as LightRAG until outputs/lightrag.jsonl is added):
+    Pairwise LLM-as-a-Judge across all 7 comparison pairs:
       - 4 TagRAG Appendix C criteria: Comprehensiveness, Diversity, Empowerment, Overall Winner
       - Mandatory A/B position swap (forward A|B + backward B|A) at temperature=0.0
-      - Atomic JSONL checkpointing & automatic resume per (judge, pair)
+      - Per-question JSONL checkpointing & automatic resume per (judge, pair)
   Layer 3 (--stage aggregate):
     Merges Layer 1 + all Judge outputs, computes Inter-Judge Agreement (Cohen's kappa
     and raw agreement %), breaks down win rates by Group A/B and book scope
@@ -30,7 +29,7 @@ import json
 import math
 import re
 import sys
-import threading
+import hashlib
 import time
 import unicodedata
 from collections import Counter, defaultdict
@@ -139,11 +138,34 @@ def discover_method_outputs(outputs_dir: Path) -> dict[str, dict[str, dict[str, 
             if filter_method is not None and row.get("method") != filter_method:
                 continue
             qid = row.get("qid")
-            if qid:
-                by_qid[qid] = row
+            if not qid or qid in by_qid:
+                raise ValueError(f"{filename}: missing or duplicate qid {qid!r} for {method_name}")
+            if row.get("method", method_name) != method_name:
+                raise ValueError(f"{filename}: unexpected method for {qid}")
+            by_qid[qid] = row
         if by_qid:
             methods[method_name] = by_qid
     return methods
+
+
+def validate_stage4_inputs(questions, methods):
+    """Verify the frozen Kaggle evaluation set before allocating GPU time."""
+    ids = {q["qid"] for q in questions}
+    groups = Counter(q["group"] for q in questions)
+    if len(ids) != 84 or groups != {"A": 60, "B": 24} or not all(q["question"].strip() for q in questions):
+        raise ValueError("Expected 84 unique questions (60 A, 24 B)")
+    grounded = [q for q in questions if q["group"] == "B"]
+    if sum(len(q["key_facts"]) for q in grounded) != 99 or any(
+        not q["reference_answer"].strip() or not q["key_facts"] for q in grounded
+    ):
+        raise ValueError("Expected 24 references and 99 key facts")
+    for name in METHOD_FILE_MAP:
+        answers = methods.get(name, {})
+        if set(answers) != ids:
+            raise ValueError(f"{name}: mismatched IDs {sorted(ids ^ set(answers))}")
+        for qid, row in answers.items():
+            if row.get("error") or not (row.get("answer") or "").strip():
+                raise ValueError(f"{name}: invalid answer for {qid}")
 
 
 # ---------------------------------------------------------------------------
@@ -289,10 +311,10 @@ def run_auto_metrics(
     if not skip_gpu_metrics and bertscore_model:
         try:
             import torch
-            from bert_score import score as bs_score
+            from bert_score import BERTScorer
 
             actual_bs_device = device if (device.startswith("cuda") and torch.cuda.is_available()) else "cpu"
-            bert_scorer_fn = bs_score
+            bert_scorer_fn = BERTScorer(model_type=bertscore_model, device=actual_bs_device).score
         except Exception as exc:  # noqa: BLE001
             print(f"[Layer 1] Warning: bert_score unavailable ({exc}); skipping BERTScore.")
 
@@ -404,10 +426,7 @@ def run_auto_metrics(
             P, R, F1 = bert_scorer_fn(
                 preds_clean,
                 refs_clean,
-                model_type=bertscore_model,
-                lang="vi",
-                device=actual_bs_device,
-                batch_size=16,
+                batch_size=4,
                 verbose=False,
             )
             bs_p = round(float(P.mean().item()), 4)
@@ -501,6 +520,8 @@ def parse_judge_json(raw_text: str) -> dict[str, dict[str, str]]:
         except json.JSONDecodeError:
             parsed = {}
 
+    if not isinstance(parsed, dict):
+        parsed = {}
     normalized: dict[str, dict[str, str]] = {}
     key_aliases = {
         "Comprehensiveness": ["Comprehensiveness", "comprehensiveness"],
@@ -596,6 +617,20 @@ def _truncate_for_judge(text: str, max_chars: int = 3800) -> str:
     return text[:max_chars].rstrip() + " [...]"
 
 
+def judge_direction(client, prompt, max_tokens):
+    for suffix in ("", "\nUse exactly four Winner fields. Limit each reason to ten words."):
+        result = parse_judge_json(client.complete(prompt + suffix, temperature=0.0, max_tokens=max_tokens))
+        if all(result[c]["Winner"] in ("Answer 1", "Answer 2") for c in CRITERIA):
+            return result
+    raise ValueError("Judge did not return four valid winners")
+
+
+def checkpoint_key(question, methods, method_a, method_b, model, max_chars):
+    inputs = [PROMPT_JUDGE_PAIRWISE, model, max_chars, question,
+              methods[method_a][question["qid"]]["answer"], methods[method_b][question["qid"]]["answer"]]
+    return hashlib.sha256(json.dumps(inputs, sort_keys=True).encode()).hexdigest()
+
+
 def run_judge_for_pairs(
     questions: list[dict[str, Any]],
     methods: dict[str, dict[str, dict[str, Any]]],
@@ -624,11 +659,31 @@ def run_judge_for_pairs(
             continue
 
         out_path = outputs_dir / f"judge_{judge_tag}_{pair_id}.jsonl"
-        done_qids: set[str] = set()
+        keys = {
+            q["qid"]: checkpoint_key(q, methods, method_a, method_b, client.model, max_answer_chars)
+            for q in questions if q["qid"] in methods[method_a] and q["qid"] in methods[method_b]
+        }
+        done_qids = set()
         if out_path.is_file():
-            for row in load_jsonl(out_path):
-                if row.get("qid"):
-                    done_qids.add(row["qid"])
+            # Keep only complete rows for the current questions, answers and judge.
+            valid = {}
+            for line in out_path.read_text(encoding="utf-8").splitlines():
+                try:
+                    row = json.loads(line)
+                except json.JSONDecodeError:
+                    continue  # Interrupted JSONL append
+                qid = row.get("qid")
+                if (qid in keys and row.get("input_hash") == keys[qid]
+                        and row.get("pair_id") == pair_id and row.get("judge_tag") == judge_tag
+                        and row.get("judge_model") == client.model
+                        and all(row.get(side, {}).get(c, {}).get("Winner") in ("Answer 1", "Answer 2")
+                                for side in ("forward", "backward") for c in CRITERIA)):
+                    row["combined"] = _combine_swapped(row["forward"], row["backward"], method_a, method_b)
+                    valid[qid] = row
+            tmp = out_path.with_suffix(".tmp")
+            tmp.write_text("".join(json.dumps(r, ensure_ascii=False) + "\n" for r in valid.values()), encoding="utf-8")
+            tmp.replace(out_path)
+            done_qids = set(valid)
 
         todo = [
             q for q in target_questions
@@ -645,7 +700,6 @@ def run_judge_for_pairs(
             written_files.append(out_path)
             continue
 
-        write_lock = threading.Lock()
         t0 = time.perf_counter()
 
         def eval_one(q: dict[str, Any]) -> dict[str, Any]:
@@ -660,30 +714,15 @@ def run_judge_for_pairs(
                 query=q["question"], answer1=ans_b, answer2=ans_a
             )
 
-            # Retry once if JSON fails to yield valid Overall Winner
-            fwd_parsed = None
-            raw_fwd = ""
-            for _ in range(2):
-                raw_fwd = client.complete(prompt_fwd, temperature=0.0, max_tokens=max_tokens)
-                fwd_parsed = parse_judge_json(raw_fwd)
-                if fwd_parsed["Overall Winner"]["Winner"] in ("Answer 1", "Answer 2"):
-                    break
-
-            bwd_parsed = None
-            raw_bwd = ""
-            for _ in range(2):
-                raw_bwd = client.complete(prompt_bwd, temperature=0.0, max_tokens=max_tokens)
-                bwd_parsed = parse_judge_json(raw_bwd)
-                if bwd_parsed["Overall Winner"]["Winner"] in ("Answer 1", "Answer 2"):
-                    break
-
-            assert fwd_parsed is not None and bwd_parsed is not None
+            fwd_parsed = judge_direction(client, prompt_fwd, max_tokens)
+            bwd_parsed = judge_direction(client, prompt_bwd, max_tokens)
             combined = _combine_swapped(fwd_parsed, bwd_parsed, method_a, method_b)
             return {
                 "qid": qid,
                 "group": q.get("group"),
                 "scope": q.get("scope"),
                 "judge_tag": judge_tag,
+                "input_hash": keys[qid],
                 "judge_model": client.model,
                 "pair_id": pair_id,
                 "method_a": method_a,
@@ -698,17 +737,18 @@ def run_judge_for_pairs(
             with ThreadPoolExecutor(max_workers=max(1, concurrency)) as pool:
                 futures = {pool.submit(eval_one, q): q["qid"] for q in todo}
                 for fut in as_completed(futures):
-                    rec = fut.result()
-                    with write_lock:
-                        fout.write(json.dumps(rec, ensure_ascii=False) + "\n")
-                        fout.flush()
-                        completed_count += 1
-                        if completed_count % 10 == 0 or completed_count == len(todo):
-                            elapsed = time.perf_counter() - t0
-                            print(
-                                f"  [{judge_tag}:{pair_id}] {completed_count}/{len(todo)} "
-                                f"({elapsed:.1f}s)"
-                            )
+                    try:
+                        rec = fut.result()
+                    except Exception as exc:
+                        for pending in futures:
+                            pending.cancel()
+                        raise RuntimeError(f"{judge_tag}/{pair_id}/{futures[fut]}: {exc}") from exc
+                    fout.write(json.dumps(rec, ensure_ascii=False) + "\n")
+                    fout.flush()
+                    completed_count += 1
+                    if completed_count % 10 == 0 or completed_count == len(todo):
+                        elapsed = time.perf_counter() - t0
+                        print(f"  [{judge_tag}:{pair_id}] {completed_count}/{len(todo)} ({elapsed:.1f}s)", flush=True)
 
         written_files.append(out_path)
     return written_files
@@ -774,6 +814,7 @@ def aggregate_all_results(
     methods: dict[str, dict[str, dict[str, Any]]],
     outputs_dir: Path,
     auto_metrics: dict[str, Any] | None = None,
+    judge_tags: list[str] | None = None,
 ) -> dict[str, Any]:
     """Aggregate Layer 1 + all judge_*.jsonl files into eval_summary.json & eval_report.md."""
     q_by_id = {q["qid"]: q for q in questions}
@@ -787,7 +828,14 @@ def aggregate_all_results(
         pid: (ma, mb) for pid, ma, mb in DEFAULT_PAIRS
     }
 
-    for jfile in sorted(outputs_dir.glob("judge_*.jsonl")):
+    if judge_tags:
+        judge_files = [
+            outputs_dir / f"judge_{tag}_{pid}.jsonl"
+            for tag in judge_tags for pid in pair_methods
+        ]
+    else:
+        judge_files = sorted(outputs_dir.glob("judge_*.jsonl"))
+    for jfile in judge_files:
         rows = load_jsonl(jfile)
         for r in rows:
             pid = r.get("pair_id")
@@ -867,8 +915,10 @@ def aggregate_all_results(
                 l1 = [judge_data[pid][j1][qid]["combined"][crit]["decision"] for qid in common_qids]
                 l2 = [judge_data[pid][j2][qid]["combined"][crit]["decision"] for qid in common_qids]
                 pair_entry["inter_judge_agreement"][crit] = compute_cohens_kappa(l1, l2)
-                all_kappa_pairs[crit]["j1"].extend(l1)
-                all_kappa_pairs[crit]["j2"].extend(l2)
+                # Use the same categories across pairs with different opponents.
+                roles = {method_a: "A", method_b: "B", "Tie": "Tie"}
+                all_kappa_pairs[crit]["j1"].extend(roles[x] for x in l1)
+                all_kappa_pairs[crit]["j2"].extend(roles[x] for x in l2)
 
         pairwise_summary[pid] = pair_entry
 
@@ -946,7 +996,7 @@ def _extract_error_analysis_candidates(
             }
             if avg_a == 1.0 and q.get("scope") == "CROSS":
                 candidates["tagrag_cross_wins_vs_naiverag"].append(item)
-            elif avg_a == 0.0:
+            elif avg_a == 0.0 and q.get("group") == "B" and q.get("scope") != "CROSS":
                 candidates["naiverag_local_wins_vs_tagrag"].append(item)
 
     # 3: Ablation w/o chain contrast
@@ -988,6 +1038,16 @@ def _extract_error_analysis_candidates(
                     "question": q.get("question"),
                 }
             )
+
+    # Include evidence for side-by-side review of the same answer across systems.
+    for items in candidates.values():
+        for item in items[:5]:
+            qid = item["qid"]
+            item["answers"] = {
+                name: methods[name][qid]["answer"]
+                for name in ("tagrag_full", "naiverag", "lightrag", "tagrag_wo_chain")
+                if qid in methods.get(name, {})
+            }
 
     # Keep candidate lists concise
     candidates["tagrag_cross_wins_vs_naiverag"] = candidates["tagrag_cross_wins_vs_naiverag"][:10]
@@ -1079,7 +1139,7 @@ def render_markdown_report(summary: dict[str, Any]) -> str:
             [
                 "### Phân rã Overall Win Rate (A%) theo Nhóm câu hỏi & Phạm vi Sách",
                 "",
-                "| Cặp so sánh | Group A (60) | Group B (24) | VPO_01 (18) | VPO_02 (21) | VPO_03 (21) | VPO_01+02 (39) | CROSS (24) |",
+                "| Cặp so sánh | Group A | Group B | VPO_01 | VPO_02 | VPO_03 | VPO_01+02 | CROSS |",
                 "|---|---:|---:|---:|---:|---:|---:|---:|",
             ]
         )
@@ -1155,7 +1215,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(description="Stage 4 Comprehensive Evaluation for TagRAG.")
     p.add_argument(
         "--stage",
-        choices=["auto", "judge", "aggregate", "all"],
+        choices=["check", "auto", "judge", "aggregate", "all"],
         default="all",
         help="Which evaluation stage to run.",
     )
@@ -1172,6 +1232,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Skip BERTScore and BGE-M3 (run fast CPU ROUGE-L + lexical Key-Fact Recall only).",
     )
     # Judge options
+    p.add_argument("--judge-tags", nargs=2, help="Aggregate only these two judges over all seven pairs.")
     p.add_argument("--judge-tag", default="judge1", help="Short label for this judge (e.g. qwen14b, aya8b).")
     p.add_argument("--judge-model", default="", help="Override judge model ID served by vLLM/API.")
     p.add_argument("--judge-base-urls", default="", help="Comma-separated OpenAI-compatible base URLs.")
@@ -1192,6 +1253,11 @@ def main(argv: list[str] | None = None) -> None:
     questions = load_questions(questions_path)
     methods = discover_method_outputs(outputs_dir)
     print(f"Loaded {len(questions)} questions; discovered methods: {sorted(methods.keys())}")
+
+    if args.stage == "check":
+        validate_stage4_inputs(questions, methods)
+        print("OK: 8 methods x 84 answers, 7 pairs, 99 key facts")
+        return
 
     auto_cache_path = outputs_dir / "eval_auto_metrics.json"
     auto_metrics: dict[str, Any] | None = None
@@ -1236,14 +1302,14 @@ def main(argv: list[str] | None = None) -> None:
             judge_tag=args.judge_tag,
             outputs_dir=outputs_dir,
             selected_pairs=selected,
+            limit_questions=args.limit_questions or None,
             max_tokens=args.judge_max_tokens,
             concurrency=args.judge_concurrency,
-            limit_questions=args.limit_questions or None,
         )
         print(f"[Judge:{args.judge_tag}] Usage stats: {client.get_stats()}")
 
     if args.stage in ("aggregate", "all"):
-        summary = aggregate_all_results(questions, methods, outputs_dir, auto_metrics=auto_metrics)
+        summary = aggregate_all_results(questions, methods, outputs_dir, auto_metrics, args.judge_tags)
         print(f"Saved summary -> {outputs_dir / 'eval_summary.json'}")
         print(f"Saved report  -> {outputs_dir / 'eval_report.md'}")
         print(f"Available pairwise pairs aggregated: {list(summary['layer2_pairwise_judge'].keys())}")
