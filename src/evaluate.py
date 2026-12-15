@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Stage 4 Comprehensive Evaluation Pipeline for TagRAG (Vi-HanNom-RAG).
 
-Implements all 3 evaluation layers specified in docs/Next_Steps_Stage4_5.md:
+Implements all 3 evaluation layers specified in docs/TagRAG_Research_Plan.md:
   Layer 1 (--stage auto):
     Automatic metrics on Group B (24 Grounded Multi-fact QA, 99 key_facts):
       - ROUGE-L (F1, Precision, Recall) using Unicode-normalized Vietnamese word tokenizer
@@ -47,7 +47,7 @@ from openai_llm_client import OpenAICompatibleClient, load_config, strip_thinkin
 
 CRITERIA = ("Comprehensiveness", "Diversity", "Empowerment", "Overall Winner")
 
-# Standard 7 comparison pairs from docs/Next_Steps_Stage4_5.md
+# Standard 7 comparison pairs from docs/TagRAG_Research_Plan.md
 DEFAULT_PAIRS: list[tuple[str, str, str]] = [
     ("tagrag_full_vs_zeroshot", "tagrag_full", "zeroshot"),
     ("tagrag_full_vs_naiverag", "tagrag_full", "naiverag"),

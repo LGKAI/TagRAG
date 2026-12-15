@@ -24,7 +24,6 @@ data/*
 !data/eval/
 !data/eval/**
 artifacts/
-outputs/kaggle_*/
 chroma_db/
 storage/
 *.db
@@ -37,3 +36,6 @@ storage/
 .idea/
 .ipynb_checkpoints/
 
+# Chia sẻ toàn bộ kết quả thực nghiệm, kể cả các thư mục con.
+!/outputs/
+!/outputs/**

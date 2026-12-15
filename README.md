@@ -2,6 +2,8 @@
 
 Đồ án Xử lý ngôn ngữ tự nhiên
 
+[Kế hoạch nghiên cứu và tiến độ Step 1–5](docs/TagRAG_Research_Plan.md)
+
 Nghiên cứu, thực nghiệm và cài đặt lại (reproduce) mô hình **TagRAG** dựa trên bài báo khoa học:
 
 > **TagRAG: Tag-guided Hierarchical Knowledge Graph Retrieval-Augmented Generation**  

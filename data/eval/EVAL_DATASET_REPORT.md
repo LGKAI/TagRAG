@@ -2,13 +2,13 @@
 
 ## 1. Tổng quan & Cấu trúc Tập Dữ Liệu
 
-Bộ câu hỏi đánh giá gồm **84 câu hỏi tiếng Việt** được sinh và kiểm chứng tự động qua [build_eval_dataset.py](file:///Users/khoa/study/nam_3_ky_1/nlp/LAB/lab_cki/src/build_eval_dataset.py), chia làm 2 nhóm bám sát [Experiment_Plan.md](file:///Users/khoa/study/nam_3_ky_1/nlp/LAB/lab_cki/docs/Experiment_Plan.md) và Appendix C của bài báo TagRAG:
+Bộ câu hỏi đánh giá gồm **84 câu hỏi tiếng Việt** được sinh và kiểm chứng tự động qua [build_eval_dataset.py](../../src/build_eval_dataset.py), chia làm 2 nhóm bám sát [TagRAG_Research_Plan.md](../../docs/TagRAG_Research_Plan.md) và Appendix C của bài báo TagRAG:
 
 | Nhóm | Số câu | Mục tiêu & Thước đo | Trường dữ liệu bổ sung |
 | :--- | ---: | :--- | :--- |
 | **Group A (`q_001`–`q_060`)** | **60** | Global QFS QA: chấm cặp đôi *LLM-as-a-Judge* (4 tiêu chí, bắt buộc đảo vị trí A/B) | `user_persona`, `task` (5 × 4 × 3), `source_doc_ids` |
 | **Group B (`q_061`–`q_084`)** | **24** | Grounded Multi-fact QA: tính `ROUGE-L`, `BERTScore`, `Key-Fact Recall` + *LLM-as-a-Judge* | `reference_answer` (194–220 từ), `key_facts` (4–5 ý/câu, tổng 99 ý), `source_doc_ids` |
-| **Tổng cộng** | **84** | Đánh giá toàn diện cả mức độ bao quát toàn cục lẫn độ chính xác dữ kiện | 100% đối chứng trên [corpus_docs.jsonl](file:///Users/khoa/study/nam_3_ky_1/nlp/LAB/lab_cki/data/processed/corpus_docs.jsonl) |
+| **Tổng cộng** | **84** | Đánh giá toàn diện cả mức độ bao quát toàn cục lẫn độ chính xác dữ kiện | 100% đối chứng trên [corpus_docs.jsonl](../../data/processed/corpus_docs.jsonl) |
 
 ---
 
