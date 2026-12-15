@@ -32,17 +32,21 @@ def main() -> None:
     parser.add_argument("--out-md", type=Path, default=None)
     args = parser.parse_args()
 
-    out_dir = args.outputs_dir
+    root = args.outputs_dir
+    grouped = (root / "graph").is_dir() or (root / "inference").is_dir()
+    graph_dir = root / "graph" if grouped else root
+    inference_dir = root / "inference" if grouped else root
+    out_dir = root / "efficiency" if grouped else root
     out_dir.mkdir(parents=True, exist_ok=True)
     out_json = args.out_json or (out_dir / "efficiency_comparison.json")
     out_md = args.out_md or (out_dir / "efficiency_comparison.md")
 
-    build_metrics = read_json_optional(out_dir / "tagrag_build_metrics.json")
-    graph_metrics = read_json_optional(out_dir / "graph_metrics.json")
-    infer_stats = read_json_optional(out_dir / "tagrag_infer_stats.json")
-    zeroshot_stats = read_json_optional(out_dir / "zeroshot_stats.json")
-    naiverag_stats = read_json_optional(out_dir / "naiverag_stats.json")
-    lightrag_stats = read_json_optional(out_dir / "lightrag_stats.json")
+    build_metrics = read_json_optional(graph_dir / "tagrag_build_metrics.json")
+    graph_metrics = read_json_optional(graph_dir / "graph_metrics.json")
+    infer_stats = read_json_optional(inference_dir / "tagrag_infer_stats.json")
+    zeroshot_stats = read_json_optional(inference_dir / "zeroshot_stats.json")
+    naiverag_stats = read_json_optional(inference_dir / "naiverag_stats.json")
+    lightrag_stats = read_json_optional(inference_dir / "lightrag_stats.json")
 
     tagrag_emb_sec = infer_stats.get("embedding_elapsed_sec") if infer_stats else None
     build_rounds = {r["round"]: r for r in (build_metrics or {}).get("rounds", [])}

@@ -449,7 +449,7 @@ def main() -> None:
     cfg = load_config(args.config)
     questions_path = args.questions or Path(cfg["paths"]["questions_file"])
     artifacts_dir = args.artifacts_dir or Path(cfg["paths"]["artifacts_dir"])
-    outputs_dir = args.outputs_dir or Path(cfg["paths"]["outputs_dir"])
+    outputs_dir = args.outputs_dir or Path(cfg["paths"]["outputs_dir"]) / "inference"
     top_k = args.top_k if args.top_k is not None else int(cfg["rag"].get("top_k_domains", 3))
     max_ctx_tok = args.max_context_tokens if args.max_context_tokens is not None else int(cfg["rag"].get("max_context_tokens", 4096))
 

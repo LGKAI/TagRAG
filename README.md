@@ -70,7 +70,11 @@ Project1_TagRAG/
 │   ├── 02_kaggle_stage2_experiments.ipynb   # Kaggle T4 x2: Inference, Ablation, Zero-shot & NaiveRAG
 │   ├── 03_kaggle_lightrag_baseline.ipynb    # Kaggle T4 x2: Chạy LightRAG baseline (hỗ trợ resume)
 │   └── 04_kaggle_evaluation.ipynb           # Kaggle T4 x2: Đánh giá Lớp 1 + 2 Open-Weights Judges + Tổng hợp
-├── outputs/                           # Kết quả suy luận (.jsonl), thống kê đồ thị, hiệu năng & báo cáo
+├── outputs/
+│   ├── graph/                         # Đồ thị, thống kê xây dựng và sơ đồ DAG
+│   ├── inference/                     # Câu trả lời và thống kê của 8 phương pháp
+│   ├── efficiency/                    # Bảng thời gian và chi phí
+│   └── evaluation/                    # Báo cáo, điểm tự động và 14 file phiếu chấm
 ├── docs/                              # Bài báo gốc, hướng dẫn đề tài LM, kế hoạch phân công & bàn giao
 ├── tests/
 │   └── test_evaluate_offline.py       # Unit test offline cho pipeline đánh giá GĐ 4
@@ -88,7 +92,7 @@ Project1_TagRAG/
   - `src/prompts_vi.py`: Bộ prompt tiếng Việt tinh chỉnh từ Appendix C.
   - `src/tagrag_builder.py`: Trích xuất Object Tags, gộp biến thể OCR nhẹ, dựng DAG chống chu trình (Algorithm 1), Knowledge Fusion song song theo tầng và index `nano-vectordb`.
   - `notebooks/01_kaggle_tagrag_build.ipynb`: Notebook chạy trên Kaggle `GPU T4 x2`.
-- **Kết quả Build 3 vòng tăng dần (`outputs/tagrag_build_metrics.json`)**:
+- **Kết quả Build 3 vòng tăng dần (`outputs/graph/tagrag_build_metrics.json`)**:
   - `v1_vpo01` (47 chunks): `Vo = 295`, `Vd = 477`, `Ed = 500`, `1,178.5s`
   - `v2_add_vpo02` (+173, tổng 220): `Vo = 1,219`, `Vd = 1,682`, `Ed = 1,796`, `3,911.5s`
   - `v3_add_vpo03` (+323, tổng 543): `Vo = 2,724`, `Vd = 3,637`, `Ed = 3,935`, `6,999.8s`
@@ -97,7 +101,7 @@ Project1_TagRAG/
 
 ## 4. Kết quả đánh giá trên Kaggle
 
-Nhóm đã chạy đủ 8 phương pháp trên 84 câu hỏi với mã nguồn [5d785fa](https://github.com/LGKAI/TagRAG/commit/5d785fa). Xem [báo cáo](outputs/eval_report.md), [điểm theo nhóm câu hỏi và phạm vi sách](outputs/eval_summary.json) và [kết quả tự động](outputs/eval_auto_metrics.json).
+Nhóm đã chạy đủ 8 phương pháp trên 84 câu hỏi với mã nguồn [5d785fa](https://github.com/LGKAI/TagRAG/commit/5d785fa). Xem [báo cáo](outputs/evaluation/eval_report.md), [điểm theo nhóm câu hỏi và phạm vi sách](outputs/evaluation/eval_summary.json) và [kết quả tự động](outputs/evaluation/eval_auto_metrics.json).
 
 Bảng ghi điểm Overall của A. Mỗi giám khảo chấm từng câu theo hai thứ tự. A được 1 điểm nếu thắng cả hai lượt, 0,5 nếu thắng một lượt và 0 nếu thua cả hai. Mỗi cặp có 168 phiếu sau khi gộp hai lượt.
 

@@ -755,7 +755,7 @@ def build_markdown_report(
             "",
             "## 5. Minh họa Subgraph Tiêu biểu (`tagrag_v3`)",
             "",
-            "Xem thêm sơ đồ vector tại `outputs/dag_sample.svg`.",
+            "Xem thêm sơ đồ vector tại `outputs/graph/dag_sample.svg`.",
             "",
             mermaid_block,
             "",
@@ -767,8 +767,8 @@ def build_markdown_report(
 def main() -> None:
     parser = argparse.ArgumentParser(description="Analyze TagRAG v1-v3 Graph Artifacts (Pure Stdlib).")
     parser.add_argument("--artifacts-dir", type=Path, default=Path("artifacts"))
-    parser.add_argument("--build-metrics", type=Path, default=Path("outputs/tagrag_build_metrics.json"))
-    parser.add_argument("--outputs-dir", type=Path, default=Path("outputs"))
+    parser.add_argument("--build-metrics", type=Path, default=Path("outputs/graph/tagrag_build_metrics.json"))
+    parser.add_argument("--outputs-dir", type=Path, default=Path("outputs/graph"))
     args = parser.parse_args()
 
     args.outputs_dir.mkdir(parents=True, exist_ok=True)

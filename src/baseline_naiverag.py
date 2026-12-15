@@ -98,7 +98,7 @@ def main() -> None:
     chunks_path = args.chunks_file or Path(cfg["paths"]["chunks_file"])
     questions_path = args.questions or Path(cfg["paths"]["questions_file"])
     index_dir = args.index_dir or (Path(cfg["paths"]["artifacts_dir"]) / "naive_rag")
-    outputs_dir = args.outputs_dir or Path(cfg["paths"]["outputs_dir"])
+    outputs_dir = args.outputs_dir or Path(cfg["paths"]["outputs_dir"]) / "inference"
     max_ctx_tok = args.max_context_tokens if args.max_context_tokens is not None else int(cfg["rag"].get("max_context_tokens", 4096))
 
     index_dir.mkdir(parents=True, exist_ok=True)

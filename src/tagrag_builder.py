@@ -861,7 +861,7 @@ def main() -> None:
     cfg = load_config(args.config)
     chunks_path = args.chunks_file or Path(cfg["paths"]["chunks_file"])
     artifacts_root = args.artifacts_dir or Path(cfg["paths"]["artifacts_dir"])
-    outputs_root = Path(cfg["paths"]["outputs_dir"])
+    outputs_root = Path(cfg["paths"]["outputs_dir"]) / "graph"
     outputs_root.mkdir(parents=True, exist_ok=True)
 
     llm = MockLLMClient() if args.mock else OpenAICompatibleClient(cfg["llm"])

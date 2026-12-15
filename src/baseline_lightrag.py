@@ -446,7 +446,7 @@ def main() -> None:
     chunks_path = args.chunks_file or Path(cfg["paths"]["chunks_file"])
     questions_path = args.questions or Path(cfg["paths"]["questions_file"])
     work_dir = args.work_dir or (Path(cfg["paths"]["artifacts_dir"]) / "lightrag")
-    outputs_dir = args.outputs_dir or Path(cfg["paths"]["outputs_dir"])
+    outputs_dir = args.outputs_dir or Path(cfg["paths"]["outputs_dir"]) / "inference"
 
     work_dir.mkdir(parents=True, exist_ok=True)
     outputs_dir.mkdir(parents=True, exist_ok=True)

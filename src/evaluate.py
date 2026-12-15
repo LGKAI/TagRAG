@@ -17,7 +17,7 @@ Implements all 3 evaluation layers specified in docs/TagRAG_Research_Plan.md:
     Merges Layer 1 + all Judge outputs, computes Inter-Judge Agreement (Cohen's kappa
     and raw agreement %), breaks down win rates by Group A/B and book scope
     (VPO_01, VPO_02, VPO_03, VPO_01+VPO_02, CROSS), extracts qualitative Error Analysis
-    candidates, and writes outputs/eval_summary.json + outputs/eval_report.md.
+    candidates, and writes outputs/evaluation/eval_summary.json + outputs/evaluation/eval_report.md.
 
 All stages can also be run individually or sequentially via --stage all.
 """
@@ -129,6 +129,8 @@ def load_questions(questions_path: Path) -> list[dict[str, Any]]:
 def discover_method_outputs(outputs_dir: Path) -> dict[str, dict[str, dict[str, Any]]]:
     """Load all available method answers indexed as methods[method_name][qid] = row."""
     methods: dict[str, dict[str, dict[str, Any]]] = {}
+    if (outputs_dir / "inference").is_dir():
+        outputs_dir = outputs_dir / "inference"
     for method_name, (filename, filter_method) in METHOD_FILE_MAP.items():
         fpath = outputs_dir / filename
         if not fpath.is_file():
@@ -1266,6 +1268,9 @@ def main(argv: list[str] | None = None) -> None:
 
     questions = load_questions(questions_path)
     methods = discover_method_outputs(outputs_dir)
+    if (outputs_dir / "inference").is_dir():
+        outputs_dir = outputs_dir / "evaluation"
+        outputs_dir.mkdir(exist_ok=True)
     print(f"Loaded {len(questions)} questions; discovered methods: {sorted(methods.keys())}")
 
     if args.stage == "check":

@@ -24,21 +24,21 @@ Với đầu vào là câu hỏi tiếng Việt và kho văn bản Hán–Việt
 ## Step 2 — Xây dựng và phân tích đồ thị ✓
 
 - [x] Dùng [notebook 01](../notebooks/01_kaggle_tagrag_build.ipynb) với Qwen3-4B, BGE-M3 và nano-vectordb. Trích xuất nhãn và quan hệ, chuẩn hóa biến thể OCR, tạo chuỗi nhãn miền, kiểm tra chu trình và tóm tắt tri thức.
-- [x] Xây v1 từ VPO_01 (47 đoạn), thêm VPO_02 thành v2 (220 đoạn), thêm VPO_03 thành v3 (543 đoạn). Lưu [thống kê xây dựng](../outputs/tagrag_build_metrics.json).
-- [x] Kiểm tra DAG v3 gồm 2.724 nhãn đối tượng, 3.637 nhãn miền và 3.935 cạnh miền. Dùng [phân tích đồ thị](../outputs/graph_analysis_report.md) và [DAG mẫu](../outputs/dag_sample.svg) để giải thích đường truy xuất.
+- [x] Xây v1 từ VPO_01 (47 đoạn), thêm VPO_02 thành v2 (220 đoạn), thêm VPO_03 thành v3 (543 đoạn). Lưu [thống kê xây dựng](../outputs/graph/tagrag_build_metrics.json).
+- [x] Kiểm tra DAG v3 gồm 2.724 nhãn đối tượng, 3.637 nhãn miền và 3.935 cạnh miền. Dùng [phân tích đồ thị](../outputs/graph/graph_analysis_report.md) và [DAG mẫu](../outputs/graph/dag_sample.svg) để giải thích đường truy xuất.
 
 ## Step 3 — Sinh câu trả lời và đo hiệu năng ✓
 
 - [x] Chạy [notebook 02](../notebooks/02_kaggle_stage2_experiments.ipynb) cho Zero-shot, NaiveRAG, TagRAG Full (v3), w/o Chain, w/o Fusion, v1 và v2. Hai phiên bản đầu nằm chung trong `tagrag_inc_v1_v2.jsonl`, phân biệt bằng trường `method`.
 - [x] Chạy [notebook 03](../notebooks/03_kaggle_lightrag_baseline.ipynb) cho LightRAG. Đủ 8 phương pháp × 84 câu = 672 câu trả lời. Ghép các bản ghi theo `qid` và `method`.
-- [x] Tổng hợp [bảng hiệu năng](../outputs/efficiency_comparison.md). Tách thời gian xây dựng, độ trễ trung bình và P95 từng truy vấn, thời gian chạy cả lô, số lần gọi và số token. Ghi rõ khác biệt về mức song song và các giá trị thiếu.
+- [x] Tổng hợp [bảng hiệu năng](../outputs/efficiency/efficiency_comparison.md). Tách thời gian xây dựng, độ trễ trung bình và P95 từng truy vấn, thời gian chạy cả lô, số lần gọi và số token. Ghi rõ khác biệt về mức song song và các giá trị thiếu.
 
 ## Step 4 — Đánh giá và kiểm tra kết quả ✓
 
 - [x] Chạy [notebook 04](../notebooks/04_kaggle_evaluation.ipynb) trên Kaggle T4 × 2, mã nguồn [5d785fa](https://github.com/LGKAI/TagRAG/commit/5d785fa), chế độ full. [Hướng dẫn chạy lại](../README.md#5-chạy-lại-đánh-giá-trên-kaggle).
-- [x] Tính [ROUGE-L, BERTScore, cosine BGE-M3 và Key-Fact Recall](../outputs/eval_auto_metrics.json) trên nhóm B. KFR từ khóa và KFR ngữ nghĩa (ngưỡng 0,72) là hai phép đo riêng. Kiểm tra cách diễn đạt tương đương và phủ định khi đọc từng ca.
+- [x] Tính [ROUGE-L, BERTScore, cosine BGE-M3 và Key-Fact Recall](../outputs/evaluation/eval_auto_metrics.json) trên nhóm B. KFR từ khóa và KFR ngữ nghĩa (ngưỡng 0,72) là hai phép đo riêng. Kiểm tra cách diễn đạt tương đương và phủ định khi đọc từng ca.
 - [x] Qwen2.5-14B và Aya Expanse 8B chấm 7 cặp trên 84 câu theo độ bao quát, đa dạng, khả năng hỗ trợ người đọc và lựa chọn tổng thể. Đảo thứ tự hai đáp án, cho A lần lượt 1, 0,5 hoặc 0 điểm nếu A được chọn ở hai, một hoặc không lượt nào.
-- [x] Kiểm tra 14 file phiếu, mỗi file 84 dòng. Có 1.176 phiếu sau đảo vị trí và 588 trường hợp đối chiếu giữa hai giám khảo. [Báo cáo](../outputs/eval_report.md) và [số liệu chi tiết](../outputs/eval_summary.json) đã được lưu trong Git.
+- [x] Kiểm tra 14 file phiếu, mỗi file 84 dòng. Có 1.176 phiếu sau đảo vị trí và 588 trường hợp đối chiếu giữa hai giám khảo. [Báo cáo](../outputs/evaluation/eval_report.md) và [số liệu chi tiết](../outputs/evaluation/eval_summary.json) đã được lưu trong Git.
 
 ## Step 5 — Phân tích và hoàn thiện bài nộp · Khánh
 

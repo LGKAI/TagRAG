@@ -220,7 +220,7 @@
 
 ## 5. Minh họa Subgraph Tiêu biểu (`tagrag_v3`)
 
-Xem thêm sơ đồ vector tại `outputs/dag_sample.svg`.
+Xem thêm sơ đồ vector tại `outputs/graph/dag_sample.svg`.
 
 ```mermaid
 flowchart TD

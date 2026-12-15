@@ -30,7 +30,7 @@ def main() -> None:
 
     cfg = load_config(args.config)
     questions_path = args.questions or Path(cfg["paths"]["questions_file"])
-    outputs_dir = args.outputs_dir or Path(cfg["paths"]["outputs_dir"])
+    outputs_dir = args.outputs_dir or Path(cfg["paths"]["outputs_dir"]) / "inference"
     outputs_dir.mkdir(parents=True, exist_ok=True)
 
     questions = [json.loads(l) for l in questions_path.read_text(encoding="utf-8").splitlines() if l.strip()]
