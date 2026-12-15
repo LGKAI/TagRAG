@@ -79,7 +79,7 @@ Với đầu vào là câu hỏi tiếng Việt và kho văn bản Hán–Việt
 ### 5.5. Đóng gói và bàn giao
 
 - [ ] Cập nhật README với môi trường, thứ tự notebook, cách dùng snapshot và cách tái tạo bảng. Kiểm tra trên bản clone sạch bằng `python -B src/evaluate.py --stage check` và `python -B -m unittest discover -s tests`.
-- [ ] Đưa kết quả chia sẻ trong `outputs/` lên Git. Lưu ZIP tải từ Kaggle ở `backups/kaggle/` trên máy. Kiểm tra danh sách file trước khi commit.
+- [ ] Đưa kết quả chia sẻ trong `outputs/` lên Git. Đối chiếu kết quả đã giải nén với bản trên Git trước khi xóa ZIP. Kiểm tra danh sách file trước khi commit.
 - [ ] Đóng gói mã, cấu hình, dữ liệu, notebook, kết quả, báo cáo, slide và snapshot cần thiết. Kiểm tra quyền truy cập Drive, cập nhật liên kết vào bài, mở thử gói nộp và xác nhận phiên bản cuối.
 
 **Hoàn thành khi** thành viên khác có thể lấy kết quả, truy vết các bảng về dữ liệu gốc và mở được toàn bộ tài liệu nộp.
