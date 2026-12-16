@@ -2,13 +2,6 @@
 
 Đồ án Xử lý ngôn ngữ tự nhiên
 
-| Họ và tên | MSSV | Vai trò |
-|---|---|---|
-| Lê Gia Khánh | 24122005 | Nhóm trưởng |
-| Trần Trung Hiếu | 24122033 | Thành viên |
-| Phạm Chấn Khoa | 24122038 | Thành viên |
-| Cái Hoàng Bảo Kin | 24122040 | Thành viên |
-
 [Kế hoạch nghiên cứu và tiến độ Step 1–5](docs/TagRAG_Research_Plan.md)
 
 Nghiên cứu, thực nghiệm và cài đặt lại (reproduce) mô hình **TagRAG** dựa trên bài báo khoa học:
