@@ -1,0 +1,142 @@
+\documentclass[11pt]{article}
+\usepackage[final]{acl}
+\usepackage{fontspec}
+\setmainfont{Times New Roman}
+\usepackage{graphicx,booktabs}
+\title{What Do Hierarchical Tags Preserve?\\Evaluating TagRAG on Vietnamese Classical Literature}
+\author{\mdseries Lê Gia Khánh (24122005, Team Lead) \qquad Trần Trung Hiếu (24122033)\\
+Phạm Chấn Khoa (24122038) \qquad Cái Hoàng Bảo Kin (24122040)}
+\begin{document}
+\maketitle
+\begin{abstract}
+We adapt TagRAG to three Vietnamese volumes on classical literature and test whether hierarchical summaries preserve the evidence needed for literary questions. Across 84 questions, two language model judges give TagRAG a combined preference score of 56.85\% against dense passage retrieval. Yet passage retrieval matches 52 of 99 annotated facts by keyword, compared with 35 for TagRAG. The gap is already visible in the retrieved contexts. Reversing answer order also changes the selected system in 93 of 168 ballots for this comparison. We trace a historical misattribution to a retrieved tag and find a supported event outside the reference list. These cases show why both preferences and reference matches require checks against the text.
+\end{abstract}
+
+\section{Introduction}
+A question about diplomacy across several centuries can require evidence scattered across biographies, poems and editorial notes. A summary organized around diplomacy may connect distant passages while dropping the date that distinguishes two missions. For literary question answering, a useful retrieval system must preserve both the theme and the details that let a reader check it.
+
+TagRAG organizes knowledge into a hierarchy of tags \citep{tao}. We study how this design transfers to Vietnamese texts digitized by optical character recognition (OCR). Names present a particular difficulty. A missing accent can indicate a scanning error, but two similar strings can also denote distinct authors. A mistaken merge can affect every later question that retrieves the resulting summary.
+
+We ask two questions. Do model judges prefer answers based on hierarchical tags to those based on passages? How often do these answers retain facts from a reference list? We compare eight configurations with one generator, measure fact coverage before and after generation, and audit both the judges' order sensitivity and the evidence behind individual answers.
+
+\section{Problem Description}
+Given a question in Vietnamese and a collection of books, the system must produce a Vietnamese answer that connects relevant passages while preserving names, dates and qualifications. We illustrate the task with an abbreviated translation of question 82.
+
+\paragraph{Input.} Which authors in the second and third volumes appear in accounts of missions to China or receptions of foreign envoys?
+
+\paragraph{Expected evidence.} One relevant example is Mạc Đĩnh Chi's mission in 1308. A useful answer should associate each person with the correct event and distinguish a documented journey from a conjecture about who accompanied an envoy. Several answers can satisfy this request because the books contain more examples than the reference lists.
+
+\section{Related Work}
+Retrieval-augmented generation conditions an answer on retrieved evidence \citep{lewis}. Our passage baseline retrieves text directly. LightRAG \citep{guo} instead supports graph retrieval over entities and relations. TagRAG \citep{tao} adds hierarchical domain tags that allow a query to reach broader topics through chains of related concepts. We adapt this idea to Vietnamese and vary the indexed books, the context expansion rule and the use of fused descriptions. The differences in data, generator and evaluation preclude a direct score comparison with the original paper.
+
+\section{Method}
+\paragraph{Corpus and updates.}
+We use 99 logical documents from three OCR volumes \citep{corpus}. We split long texts into chunks of roughly 820 whitespace units with about 70 units of overlap. We index the books in sequence, saving each version for evaluation. Table~\ref{tab:books} shows the cumulative size. Version 3 (Full) retains 1,495 of the previous 1,682 domain tags unchanged. This count measures reuse of the index. Answer stability requires a separate comparison.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}cl r@{}}
+\toprule
+Index & Added volume & Chunks\\\midrule
+v1 & Hán Văn Tinh Túy & 47\\
+v2 & Thể Loại Từ Việt Nam Thời Trung Đại & 220\\
+v3 & Thơ Văn Lý--Trần, II, Quyển Thượng & 543\\
+\bottomrule
+\end{tabular}
+\caption{Cumulative chunks after each addition. We use the identifiers VPO 01, 02 and 03 in this order.}
+\label{tab:books}
+\end{table}
+
+\paragraph{Building the hierarchy.}
+For each chunk, the generator extracts up to eight object tags and relations. We consolidate spelling variants, including differences in diacritics. We then place objects in domain chains rooted in medieval Sino-Vietnamese literature and thought. A cycle check rejects links that would lead back to an ancestor. The pipeline combines local descriptions into summaries for retrieval. The final graph contains 2,724 object tags, 3,637 domain tags and 3,935 domain edges. The build logged 287 OCR merges and prevented 75 cycles.
+
+\paragraph{Retrieving context.}
+We embed a question and the domain summaries with BGE-M3 \citep{m3}. Full selects the three closest domains by cosine similarity. It adds ancestors in breadth-first order and up to two direct children per target within an estimated 3,200-token budget. The generator receives this context and the original question.
+
+\paragraph{Comparisons.}
+The no-chain ablation keeps only target domains. The no-fusion ablation re-embeds raw descriptions, so the ranking itself can change. We also query v1 and v2, run the generator without context (Zero-shot), retrieve the top six raw chunks under the same budget (NaiveRAG), and run \href{https://github.com/HKUDS/LightRAG}{LightRAG} in hybrid mode. Earlier versions have less source material available. Their scores reflect this difference as well as any changes to the hierarchy.
+
+\section{Experimental Setup}
+\paragraph{Questions.}
+All eight systems answer the same 84 questions, yielding 672 answers. Group A contains 60 synthesis questions from five reader roles, four tasks per role and three questions per task. Group B contains 24 questions with reference answers and 99 annotated facts. A separate cross-book flag marks 24 questions across both groups. We use these questions for evaluation only.
+
+\paragraph{Generation.}
+We serve Qwen3-4B \citep{qwen} with thinking disabled and a 768-token output limit on Kaggle with two Tesla T4 GPUs using \href{https://github.com/vllm-project/vllm}{vLLM}. We hold the generator fixed to compare the evidence supplied by each method.
+
+\paragraph{Reference measures.}
+On group B we compute ROUGE-L F1 \citep{lin}, BERTScore F1 with XLM-RoBERTa-large \citep{bert}, and cosine similarity between answer and reference embeddings. We also count individual facts matched by two rules. The lexical rule requires at least 45\% content token overlap and, where applicable, at least half the numeric tokens. A fallback checks overlap without diacritics at 85\%. The semantic rule requires a sentence with cosine similarity of at least 0.72 to the fact. These thresholds can miss paraphrases or reward an incorrect claim containing familiar words.
+
+\paragraph{Pairwise evaluation.}
+Qwen2.5-14B-Instruct and Aya Expanse 8B, both AWQ checkpoints \citep{judge,aya}, compare seven pairs at temperature zero. They see the question and answers without sources or references. Each chooses a winner for comprehensiveness, diversity, empowerment and overall quality. We report the overall choice. Invalid responses trigger a structured retry that can omit reasons.
+
+We reverse answer order for each judge and question. A method receives one point for two selections, half a point for one and zero for none. For $W$ consistent wins, $S$ splits and $L$ consistent losses, the pooled percentage is
+\[
+P=100\,(W+S/2)/(W+S+L).
+\]
+Each comparison has 168 ballots from 84 questions and two judges. Each ballot uses two directional decisions. A split means that the selection changed after reversal.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.76\textwidth]{../outputs/analysis/judge_scores.png}
+\caption{Overall preference for the first system in each comparison. Each judge scores 84 questions in both orders. The mean gives both judges equal weight. Scores above 50\% favor the first system under the half-credit rule.}
+\label{fig:judge}
+\end{figure*}
+
+\section{Results and Analysis}
+\begin{table}[t]
+\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+System & R-L & BERT & Cos. & Lex. & Sem.\\\midrule
+Zero-shot & .1136 & .8323 & .6972 & 39 & 4\\
+NaiveRAG & \textbf{.1318} & \textbf{.8435} & \textbf{.7243} & \textbf{52} & 10\\
+LightRAG & .1230 & .8357 & .7187 & 36 & 8\\\midrule
+v1 & .1184 & .8341 & .6954 & 34 & 7\\
+v2 & .1230 & .8371 & .7075 & 40 & 10\\
+Full & .1189 & .8354 & .7043 & 35 & 7\\
+No chain & .1221 & .8372 & .7076 & 40 & \textbf{12}\\
+No fusion & .1224 & .8356 & .7054 & 37 & 6\\
+\bottomrule
+\end{tabular}
+\caption{Group B results. The first three columns average ROUGE-L, BERTScore and cosine similarity over 24 answers. The last two count lexical and semantic matches out of 99 facts. Bold marks each column maximum.}
+\label{tab:metrics}
+\end{table}
+\subsection{Where does the coverage gap appear?}
+NaiveRAG leads on whole-answer metrics and lexical coverage (Table~\ref{tab:metrics}). It shares 31 lexical matches with Full and adds 21 unique ones. Full adds four. No chain leads on semantic matches with just 12 of 99 facts.
+
+Before generation, NaiveRAG contexts match 64 facts and Full contexts match 33. Of the 21 facts unique to NaiveRAG answers, 18 also match its context. For Full, 12 facts match only the context and 14 only the answer. Scattered words can match even if a passage never states the fact.
+
+\subsection{How stable are the preferences?}
+Full scores 56.85\% against NaiveRAG (Figure~\ref{fig:judge}), with 49 wins, 93 splits and 26 losses. Only 29.17\% of ballots consistently favor Full. On group B, Full scores 57.29\% despite lower reference coverage. Against LightRAG, Full scores 70.24\% with 76 wins, 84 splits and eight losses.
+
+Aya selects the second answer in 1,070 of 1,176 decisions and Qwen in 473. Aya splits on 488 of 588 ballots versus 177 for Qwen. Aya provides no reason for 1,173 decisions.
+
+Agreement on wins, splits and losses is 37.93\% (Cohen's $\kappa=0.0881$ \citealp{kappa}). In 355 of 365 disagreements, one judge splits. Only ten involve opposite consistent choices. Scores near 50\% can thus conceal strong position sensitivity.
+
+\subsection{Components, updates and cost}
+Both judges favor Full over no fusion (64.29\% for Qwen and 55.36\% for Aya). The chain comparison is less clear at 49.40\% and 54.17\%. Context lengths also vary between configurations, so these comparisons cannot isolate the contribution of graph structure alone.
+
+Full scores 52.22\% against v2 on the 45 questions whose annotated sources first become complete in v3, and 50.00\% on the 18 already covered by v1. Availability alone cannot establish retrieval.
+
+Indexing took 3.36 hours and 7,426 model calls for Full versus 9.20 hours and 1,367 calls for LightRAG. We cannot rank query speed because only the LightRAG timer includes retrieval.
+
+\subsection{Checking answers against the books}
+\paragraph{A name changes dynasties (question 80).}
+The question compares Chinese and Trần approaches to government. The first document of VPO 01 names Trịnh Tử-Sản in advice to Thái-Thúc. Full captures the balance between leniency and authority, yet calls the speaker Trần Tử Sản and places him in the Trần dynasty. The retrieved target already contains that name and attribution. This locates the error before answer generation, although the trace cannot distinguish extraction, merging and summarization as its origin. NaiveRAG associates Tử Sản with Tôn Tử. Qwen consistently selects Full and Aya selects NaiveRAG. Either winner would retain a historical error.
+
+\paragraph{Evidence beyond the list (question 82).}
+Full matches none of the four reference facts lexically, whereas NaiveRAG matches three. Full misses Mạc Đĩnh Chi's 1308 mission, yet correctly reports that Tát Chỉ Ngõa announced the accession of the Yuan emperor Văn Tông. Document 42 of VPO 03 supports this event and falls outside the question's annotated source list. Full also presents Triệu Tử Kỳ's participation with more certainty than the text allows. A single answer can omit expected facts, contribute valid evidence and overstate a conjecture.
+
+\paragraph{A missing editorial note (question 78).}
+In VPO 03, document 24 dates Trần Thánh Tông's visit to Thiên Trường to 1289. Document 13 identifies an overlap with a poem by Trần Quang Khải. Neither Full nor the no-chain variant mentions the year or that author's name. Expansion failed to recover both details.
+\section{Conclusion and Future Work}
+On this collection, dense passages preserve more reference keywords, while hierarchical summaries receive higher pooled preferences. The distinction matters for readers who need to verify an attribution. Our small factual subset, incomplete references and order-sensitive judges limit generalization. We plan to ask Vietnamese readers to assess individual claims against passages and score thematic synthesis separately.
+
+\section{Proposed Improvements}
+We propose pairing summaries with source spans under a fixed budget and rechecking dates and uncertainty on the same 99 facts. A second test would flag ambiguous name merges for review. The log shows both a plausible correction from Trần Thải Tông to Trần Thái Tông and a conflation of Nguyễn Dữ with Nguyễn Du.
+
+\section{Data, Code and Notebooks}
+Our \href{https://github.com/LGKAI/TagRAG/tree/3e96a13}{GitHub snapshot} includes data, code, Kaggle notebooks, outputs and the \href{https://github.com/LGKAI/TagRAG/tree/3e96a13/outputs/analysis}{analysis and figure}.
+\bibliography{references}
+\end{document}

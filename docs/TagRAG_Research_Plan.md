@@ -70,15 +70,21 @@ Với đầu vào là câu hỏi tiếng Việt và kho văn bản Hán–Việt
 
 ### 5.3. Báo cáo tiếng Anh theo ACL Short Paper
 
-- [ ] Đối chiếu [hướng dẫn học phần](Hướng%20dẫn%20đề%20tài%20LM.pdf) và [mẫu ACL](https://github.com/acl-org/acl-style-files). Tối đa 4 trang nội dung chính, tài liệu tham khảo tính riêng.
-- [ ] Dự kiến trang 1 trình bày bài toán, ví dụ đầu vào/đầu ra và nghiên cứu liên quan. Trang 2 mô tả dữ liệu, sơ đồ, phương pháp và thiết lập. Trang 3 dành cho kết quả chính và ablation. Trang 4 dành cho phân tích lỗi, giới hạn, kết luận, cải tiến và liên kết dữ liệu.
-- [ ] Trích dẫn bài gốc, ngữ liệu, mô hình, thư viện, mã và hình kế thừa. Phân biệt kết quả nhóm đo với giả thuyết về nguyên nhân. Kiểm tra liên kết Drive sau bước 5.5.
+- [x] Đối chiếu [hướng dẫn học phần](Hướng%20dẫn%20đề%20tài%20LM.pdf) và [mẫu ACL](https://github.com/acl-org/acl-style-files). Học phần cho phép 4 trang nội dung chính và tính riêng tài liệu tham khảo. Nhóm chọn gói gọn toàn bộ PDF trong 4 trang.
+- [x] Trang 1 trình bày bài toán, ví dụ đầu vào/đầu ra và nghiên cứu liên quan. Trang 2 mô tả dữ liệu, phương pháp và thiết lập. Trang 3 dành cho kết quả chính và ablation. Trang 4 dành cho phân tích lỗi, giới hạn, kết luận, cải tiến, liên kết dữ liệu và tài liệu tham khảo.
+- [x] Trích dẫn bài gốc, ngữ liệu, mô hình và công cụ. Dùng hình từ bước 5.1 và phân tích các câu 78, 80, 82. Báo cáo liên kết tới phiên bản GitHub 3e96a13.
+- [ ] Sau bước 5.5, thêm liên kết Google Drive của gói mã nguồn và dữ liệu nén vào mục 9 theo hướng dẫn học phần. Kiểm tra quyền tải và biên dịch lại để đảm bảo PDF vẫn có 4 trang.
 
-**Đầu ra** gồm `paper/main.tex`, `paper/references.bib`, hình và `paper/main.pdf`. Kiểm tra bố cục, giới hạn trang, trích dẫn và số liệu.
+**Đầu ra** gồm [báo cáo PDF](../paper/main.pdf), [mã LaTeX](../paper/main.tex), [tài liệu tham khảo](../paper/references.bib) và [hình](../outputs/analysis/judge_scores.png). Từ thư mục gốc, chạy `tectonic paper/main.tex` trên máy có Times New Roman.
 
 ### 5.4. Slide và trình bày
 
-- [ ] Tối đa 20 slide kể cả tiêu đề và tài liệu tham khảo. Dự kiến 16 slide gồm 3 slide mở đầu và ví dụ, 4 về dữ liệu và phương pháp, 2 về thiết lập, 5 về kết quả và lỗi, 2 về kết luận và nguồn.
+- [ ] Chốt kịch bản 16 slide (giới hạn 20, kể cả tiêu đề và tài liệu tham khảo).
+  - 1–3. Giới thiệu nhóm, bài toán và câu 82 làm ví dụ về bằng chứng cần tìm.
+  - 4–7. Ba cuốn sách, quá trình tạo nhãn, cách mở rộng ngữ cảnh và cập nhật v1–v3.
+  - 8–9. Tám cấu hình, 84 câu hỏi, 99 dữ kiện và quy tắc đảo thứ tự câu trả lời.
+  - 10–14. Độ phủ 35/99 so với 52/99, điểm ưu tiên 56,85% và tỷ lệ thắng 29,17%, độ nhạy với thứ tự, ablation và chi phí, đối chiếu câu 80 và 82 với văn bản gốc.
+  - 15–16. Kết luận, cải tiến đề xuất và tài liệu tham khảo.
 - [ ] Chuẩn bị lời nói và câu hỏi phản biện về lựa chọn baseline, độ tin cậy của judge, tác động của OCR và chi phí. Đối chiếu số liệu giữa slide, bài viết và bảng gốc.
 
 **Đầu ra** gồm `slides/TagRAG_Presentation.pptx` và ghi chú thuyết trình.
