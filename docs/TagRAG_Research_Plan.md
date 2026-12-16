@@ -1,8 +1,15 @@
 # Kế hoạch nghiên cứu TagRAG trên ngữ liệu Hán–Việt
 
-Cập nhật ngày 15/12/2026 · Nhóm Khoa, Hiếu, Kin và Khánh
+Cập nhật ngày 16/12/2026
 
-**Step 1–4 đã hoàn tất. Khánh phụ trách toàn bộ Step 5.** Thực hiện lần lượt từng mục 5.1–5.5 và đánh dấu khi đã kiểm tra đầu ra. Việc tiếp theo là lập bảng phân tích ở 5.1.
+| Họ và tên | MSSV | Vai trò |
+|---|---|---|
+| Lê Gia Khánh | 24122005 | Nhóm trưởng |
+| Trần Trung Hiếu | 24122033 | Thành viên |
+| Phạm Chấn Khoa | 24122038 | Thành viên |
+| Cái Hoàng Bảo Kin | 24122040 | Thành viên |
+
+**Step 1–4, 5.1 và 5.2 đã hoàn tất. Khánh phụ trách toàn bộ Step 5.** Thực hiện lần lượt từng mục 5.1–5.5 và đánh dấu khi đã kiểm tra đầu ra. Việc tiếp theo là viết báo cáo ACL ở 5.3.
 
 ## Mục tiêu và câu hỏi nghiên cứu
 
@@ -42,24 +49,24 @@ Với đầu vào là câu hỏi tiếng Việt và kho văn bản Hán–Việt
 
 ## Step 5 — Phân tích và hoàn thiện bài nộp · Khánh
 
-### 5.1. Phân tích định lượng — thực hiện trước
+### 5.1. Phân tích định lượng ✓
 
-- [ ] Viết `src/analyze_results.py` đọc dữ liệu Step 1–4. Kiểm tra đủ mã câu, phương pháp, cặp và giám khảo trước khi tính. Xuất bảng và hình vào `outputs/analysis/`.
-- [ ] So sánh các phương pháp trên cùng 24 câu B. Kiểm tra vì sao NaiveRAG khớp 52/99 ý theo từ khóa còn TagRAG Full khớp 35/99. Ghi riêng kết quả nhóm A và CROSS.
-- [ ] Lập bảng điểm từng judge và điểm gộp, kèm số thắng, hòa, thua sau đảo thứ tự. Phân biệt điểm gộp 56,85% trước NaiveRAG và 70,24% trước LightRAG với tỷ lệ thắng cả hai lượt.
-- [ ] Phân tích độ nhạy theo giám khảo. Aya chọn vị trí thứ hai 1.070/1.176 lượt Overall, có 488/588 phiếu hòa. Hai judge đồng thuận 37,93%, κ = 0,0881. Ghi rõ 1.173 lượt Overall của Aya thiếu giải thích. Xem thêm các ca hai judge bất đồng.
-- [ ] So sánh Full với hai biến thể, v2 với v1 và Full với v2. Tách câu VPO_01 khi so cả ba phiên bản. Phân tích riêng câu mà tài liệu cần thiết chỉ xuất hiện ở phiên bản sau.
-- [ ] Đối chiếu thời gian lập chỉ mục TagRAG và LightRAG (3,36 và 9,20 giờ) với độ trễ trung bình (64,54 và 39,11 giây/câu). Ghi rõ cách đo và giới hạn so sánh.
+- [x] Viết `src/analyze_results.py` đọc dữ liệu Step 1–4. Kiểm tra đủ mã câu, phương pháp, cặp và giám khảo trước khi tính. Xuất bảng và hình vào `outputs/analysis/`.
+- [x] So sánh các phương pháp trên cùng 24 câu B. Kiểm tra vì sao NaiveRAG khớp 52/99 ý theo từ khóa còn TagRAG Full khớp 35/99. Ghi riêng kết quả nhóm A và CROSS.
+- [x] Lập bảng điểm từng judge và điểm gộp, kèm số thắng, hòa, thua sau đảo thứ tự. Phân biệt điểm gộp 56,85% trước NaiveRAG và 70,24% trước LightRAG với tỷ lệ thắng cả hai lượt.
+- [x] Phân tích độ nhạy theo giám khảo. Aya chọn vị trí thứ hai 1.070/1.176 lượt Overall, có 488/588 phiếu hòa. Hai judge đồng thuận 37,93%, κ = 0,0881. Ghi rõ 1.173 lượt Overall của Aya thiếu giải thích. Xem thêm các ca hai judge bất đồng.
+- [x] So sánh Full với hai biến thể, v2 với v1 và Full với v2. Tách câu VPO_01 khi so cả ba phiên bản. Phân tích riêng câu mà tài liệu cần thiết chỉ xuất hiện ở phiên bản sau.
+- [x] Đối chiếu thời gian lập chỉ mục TagRAG và LightRAG (3,36 và 9,20 giờ) với độ trễ trung bình (64,54 và 39,11 giây/câu). Ghi rõ cách đo và giới hạn so sánh.
 
-**Hoàn thành khi** có thể tạo lại bảng, hình và nhận xét từ dữ liệu trong Git. Đối chiếu từng số chính với báo cáo Step 4 và chọn danh sách ca cho 5.2.
+[Bảng, hình và các ca cần kiểm tra](../outputs/analysis/quantitative.md) · [Chi tiết từng phiếu bất đồng và từng ý](../outputs/analysis/quantitative.json). Chạy lại bằng `python -B src/analyze_results.py` với Matplotlib.
 
-### 5.2. Phân tích định tính và lỗi
+### 5.2. Phân tích định tính và lỗi ✓
 
-- [ ] Chọn 4–6 ca tiêu biểu. Bắt đầu với `q_061` (chi tiết trị dân), `q_075` (sự kiện lịch sử), `q_078` (vai trò chuỗi nhãn), `q_082` (ngoại giao liên sách) và `q_007` (tên riêng). Bổ sung ca TagRAG trả lời tốt có bằng chứng từ nguồn.
-- [ ] Với từng ca, đối chiếu câu hỏi, `source_doc_ids`, trích đoạn gốc, đáp án tham chiếu nếu có, ngữ cảnh truy xuất, câu trả lời và phiếu chấm. Xác định thông tin bị thiếu từ lúc truy xuất hay lúc sinh. Ghi “chưa xác định” khi thiếu bằng chứng.
-- [ ] Kiểm tra cả ví dụ sửa OCR thành công và trường hợp gộp nhầm như Nguyễn Dữ với Nguyễn Du. Chỉ quy lỗi câu trả lời cho OCR khi truy vết được ảnh hưởng.
+- [x] Đối chiếu sáu câu q_007, q_061, q_075, q_078, q_080 và q_082 với ngữ liệu, ngữ cảnh, câu trả lời và phiếu chấm.
+- [x] Kiểm tra gộp OCR đúng và sai. Chưa xác nhận được quan hệ nhân quả giữa gộp nhầm tên và q_007.
+- [x] Chọn q_080 (sai tên đã có trong ngữ cảnh) và q_082 (chi tiết có nguồn ngoài danh sách tham chiếu) cho báo cáo.
 
-**Đầu ra** gồm `outputs/analysis/case_studies.json` và `outputs/analysis/results_analysis.md`. Chọn hai ca ngắn có nguồn rõ nhất cho bài viết.
+[Báo cáo phân tích lỗi](../outputs/analysis/results_analysis.md) · [Bằng chứng theo từng câu](../outputs/analysis/case_studies.json).
 
 ### 5.3. Báo cáo tiếng Anh theo ACL Short Paper
 

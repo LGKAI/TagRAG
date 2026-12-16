@@ -2,6 +2,13 @@
 
 Đồ án Xử lý ngôn ngữ tự nhiên
 
+| Họ và tên | MSSV | Vai trò |
+|---|---|---|
+| Lê Gia Khánh | 24122005 | Nhóm trưởng |
+| Trần Trung Hiếu | 24122033 | Thành viên |
+| Phạm Chấn Khoa | 24122038 | Thành viên |
+| Cái Hoàng Bảo Kin | 24122040 | Thành viên |
+
 [Kế hoạch nghiên cứu và tiến độ Step 1–5](docs/TagRAG_Research_Plan.md)
 
 Nghiên cứu, thực nghiệm và cài đặt lại (reproduce) mô hình **TagRAG** dựa trên bài báo khoa học:
@@ -74,6 +81,7 @@ Project1_TagRAG/
 │   ├── graph/                         # Đồ thị, thống kê xây dựng và sơ đồ DAG
 │   ├── inference/                     # Câu trả lời và thống kê của 8 phương pháp
 │   ├── efficiency/                    # Bảng thời gian và chi phí
+│   ├── analysis/                      # Bảng, biểu đồ và dữ liệu đối chiếu Step 5.1
 │   └── evaluation/                    # Báo cáo, điểm tự động và 14 file phiếu chấm
 ├── docs/                              # Bài báo gốc, hướng dẫn đề tài LM, kế hoạch phân công & bàn giao
 ├── tests/
@@ -118,6 +126,14 @@ Bảng ghi điểm Overall của A. Mỗi giám khảo chấm từng câu theo h
 Trên 24 câu nhóm B, NaiveRAG đạt ROUGE-L F1 cao nhất (0,1318) và khớp 52/99 ý theo từ khóa. TagRAG Full đạt 0,1189 và khớp 35/99 ý. Các chỉ số này đo mức trùng khớp với đáp án tham chiếu.
 
 **Hạn chế khi diễn giải điểm Overall.** Aya chọn câu trả lời đứng thứ hai ở 1.070/1.176 lượt (90,99%). Sau đảo vị trí, Aya có 488/588 phiếu hòa và Qwen có 177/588. Hai giám khảo đồng thuận 37,93% (κ = 0,0881). Khi phân tích, cần trình bày riêng điểm từng giám khảo và đối chiếu ví dụ với nguồn.
+
+### Phân tích định lượng (Step 5.1)
+
+Chạy `python -B src/analyze_results.py` từ thư mục dự án với Python và Matplotlib. Script kiểm tra phiếu, tính lại điểm theo nhóm, đối chiếu từ khóa với ngữ cảnh và tạo [bảng, biểu đồ cùng danh sách ca cho Step 5.2](outputs/analysis/quantitative.md). Các chỉ số embedding dùng kết quả Kaggle đã lưu.
+
+### Phân tích định tính (Step 5.2)
+
+[Xem sáu trường hợp đã đối chiếu](outputs/analysis/results_analysis.md) và [dữ liệu kiểm chứng](outputs/analysis/case_studies.json). Hai ví dụ chính là q_080 về sai tên trong ngữ cảnh và q_082 về một sự kiện có căn cứ nằm ngoài các ý tham chiếu.
 
 ## 5. Chạy lại đánh giá trên Kaggle
 
