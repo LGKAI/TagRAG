@@ -1,11 +1,23 @@
 \documentclass[11pt]{article}
+\usepackage[numbers,square]{natbib}
+% Keep natbib's numbered list when ACL installs its author-year layout.
+\let\numberedrefs\thebibliography
+\let\endnumberedrefs\endthebibliography
 \usepackage[final]{acl}
+\let\thebibliography\numberedrefs
+\let\endthebibliography\endnumberedrefs
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{2pt}
 \usepackage{fontspec}
 \setmainfont{Times New Roman}
 \usepackage{graphicx,booktabs}
 \title{What Do Hierarchical Tags Preserve?\\Evaluating TagRAG on Vietnamese Classical Literature}
-\author{\mdseries Lê Gia Khánh (24122005, Team Lead) \qquad Trần Trung Hiếu (24122033)\\
-Phạm Chấn Khoa (24122038) \qquad Cái Hoàng Bảo Kin (24122040)}
+\author{\mdseries\begin{tabular}{@{}l@{\qquad}l@{}}
+Lê Gia Khánh & 24122005\\
+Trần Trung Hiếu & 24122033\\
+Phạm Chấn Khoa & 24122038\\
+Cái Hoàng Bảo Kin & 24122040
+\end{tabular}}
 \begin{document}
 \maketitle
 \begin{abstract}
@@ -112,7 +124,7 @@ Full scores 56.85\% against NaiveRAG (Figure~\ref{fig:judge}), with 49 wins, 93 
 
 Aya selects the second answer in 1,070 of 1,176 decisions and Qwen in 473. Aya splits on 488 of 588 ballots versus 177 for Qwen. Aya provides no reason for 1,173 decisions.
 
-Agreement on wins, splits and losses is 37.93\% (Cohen's $\kappa=0.0881$ \citealp{kappa}). In 355 of 365 disagreements, one judge splits. Only ten involve opposite consistent choices. Scores near 50\% can thus conceal strong position sensitivity.
+Agreement on wins, splits and losses is 37.93\% (Cohen's $\kappa=0.0881$ \citep{kappa}). In 355 of 365 disagreements, one judge splits. Only ten involve opposite consistent choices. Scores near 50\% can thus conceal strong position sensitivity.
 
 \subsection{Components, updates and cost}
 Both judges favor Full over no fusion (64.29\% for Qwen and 55.36\% for Aya). The chain comparison is less clear at 49.40\% and 54.17\%. Context lengths also vary between configurations, so these comparisons cannot isolate the contribution of graph structure alone.
