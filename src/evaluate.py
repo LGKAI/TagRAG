@@ -47,7 +47,7 @@ from openai_llm_client import OpenAICompatibleClient, load_config, strip_thinkin
 
 CRITERIA = ("Comprehensiveness", "Diversity", "Empowerment", "Overall Winner")
 
-# Standard 7 comparison pairs from docs/TagRAG_Research_Plan.md
+# Standard 7 comparison pairs from docs/TagRAG_Research_Plan.md (frozen Stage 4)
 DEFAULT_PAIRS: list[tuple[str, str, str]] = [
     ("tagrag_full_vs_zeroshot", "tagrag_full", "zeroshot"),
     ("tagrag_full_vs_naiverag", "tagrag_full", "naiverag"),
@@ -58,7 +58,14 @@ DEFAULT_PAIRS: list[tuple[str, str, str]] = [
     ("tagrag_full_vs_lightrag", "tagrag_full", "lightrag"),
 ]
 
-# Expected output file mapping
+# Optional Stage 5 extension pairs (run when selected or when tagrag_hybrid is present)
+OPTIONAL_PAIRS: list[tuple[str, str, str]] = [
+    ("tagrag_hybrid_vs_tagrag_full", "tagrag_hybrid", "tagrag_full"),
+    ("tagrag_hybrid_vs_naiverag", "tagrag_hybrid", "naiverag"),
+    ("tagrag_hybrid_vs_lightrag", "tagrag_hybrid", "lightrag"),
+]
+
+# Expected output file mapping (frozen 8 Stage 4 methods)
 METHOD_FILE_MAP: dict[str, tuple[str, str | None]] = {
     "zeroshot": ("zeroshot.jsonl", None),
     "naiverag": ("naiverag.jsonl", None),
@@ -68,6 +75,11 @@ METHOD_FILE_MAP: dict[str, tuple[str, str | None]] = {
     "tagrag_v1": ("tagrag_inc_v1_v2.jsonl", "tagrag_v1"),
     "tagrag_v2": ("tagrag_inc_v1_v2.jsonl", "tagrag_v2"),
     "lightrag": ("lightrag.jsonl", None),
+}
+
+# Optional Stage 5 extension methods (auto-discovered when present)
+OPTIONAL_METHOD_FILE_MAP: dict[str, tuple[str, str | None]] = {
+    "tagrag_hybrid": ("tagrag_hybrid.jsonl", None),
 }
 
 # Compact Vietnamese stopword list for Key-Fact lexical overlap scoring
@@ -131,7 +143,8 @@ def discover_method_outputs(outputs_dir: Path) -> dict[str, dict[str, dict[str, 
     methods: dict[str, dict[str, dict[str, Any]]] = {}
     if (outputs_dir / "inference").is_dir():
         outputs_dir = outputs_dir / "inference"
-    for method_name, (filename, filter_method) in METHOD_FILE_MAP.items():
+    all_method_files = {**METHOD_FILE_MAP, **OPTIONAL_METHOD_FILE_MAP}
+    for method_name, (filename, filter_method) in all_method_files.items():
         fpath = outputs_dir / filename
         if not fpath.is_file():
             continue
@@ -664,7 +677,7 @@ def run_judge_for_pairs(
     target_questions = questions[:limit_questions] if limit_questions else questions
     written_files: list[Path] = []
 
-    for pair_id, method_a, method_b in DEFAULT_PAIRS:
+    for pair_id, method_a, method_b in (DEFAULT_PAIRS + OPTIONAL_PAIRS):
         if selected_pairs and pair_id not in selected_pairs:
             continue
         if method_a not in methods or method_b not in methods:
@@ -849,6 +862,11 @@ def aggregate_all_results(
             outputs_dir / f"judge_{tag}_{pid}.jsonl"
             for tag in judge_tags for pid in pair_methods
         ]
+        for tag in judge_tags:
+            for pid, _, _ in OPTIONAL_PAIRS:
+                opt_path = outputs_dir / f"judge_{tag}_{pid}.jsonl"
+                if opt_path.is_file():
+                    judge_files.append(opt_path)
     else:
         judge_files = sorted(outputs_dir.glob("judge_*.jsonl"))
     for jfile in judge_files:
