@@ -677,7 +677,8 @@ def run_judge_for_pairs(
     target_questions = questions[:limit_questions] if limit_questions else questions
     written_files: list[Path] = []
 
-    for pair_id, method_a, method_b in (DEFAULT_PAIRS + OPTIONAL_PAIRS):
+    pairs_to_iter = (DEFAULT_PAIRS + OPTIONAL_PAIRS) if selected_pairs else DEFAULT_PAIRS
+    for pair_id, method_a, method_b in pairs_to_iter:
         if selected_pairs and pair_id not in selected_pairs:
             continue
         if method_a not in methods or method_b not in methods:
