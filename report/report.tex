@@ -12,9 +12,7 @@
 \setmainfont{Times New Roman}
 \usepackage{amsmath,amssymb}
 \usepackage{graphicx,booktabs}
-\usepackage{enumitem}
 \usepackage{microtype}
-\renewcommand{\arraystretch}{1.02}
 
 \title{What Do Hierarchical Tags Preserve?\\Evaluating TagRAG on Vietnamese Classical Literature}
 \author{\mdseries\begin{tabular}{@{}l@{\qquad}l@{}}
@@ -23,45 +21,37 @@ Trần Trung Hiếu & 24122033\\
 Phạm Chấn Khoa & 24122038\\
 Cái Hoàng Bảo Kin & 24122040
 \end{tabular}}
-\setlength{\textfloatsep}{6pt plus 1pt minus 2pt}
-\setlength{\dbltextfloatsep}{6pt plus 1pt minus 2pt}
-\setlength{\intextsep}{6pt plus 1pt minus 2pt}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We adapt TagRAG to three Vietnamese classical literature volumes and evaluate whether hierarchical summaries preserve the evidence needed for literary question answering. Across 84 questions and eight systems sharing \textsc{Qwen3-4B}, two open-weights judges assign full TagRAG 56.85\% pooled preference over \textsc{NaiveRAG} and 70.24\% over \textsc{LightRAG}, while indexing 2.74$\times$ faster than \textsc{LightRAG}. Yet on 24 multi-fact questions (99 annotated facts), \textsc{NaiveRAG} matches 52 facts lexically vs.\ 35 for TagRAG, a gap already present in retrieved contexts (64 vs.\ 33). Order reversal flips 93 of 168 ballots for TagRAG vs.\ \textsc{NaiveRAG} ($\kappa=0.0881$). Source audits reveal pre-generation entity misattribution, valid unannotated evidence, and diacritic merge collisions, showing why provenance checks must accompany preference scores.
+We adapt TagRAG to three Vietnamese volumes on medieval Sino-Vietnamese classical literature and evaluate whether hierarchical summaries preserve the evidence needed for scholarly question answering. Across 84 Vietnamese questions and eight retrieval configurations sharing one fixed generator (\textsc{Qwen3-4B}), two open-weights judges give full TagRAG a pooled preference of 56.85\% over dense passage retrieval (\textsc{NaiveRAG}) and 70.24\% over \textsc{LightRAG}, while indexing 2.74$\times$ faster than \textsc{LightRAG}. Yet on 24 multi-fact questions (99 annotated facts), \textsc{NaiveRAG} matches 52 facts lexically versus 35 for TagRAG—a gap already present in retrieved contexts (64 vs.\ 33). Reversing answer order flips 93 of 168 ballots for TagRAG vs.\ \textsc{NaiveRAG} ($\kappa=0.0881$). Source audits reveal pre-generation entity misattribution, valid evidence outside reference lists, and diacritic merge collisions, showing why provenance checks must accompany preference scores.
 \end{abstract}
 
 \section{Introduction}
-Literary and historical questions spanning multiple centuries require synthesizing biographies, poetry, and editorial notes across volumes. High-level thematic summaries connect distant passages coherently yet can omit the year, attribution, or qualification needed to verify a claim. Effective retrieval-augmented generation (RAG) for humanities corpora must balance \emph{global coverage} with \emph{verifiable factual fidelity}.
+Questions about classical literature and intellectual history often require synthesizing biographies, poetry, and editorial notes scattered across volumes. A thematic summary can connect distant passages coherently while dropping the exact year, author attribution, or textual qualification needed to verify a claim. Effective retrieval-augmented generation (RAG) for humanities corpora must therefore preserve both global themes and verifiable details.
 
-TagRAG \citep{tao} builds a hierarchy of domain tags over extracted object concepts and pre-fuses summaries for global reasoning and incremental updates. We study how this design transfers to Vietnamese OCR classical literature, where diacritic noise creates an acute entity-resolution dilemma: one accent difference may reflect a scanning error (\emph{Trần Thải Tông} $\rightarrow$ \emph{Trần Thái Tông}) or separate two unrelated authors (\emph{Nguyễn Dữ} vs.\ \emph{Nguyễn Du}).
+TagRAG \citep{tao} organizes extracted concepts into a hierarchy of domain tags and pre-fuses domain summaries for global reasoning and incremental updates. We study how this design transfers to Vietnamese classical literature digitized via optical character recognition (OCR), where diacritic noise creates an acute disambiguation dilemma: a missing accent may reflect a scanning error (\emph{Trần Thải Tông} $\rightarrow$ \emph{Trần Thái Tông}) or separate two unrelated authors (\emph{Nguyễn Dữ} vs.\ \emph{Nguyễn Du}).
 
-We ask three research questions:
-\begin{itemize}[leftmargin=1.1em,itemsep=0pt,topsep=1pt]
-    \item \textbf{RQ1:} Do LLM judges prefer hierarchical tag summaries over dense passage or graph baselines, and do those answers preserve verifiable facts?
-    \item \textbf{RQ2:} How do fusion, chain expansion, and sequential indexing affect quality and cost?
-    \item \textbf{RQ3:} How sensitive are LLM judges to answer order, and what errors appear in source traces?
-\end{itemize}
+Our main contributions are: (1) adapting TagRAG to a 543-chunk Vietnamese OCR corpus with OCR-aware variant merging, strict cycle prevention, and three-round sequential indexing; (2) evaluating eight configurations under one fixed generator on 84 Vietnamese questions with automatic, context-level, and bidirectional dual-judge metrics; and (3) auditing judge order sensitivity and tracing errors directly to source books.
 
 \section{Problem Description}
-Given a Vietnamese query $q$ and a multi-volume literary corpus $\mathcal{D}$, a retrieval system must assemble a bounded context $C(q)$ (capped at 3,200 estimated tokens) so that a fixed generator produces a structured Vietnamese answer $a$ connecting cross-volume themes while preserving exact names, dates, and epistemic qualifications. We illustrate this dual requirement using an abbreviated translation of Question~82:
+\paragraph{Formulation and scope.}
+Given a Vietnamese question $q$ and a multi-volume corpus $\mathcal{D}$, the system retrieves a bounded context $C(q)$ (up to 3,200 estimated tokens) and generates a grounded Vietnamese answer $a$ (up to 768 output tokens) that connects relevant passages while preserving names, dates, and uncertainty. We focus on retrieval-induced evidence preservation under a fixed generator; OCR post-correction of raw scans and model fine-tuning lie outside our scope.
 
-\paragraph{Input ($q_{82}$).} \emph{Which authors across the second and third volumes appear in accounts of diplomatic missions to China or receptions of foreign envoys, and with which events?}
-
-\paragraph{Expected evidence.} A grounded answer should link Mạc Đĩnh Chi to his 1308 envoy mission to Yuan China and distinguish firmly attested events from editorial conjectures regarding accompanying envoys. Because the corpus contains more valid diplomatic episodes than any fixed reference checklist, both recall of annotated facts and source verification of extra claims are essential.
+\paragraph{Illustrative example ($q_{82}$).}
+\emph{Input:} ``Which authors in the second and third volumes appear in accounts of missions to China or receptions of foreign envoys, and with which events?'' \emph{Expected output:} A grounded synthesis linking Mạc Đĩnh Chi to his 1308 envoy mission to Yuan China and other attested missions, while distinguishing documented journeys from editorial conjectures about accompanying envoys. Because the corpus contains more valid diplomatic episodes than any fixed checklist, evaluation must combine reference coverage with source verification.
 
 \section{Related Work}
-Standard RAG conditions generation on top-$k$ retrieved text chunks \citep{lewis}, excelling at localized facts but struggling with corpus-wide synthesis. Graph-based systems such as \textsc{LightRAG} \citep{guo} extract entity--relation graphs for dual-level retrieval, yet remain costly to index and prone to entity explosion. \textsc{TagRAG} \citep{tao} replaces community detection with a directed acyclic graph (DAG) of domain tag chains and fused domain summaries, enabling linear incremental updates. We adapt \textsc{TagRAG} to Vietnamese OCR texts and systematically evaluate ablations and sequential updates. Differences in language, corpus noise, generator scale, and judge models preclude direct numerical comparison with \citet{tao}.
+Standard RAG conditions generation on top-$k$ dense passages \citep{lewis}, excelling at localized facts but struggling with corpus-wide synthesis. Graph-based approaches such as \textsc{LightRAG} \citep{guo} extract entity--relation graphs for hybrid retrieval yet incur high indexing cost and entity proliferation. \textsc{TagRAG} \citep{tao} introduces a directed acyclic graph (DAG) of hierarchical domain tag chains and fused domain summaries to support global reasoning and incremental insertion. Because our Vietnamese OCR corpus, generator scale, and judge setup differ from \citet{tao}, raw scores are not directly comparable across papers.
 
 \section{Method}
-\paragraph{Corpus and incremental schedule.}
-Our corpus (\textsc{Vi-HanNom-RAG}) compiles 99 logical documents (372,281 cleaned words; $\approx$588.6K estimated tokens) from three Vietnamese classical literature volumes digitized via VietOCR and embedded PDF text \citep{corpus}. Documents are split into chunks of $\approx$820 whitespace units with 70-unit overlap (543 chunks total, matching the 1,200-token chunk scale in \citealp{tao}). To test incremental updating, we index the volumes sequentially in three rounds (\textsc{v1}, \textsc{v2}, \textsc{v3}/\textsc{Full}) and save every snapshot. Table~\ref{tab:books} summarizes graph growth and reuse: round \textsc{v3} keeps 1,495 of 1,682 existing domain summaries unchanged (88.9\% reuse), avoiding full graph reconstruction.
+\paragraph{Corpus and incremental updates.}
+We build \textsc{Vi-HanNom-RAG} from 99 logical documents across three Vietnamese classical literature volumes digitized via VietOCR and embedded PDF text (372,281 cleaned words; $\approx$588.6K estimated tokens) \citep{corpus}. After filtering running headers and garbled OCR spans, residual diacritic errors remain in VPO~01 and VPO~03. Texts are segmented into 543 chunks ($\approx$820 whitespace units, 70-unit overlap, matching the 1,200-token chunks of \citet{tao}). We index volumes sequentially in three rounds (\textsc{v1}, \textsc{v2}, \textsc{v3}/\textsc{Full}) and save every snapshot (Table~\ref{tab:books}). Round \textsc{v3} reuses 1,495 of 1,682 existing domain summaries unchanged (88.9\% reuse), avoiding full graph rebuilds.
 
 \begin{table}[t]
-\centering\footnotesize
+\centering\small
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lrrrrrr@{}}
 \toprule
@@ -71,38 +61,34 @@ v2 & 220 & 1,219 & 1,682 & 1,796 & 84.5\% & 1.09\\
 v3 & 543 & 2,724 & 3,637 & 3,935 & 88.9\% & 1.94\\
 \bottomrule
 \end{tabular}
-\caption{Incremental TagRAG index scaling across VPO~01 (\emph{Hán Văn Tinh Túy}), VPO~02 (\emph{Thể Loại Từ Việt Nam Thời Trung Đại}), and VPO~03 (\emph{Thơ Văn Lý--Trần, II, Quyển Thượng}). Cumulative build time is 3.36\,h (7,426 calls).}
+\caption{Incremental TagRAG scaling across VPO~01 (\emph{Hán Văn Tinh Túy}), VPO~02 (\emph{Thể Loại Từ Việt Nam Thời Trung Đại}), and VPO~03 (\emph{Thơ Văn Lý--Trần, II, Quyển Thượng}). Cumulative build time: 3.36\,h (7,426 calls).}
 \label{tab:books}
 \end{table}
 
-\paragraph{Hierarchy construction and Vietnamese adaptations.}
-For each chunk, \textsc{Qwen3-4B} extracts up to eight Vietnamese object tags ($V_o$) and relations ($E_o$) using localized Appendix~C prompts. We add two domain adaptations: (i) \emph{OCR-aware variant consolidation}, merging punctuation and diacritic variants (287 merge events across 158 unique tone/spelling rules in \textsc{v3}), and (ii) \emph{strict cycle prevention}, rejecting any proposed domain edge that creates a path back to an ancestor (75 cycles prevented; verified valid DAG with max depth~3). Each object tag is mapped to a chain rooted at \emph{Medieval Sino-Vietnamese Literature and Thought}, and domain-centric summaries are fused top-down. Measuring BGE-M3 semantic inheritance across all 3,935 parent--child edges yields a mean cosine similarity of 0.8215 (0.9080 on L0$\rightarrow$L1) versus 0.6460 for 2,000 random non-edge pairs ($+0.1755$), confirming coherent hierarchical abstraction.
+\paragraph{Hierarchy construction and adaptations.}
+From each chunk, \textsc{Qwen3-4B} extracts up to eight Vietnamese object tags ($V_o$) and relations ($E_o$) via localized Appendix~C prompts. We add two engineering adaptations: (i) \emph{OCR-aware variant consolidation}, merging punctuation and diacritic variants (287 merge events across 158 unique tone/spelling rules in \textsc{v3}); and (ii) \emph{strict cycle prevention}, rejecting edges that create ancestor paths (75 cycles blocked; valid DAG of max depth~3). Objects attach to domain chains rooted at \emph{Medieval Sino-Vietnamese Literature and Thought}, and summaries are fused top-down. BGE-M3 semantic inheritance across all 3,935 parent--child edges averages 0.8215 cosine similarity (0.9080 on L0$\rightarrow$L1) versus 0.6460 for 2,000 random non-edge pairs ($+0.1755$), verifying coherent hierarchical abstraction.
 
-\paragraph{Retrieval and compared systems.}
-We embed queries and summaries with \textsc{BGE-M3} \citep{m3}. \textsc{Full} selects the top-3 domain tags by cosine similarity, expands ancestors in breadth-first order plus up to two direct children per target within a 3,200-token context budget, and prompts the generator. We compare eight configurations: \textsc{Zero-shot} (no context), \textsc{NaiveRAG} (top-6 raw chunks under the same 3,200-token cap), \textsc{LightRAG} \citep{guo} in hybrid mode, incremental snapshots \textsc{v1} and \textsc{v2}, \textsc{Full} (\textsc{v3}), \textsc{No chain} (target summaries only), and \textsc{No fusion} (re-embedding raw domain descriptions without fused summaries).
+\paragraph{Retrieval and baselines.}
+Using \textsc{BGE-M3} \citep{m3}, \textsc{Full} retrieves the top-3 domain summaries, expands ancestors in breadth-first order plus up to two direct children per target within 3,200 tokens, and prompts the generator. We evaluate eight configurations: \textsc{Zero-shot} (no context), \textsc{NaiveRAG} (top-6 raw chunks under the same 3,200-token cap), \href{https://github.com/HKUDS/LightRAG}{\textsc{LightRAG}} \citep{guo} in hybrid mode, snapshots \textsc{v1} and \textsc{v2}, \textsc{Full} (\textsc{v3}), \textsc{No chain} (target domains only), and \textsc{No fusion} (re-embedding raw descriptions without fused summaries).
+
+\section{Experimental Setup}
+\paragraph{Evaluation questions and generator.}
+All eight systems answer the same 84 Vietnamese questions (672 answers; max pairwise Jaccard 0.3800; evaluation-only split): \textbf{Group~A} contains 60 global synthesis questions (5 scholar roles $\times$ 4 tasks $\times$ 3 questions); \textbf{Group~B} contains 24 multi-fact questions with curated reference answers (mean 205 words) and 99 atomic facts. Across both groups, 24 questions require cross-book synthesis (\textsc{CROSS}), while 18, 21, and 21 target VPO~01, 02, and 03. All methods share \textsc{Qwen3-4B} \citep{qwen} (thinking disabled, 768-token output limit) served via \href{https://github.com/vllm-project/vllm}{vLLM} on Kaggle (2$\times$ Tesla T4 GPUs).
+
+\paragraph{Automatic and pairwise evaluation.}
+On Group~B, we compute Vietnamese word-level \textsc{ROUGE-L} F1 \citep{lin}, \textsc{BERTScore} F1 with \textsc{XLM-RoBERTa-large} \citep{bert}, \textsc{BGE-M3} cosine similarity, and two fact-recall rules: \emph{Lexical} ($\ge$45\% content-token overlap, $\ge$50\% numeric match, 0.85 credit for diacritic-stripped fallback) and \emph{Semantic} (max sentence cosine $\ge$0.72). Across all 84 questions, two independent open-weights judges—\textsc{Qwen2.5-14B-Instruct-AWQ} \citep{judge} and \textsc{Aya Expanse 8B AWQ} \citep{aya}—compare seven pairs at temperature~0 without sources across comprehensiveness, diversity, empowerment, and overall quality in both orders (168 ballots/pair). With consistent wins $W$, splits $S$, and losses $L$, pooled preference is $P=100\,(W+S/2)/(W+S+L)$; we also report strict double-order win rate $100\,W/N$ and Cohen's $\kappa$ \citep{kappa}.
 
 \begin{figure*}[t]
 \centering
-\includegraphics[width=.54\textwidth]{../outputs/analysis/judge_scores.png}
-\vspace{-6pt}
-\caption{Pairwise overall preference $P$ (\%) for the first system across all seven comparisons (84 questions $\times$ 2 orders $\times$ 2 judges = 168 ballots/pair). Splits receive half credit; dashed line marks 50\% parity.}
+\includegraphics[width=.68\textwidth]{../outputs/analysis/judge_scores.png}
+\caption{Pairwise overall preference $P$ (\%) for the first system across seven comparisons (84 questions $\times$ 2 orders $\times$ 2 judges = 168 ballots/pair). Splits earn half credit; the dashed line marks 50\% parity.}
 \label{fig:judge}
 \end{figure*}
 
-\section{Experimental Setup}
-\paragraph{Evaluation benchmark.}
-All eight configurations answer the same 84 Vietnamese questions (672 answers total; max pairwise question Jaccard 0.3800): \textbf{Group~A} comprises 60 global synthesis questions spanning five scholar personas $\times$ four tasks $\times$ three questions; \textbf{Group~B} comprises 24 grounded multi-fact questions paired with curated reference answers (mean 205 words) and 99 atomic facts. Across both groups, 24 questions require cross-book synthesis (\textsc{CROSS}), while 18, 21, and 21 target VPO~01, 02, and 03 respectively.
-
-\paragraph{Fixed generation and reference metrics.}
-All systems share \textsc{Qwen3-4B} \citep{qwen} (thinking disabled, 768-token output cap) served via \href{https://github.com/vllm-project/vllm}{vLLM} on Kaggle (2$\times$ Tesla T4 GPUs). On Group~B, we compute Vietnamese word-level \textsc{ROUGE-L} F1 \citep{lin}, \textsc{BERTScore} F1 with \textsc{XLM-RoBERTa-large} \citep{bert}, \textsc{BGE-M3} answer--reference cosine similarity, and two atomic fact-recall rules: \emph{Lexical} ($\ge$45\% content-token overlap, $\ge$50\% numeric-token match, with 0.85 credit for diacritic-stripped fallback) and \emph{Semantic} (max sentence cosine $\ge$0.72).
-
-\paragraph{Bidirectional pairwise judging.}
-Two independent open-weights judges—\textsc{Qwen2.5-14B-Instruct-AWQ} \citep{judge} and \textsc{Aya Expanse 8B AWQ} \citep{aya}—score seven pairs at temperature~0 without sources or references across comprehensiveness, diversity, empowerment, and overall quality in both orders (168 ballots/pair). Earning 1 point for two wins ($W$), 0.5 for a split ($S$), and 0 for two losses ($L$), pooled preference is $P = 100\,(W + S/2)/(W + S + L)$. We also report strict win rate $100\,W/N$ and Cohen's $\kappa$ \citep{kappa}.
-
 \section{Results and Analysis}
 \begin{table}[t]
-\centering\footnotesize
-\setlength{\tabcolsep}{3.5pt}
+\centering\small
+\setlength{\tabcolsep}{3.8pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
 System & R-L & BERT & Cos. & Lex. & Sem.\\\midrule
@@ -116,16 +102,16 @@ No chain & .1221 & .8372 & .7076 & 40 & \textbf{12}\\
 No fusion & .1224 & .8356 & .7054 & 37 & 6\\
 \bottomrule
 \end{tabular}
-\caption{Group~B automatic metrics (24 questions, 99 facts): mean \textsc{ROUGE-L} F1, \textsc{BERTScore} F1, \textsc{BGE-M3} cosine, and lexical/semantic fact hits. Bold marks column maxima.}
+\caption{Group~B automatic results (24 questions, 99 facts): mean \textsc{ROUGE-L} F1, \textsc{BERTScore} F1, \textsc{BGE-M3} cosine, and lexical/semantic fact hits.}
 \label{tab:metrics}
 \end{table}
 
 \begin{table}[t]
-\centering\footnotesize
+\centering\small
 \setlength{\tabcolsep}{3pt}
 \begin{tabular}{@{}lrrrrr@{}}
 \toprule
-Comparison (A vs.\ B) & Qwen & Aya & Pool & Strict & CROSS\\\midrule
+Pair (A vs.\ B) & Qwen & Aya & Pool & Strict & CROSS\\\midrule
 Full vs.\ Zero-shot & 64.9 & 58.9 & \textbf{61.9} & 36.3 & 64.6\\
 Full vs.\ NaiveRAG & 60.1 & 53.6 & \textbf{56.9} & 29.2 & 54.2\\
 Full vs.\ LightRAG & 82.7 & 57.7 & \textbf{70.2} & 45.2 & 76.0\\
@@ -135,49 +121,37 @@ v2 vs.\ v1 & 63.7 & 49.4 & \textbf{56.6} & 23.2 & 58.3\\
 Full vs.\ v2 & 54.8 & 48.2 & \textbf{51.5} & 22.6 & 54.2\\
 \bottomrule
 \end{tabular}
-\caption{Overall pairwise preference (\%) for system~A by judge, pooled mean, strict double-order win rate, and cross-book subset (24 \textsc{CROSS} questions).}
+\caption{Overall preference (\%) for system~A by judge, pooled mean, strict double-order wins, and 24 \textsc{CROSS} queries.}
 \label{tab:pairwise}
 \end{table}
 
 \subsection{Factual Coverage Gap Starts at Retrieval}
-\begin{figure*}[t]
-\centering
-\includegraphics[width=.58\textwidth]{../outputs/analysis/coverage_cost.png}
-\vspace{-6pt}
-\caption{Trade-off across Group~B lexical fact hits (/99), cumulative index build time (h), and mean query latency (s/q). \textsc{TagRAG Full} indexes 2.74$\times$ faster than \textsc{LightRAG} while trailing \textsc{NaiveRAG} in local lexical recall.}
-\label{fig:cost}
-\end{figure*}
-On Group~B, \textsc{NaiveRAG} leads every whole-answer metric and matches 52 of 99 facts lexically—17 more than \textsc{Full} (Table~\ref{tab:metrics}). Comparing individual facts shows 31 shared matches, 21 unique to \textsc{NaiveRAG}, 4 unique to \textsc{Full}, and 43 missed by both. \textsc{No chain} edges out \textsc{Full} on both lexical (40 vs.\ 35) and semantic matches (12 vs.\ 7), indicating that adding broad ancestor summaries can crowd out localized details under a 768-token output ceiling.
+\textsc{NaiveRAG} leads all whole-answer metrics and matches 52 of 99 facts lexically—17 more than \textsc{Full} (Table~\ref{tab:metrics}). They share 31 matches; \textsc{NaiveRAG} adds 21 unique matches, \textsc{Full} adds 4, and both miss 43. \textsc{No chain} also exceeds \textsc{Full} (40 vs.\ 35 lexical; 12 vs.\ 7 semantic), showing that broad ancestor summaries can crowd out localized details under a 768-token output ceiling.
 
-Applying the same lexical matcher to \emph{retrieved contexts before generation} reveals that \textsc{NaiveRAG} contexts cover 64 facts versus only 33 for \textsc{Full}. Of the 21 facts uniquely matched by \textsc{NaiveRAG} answers, 18 already appear in its retrieved chunks. For \textsc{Full}, 12 facts appear only in context and 14 only in answers (parametric recall or scattered tokens). Thus, factual compression occurs primarily during domain summarization and retrieval rather than generation.
+Scoring \emph{retrieved contexts before generation} reveals that \textsc{NaiveRAG} contexts match 64 facts versus 33 for \textsc{Full}; 18 of \textsc{NaiveRAG}'s 21 unique answer hits already appear in its chunks. For \textsc{Full}, 12 facts appear only in context and 14 only in answers. Factual loss thus originates mainly in summary compression and retrieval.
 
-\subsection{Judge Preferences and Position Sensitivity}
-Across all 84 questions (Figure~\ref{fig:judge}, Table~\ref{tab:pairwise}), \textsc{Full} exceeds 50\% pooled preference in every pair: 61.90\% vs.\ \textsc{Zero-shot}, 56.85\% vs.\ \textsc{NaiveRAG}, and 70.24\% vs.\ \textsc{LightRAG} (rising to 76.04\% on \textsc{CROSS} queries). Remarkably, on Group~B, judges still prefer \textsc{Full} over \textsc{NaiveRAG} (57.29\%) despite lower reference fact coverage, rewarding cohesive thematic synthesis.
+\subsection{Judge Preferences and Order Sensitivity}
+Across all 84 questions (Figure~\ref{fig:judge}, Table~\ref{tab:pairwise}), \textsc{Full} exceeds 50\% pooled preference in every pair: 61.90\% vs.\ \textsc{Zero-shot}, 56.85\% vs.\ \textsc{NaiveRAG}, and 70.24\% vs.\ \textsc{LightRAG} (76.04\% on \textsc{CROSS}). Even on Group~B, judges prefer \textsc{Full} over \textsc{NaiveRAG} (57.29\%) despite lower fact recall, rewarding cohesive synthesis.
 
-However, order-reversal auditing exposes severe judge instability. In \textsc{Full} vs.\ \textsc{NaiveRAG}, 49 ballots are consistent wins for \textsc{Full} (29.17\% strict win rate), 26 for \textsc{NaiveRAG}, and 93 are splits. Across all 1,176 directional decisions, \textsc{Aya} chooses position~2 in 1,070 cases (90.99\%), splits on 488 of 588 ballots, and omits JSON explanations in 1,173 cases, whereas \textsc{Qwen} selects position~2 in 473 cases (40.22\%) and splits on 177 ballots. Inter-judge agreement on win/split/loss outcomes is 37.93\% ($\kappa=0.0881$); 355 of 365 disagreements stem from one judge splitting, with only 10 opposite consistent choices. Half-credit pooled scores near 50\% therefore mask substantial position sensitivity and should never be reported without strict win rates.
+Yet order-reversal auditing exposes severe instability. For \textsc{Full} vs.\ \textsc{NaiveRAG}, 49 ballots consistently favor \textsc{Full} (29.17\% strict wins), 26 favor \textsc{NaiveRAG}, and 93 split. Across 1,176 directional decisions, \textsc{Aya} picks position~2 in 1,070 cases (90.99\%), splits on 488 of 588 ballots, and omits reasons in 1,173 cases, versus 473 position-2 picks and 177 splits for \textsc{Qwen}. Inter-judge agreement is 37.93\% ($\kappa=0.0881$); 355 of 365 disagreements involve one split and only 10 are opposite consistent choices. Half-credit scores near 50\% can therefore conceal strong position bias.
 
-\subsection{Ablations, Incremental Updates, and Cost}
-Both judges favor \textsc{Full} over \textsc{No fusion} (64.29\% Qwen; 55.36\% Aya), confirming that object-level knowledge fusion improves summaries. \textsc{Full} vs.\ \textsc{No chain} diverges across judges (49.40\% Qwen; 54.17\% Aya), and because context triples (987 vs.\ 3,004 tokens), expansion cannot be isolated from length.
-
-Sequentially, \textsc{v2} beats \textsc{v1} (56.55\%; 63.69\% Qwen), while \textsc{Full} vs.\ \textsc{v2} gains modestly (52.22\% on the 45 questions completed in \textsc{v3}; 50.00\% on the 18 covered since \textsc{v1}), showing indexing alone does not ensure retrieval. On cost (Figure~\ref{fig:cost}), \textsc{Full} indexes in 3.36\,h (7,426 calls) vs.\ 9.20\,h (1,367 calls) for \textsc{LightRAG} (2.74$\times$ faster), whereas \textsc{NaiveRAG} embeds chunks in 109.6\,s with zero LLM calls. Query latency is not ranked against \textsc{LightRAG} because only its timer includes retrieval.
+\subsection{Ablations, Updates, and Cost}
+Both judges prefer \textsc{Full} over \textsc{No fusion} (64.29\% Qwen; 55.36\% Aya), validating object-to-domain knowledge fusion. By contrast, \textsc{Full} vs.\ \textsc{No chain} splits judges (49.40\% vs.\ 54.17\%) while tripling context length (987 to 3,004 tokens), confounding graph expansion with length. Sequentially, \textsc{v2} improves over \textsc{v1} (56.55\%), whereas \textsc{Full} vs.\ \textsc{v2} yields 52.22\% on the 45 questions completed in \textsc{v3} and 50.00\% on the 18 covered since \textsc{v1}, showing that indexing does not guarantee retrieval. Indexing \textsc{Full} took 3.36\,h (7,426 calls) vs.\ 9.20\,h (1,367 calls) for \textsc{LightRAG} (2.74$\times$ faster) and 109.6\,s (0 calls) for \textsc{NaiveRAG}; query latency is not ranked against \textsc{LightRAG} because only its timer includes retrieval.
 
 \subsection{Source-Level Error Analysis}
-Tracing diagnostic cases back to \texttt{corpus\_docs.jsonl} clarifies why automated metrics and judge preferences diverge:
-\begin{itemize}[leftmargin=1.1em,itemsep=1pt,topsep=2pt]
-    \item \textbf{Pre-generation corruption ($q_{80}$).} VPO~01 Doc.~1 records \emph{Trịnh Tử-Sản} advising \emph{Thái-Thúc}. \textsc{Full} retains the governance theme but renames him \emph{Trần Tử Sản} in the Trần dynasty—already present in the retrieved L2 tag, locating the error before generation. \textsc{NaiveRAG} links Tử Sản with Tôn Tử; judges split across systems, so neither winner is historically accurate.
-    \item \textbf{Valid unannotated evidence ($q_{82}$).} \textsc{Full} scores 0/4 lexically (omitting Mạc Đĩnh Chi's 1308 mission), yet rightly cites envoy Tát Chỉ Ngõa announcing Yuan Emperor Văn Tông's accession (VPO~03 Doc.~42, outside the reference list), while overstating an editorial conjecture about Triệu Tử Kỳ.
-    \item \textbf{Missing philological details ($q_{78}, q_{61}, q_{75}$).} In $q_{78}$, neither \textsc{Full} nor \textsc{No chain} recovers the 1289 date or Trần Quang Khải despite 3$\times$ longer context. In $q_{61}$, \textsc{Full} misattributes Thiệu Công's ``river-damming'' metaphor to Tử Sản. In $q_{75}$, \textsc{Full} leads lexically (3/4 vs.\ 2/4) yet loses both judges, while both systems contain attribution errors.
-\end{itemize}
+Tracing diagnostic answers back to \texttt{corpus\_docs.jsonl} clarifies metric--judge divergence:
+(1)~\textbf{Pre-generation corruption ($q_{80}$):} VPO~01 Doc.~1 records \emph{Trịnh Tử-Sản} advising \emph{Thái-Thúc}, yet \textsc{Full} calls him \emph{Trần Tử Sản} of the Trần dynasty—an error already in the retrieved L2 tag, locating corruption at indexing. \textsc{NaiveRAG} links Tử Sản to Tôn Tử, and judges split across two flawed answers.
+(2)~\textbf{Valid unannotated evidence ($q_{82}$):} \textsc{Full} scores 0/4 lexically (missing Mạc Đĩnh Chi's 1308 mission), yet rightly cites envoy Tát Chỉ Ngõa announcing Emperor Văn Tông's accession (VPO~03 Doc.~42, outside the reference list) while overstating an editorial conjecture on Triệu Tử Kỳ.
+(3)~\textbf{Missing philological details ($q_{78}, q_{61}, q_{75}$):} In $q_{78}$, neither \textsc{Full} nor \textsc{No chain} recovers the 1289 date or Trần Quang Khải despite 3$\times$ context. In $q_{61}$, \textsc{Full} misattributes Thiệu Công's ``river-damming'' metaphor to Tử Sản. In $q_{75}$, \textsc{Full} matches 3/4 facts vs.\ 2/4 for \textsc{NaiveRAG} yet loses both judges, while both systems contain attribution errors.
 
 \section{Conclusion and Future Work}
-On Vietnamese OCR classical literature, dense passages preserve more verifiable facts (52 vs.\ 35/99), while \textsc{TagRAG} earns higher pooled preferences over \textsc{Zero-shot} (61.9\%), \textsc{NaiveRAG} (56.9\%), and \textsc{LightRAG} (70.2\%) with 2.74$\times$ faster indexing than \textsc{LightRAG}. Findings are limited by a 24-question factual set, a 768-token output cap, incomplete reference lists, and judge position bias. Future work will use Vietnamese literary annotators to score claim attribution separately from thematic synthesis.
+Dense passages preserve more verifiable facts (52 vs.\ 35/99), whereas \textsc{TagRAG} earns higher pooled preferences over \textsc{Zero-shot} (61.9\%), \textsc{NaiveRAG} (56.9\%), and \textsc{LightRAG} (70.2\%) with 2.74$\times$ faster indexing than \textsc{LightRAG}. Limitations include a 24-question factual set, a 768-token truncation cap, incomplete checklists, and judge position bias. Future work will use Vietnamese literature annotators to score claim attribution separately from thematic synthesis.
 
-\section{Proposed Improvements}
-We propose three testable upgrades: (1) \textbf{Hybrid Summary--Span Grounding}, storing chunk provenance links on tags and interleaving summaries with source spans under the 3,200-token budget; (2) \textbf{Context-Gated OCR Merging}, requiring dynasty/co-occurrence compatibility before merging diacritic variants—keeping \emph{Trần Thải Tông} $\rightarrow$ \emph{Trần Thái Tông} while blocking \emph{Nguyễn Dữ} $\rightarrow$ \emph{Nguyễn Du} and \emph{Kinh Phật} $\rightarrow$ \emph{Kinh Phạt}; and (3) \textbf{Claim-Level Grounded Auditing}, evaluating entity--event bindings against source spans with explicit uncertainty flags.
+\section{Summarization of the Proposed Method}
+Our Vietnamese TagRAG adaptation combines localized 3-prompt extraction, OCR-aware variant merging (287 merges), strict DAG cycle checks (75 prevented), and top-down incremental fusion (88.9\% reuse). To overcome observed failure modes, we propose: (i)~\emph{Hybrid Summary--Span Grounding}, pairing leaf domain summaries with source chunk spans under the 3,200-token budget; and (ii)~\emph{Context-Gated OCR Merging}, gating diacritic merges by dynasty/co-occurrence to preserve \emph{Trần Thải Tông} $\rightarrow$ \emph{Trần Thái Tông} while preventing \emph{Nguyễn Dữ} $\rightarrow$ \emph{Nguyễn Du} and \emph{Kinh Phật} $\rightarrow$ \emph{Kinh Phạt}.
 
-\section{Data, Code and Notebooks}
-Processed data, questions, code, Kaggle notebooks, logs, and figures are archived at \href{https://github.com/LGKAI/TagRAG/tree/main}{github.com/LGKAI/TagRAG} and in our submission package.
+\section{Data, Source Code and Notebooks}
+Data, questions, code, Kaggle notebooks, logs, and figures are hosted at \href{https://github.com/LGKAI/TagRAG/tree/main}{github.com/LGKAI/TagRAG} and our Drive archive.
 
-\clearpage
 \bibliography{references}
 \end{document}
