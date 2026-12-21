@@ -146,15 +146,47 @@ def plot(pairs, auto, costs):
     ax.legend(loc="lower center", bbox_to_anchor=(.5, 1), ncol=3, frameon=False)
     fig.savefig(DEST / "judge_scores.png", dpi=200)
     plt.close(fig)
-    fig, axes = plt.subplots(1, 3, figsize=(10, 4), sharey=True, layout="constrained")
-    colors = [teal if m == "tagrag_full" else navy for m in NAMES]
-    for ax, title, values in zip(axes, ["Lexical hits / 99", "Index time (h)", "Mean query latency (s)"],
-                                 [[auto[m]["key_fact_lexical_hits"] for m in NAMES],
-                                  [costs[m]["index_elapsed_sec"] / 3600 for m in NAMES],
-                                  [costs[m]["query_latency_avg_sec"] for m in NAMES]]):
-        bars = ax.barh(list(NAMES.values()), values, color=colors, height=.55)
-        ax.bar_label(bars, fmt="%.3g", padding=4)
-        ax.set_xlim(0, max(values) * 1.31)
+    fig, axes = plt.subplots(1, 3, figsize=(10.2, 4.2), sharey=True, layout="constrained")
+    plot_order = [
+        ("tagrag_full", "Full", teal),
+        ("tagrag_hybrid", "Hybrid", "#C26D27"),
+        ("naiverag", "NaiveRAG", navy),
+        ("lightrag", "LightRAG", navy),
+        ("zeroshot", "Zero-shot", navy),
+        ("tagrag_wo_chain", "w/o Chain", navy),
+        ("tagrag_wo_fusion", "w/o Fusion", navy),
+        ("tagrag_v1", "v1", navy),
+        ("tagrag_v2", "v2", navy),
+    ]
+    hybrid_stats_path = OUT / "inference" / "tagrag_hybrid_stats.json"
+    hybrid_stats = read(hybrid_stats_path) if hybrid_stats_path.exists() else None
+    active = [(k, lbl, col) for k, lbl, col in plot_order if k in auto and (k in costs or (k == "tagrag_hybrid" and hybrid_stats))]
+    labels = [lbl for _, lbl, _ in active]
+    colors = [col for _, _, col in active]
+
+    def _idx_hours(k: str) -> float:
+        if k == "tagrag_hybrid":
+            return (costs["tagrag_full"]["index_elapsed_sec"] + costs["naiverag"]["index_elapsed_sec"]) / 3600.0
+        return costs[k]["index_elapsed_sec"] / 3600.0
+
+    def _wall_sec(k: str) -> float:
+        if k == "tagrag_hybrid":
+            return float(hybrid_stats["wall_elapsed_sec"])
+        return float(costs[k]["query_wall_elapsed_sec"])
+
+    for ax, title, values, fmt in zip(
+        axes,
+        ["Lexical hits / 99", "Index time (h)", "Query wall-time (84q, s)"],
+        [
+            [auto[k]["key_fact_lexical_hits"] for k, _, _ in active],
+            [_idx_hours(k) for k, _, _ in active],
+            [_wall_sec(k) for k, _, _ in active],
+        ],
+        ["%.0f", "%.3g", "%.0f"],
+    ):
+        bars = ax.barh(labels, values, color=colors, height=.56)
+        ax.bar_label(bars, fmt=fmt, padding=4)
+        ax.set_xlim(0, max(values) * 1.28)
         ax.set_title(title, fontsize=11)
     axes[0].invert_yaxis()
     fig.savefig(DEST / "coverage_cost.png", dpi=200)
@@ -278,7 +310,7 @@ def main():
     efficiency = read(OUT / "efficiency/efficiency_comparison.json")
     check(metrics == summary["layer1_auto_metrics"], "Layer 1 mismatch")
     auto = metrics["methods"]
-    check(auto.keys() == methods.keys() == efficiency["methods"].keys(), "Methods differ")
+    check(set(NAMES).issubset(auto.keys()) and set(NAMES).issubset(methods.keys()) and set(NAMES).issubset(efficiency["methods"].keys()), "Core methods missing")
     votes = load_votes(questions, methods, summary)
     pairs, disagreements = pair_tables(votes, slices(questions), summary)
     audit = fact_audit(questions, methods, auto)
