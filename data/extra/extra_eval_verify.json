@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "num_questions": 16,
+  "vpo04_questions": 8,
+  "ext01_questions": 8,
+  "group_a": 8,
+  "group_b": 8,
+  "total_key_facts": 28,
+  "grounded_key_facts": 28,
+  "max_question_jaccard": 0.2558,
+  "errors": []
+}

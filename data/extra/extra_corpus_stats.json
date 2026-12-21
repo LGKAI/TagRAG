@@ -1,0 +1,34 @@
+{
+  "VPO_04": {
+    "dataset": "VPO_04",
+    "status": "PASS",
+    "errors": [],
+    "num_docs": 20,
+    "num_chunks": 91,
+    "total_words": 61876,
+    "est_tokens": 96925,
+    "avg_words_per_chunk": 734.6,
+    "min_chunk_words": 76,
+    "max_chunk_words": 820,
+    "min_vi_diacritic_ratio": 0.4866,
+    "max_doc_jaccard": 0.4265,
+    "residual_markup_chunks": 0,
+    "duplicate_chunks": 0
+  },
+  "EXT_01": {
+    "dataset": "EXT_01",
+    "status": "PASS",
+    "errors": [],
+    "num_docs": 12,
+    "num_chunks": 59,
+    "total_words": 41231,
+    "est_tokens": 64556,
+    "avg_words_per_chunk": 754.6,
+    "min_chunk_words": 198,
+    "max_chunk_words": 820,
+    "min_vi_diacritic_ratio": 0.7226,
+    "max_doc_jaccard": 0.4739,
+    "residual_markup_chunks": 0,
+    "duplicate_chunks": 0
+  }
+}

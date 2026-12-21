@@ -23,6 +23,8 @@ data/*
 !data/processed/**
 !data/eval/
 !data/eval/**
+!data/extra/
+!data/extra/**
 artifacts/
 chroma_db/
 storage/
