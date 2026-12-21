@@ -31,23 +31,21 @@
 ## 2. Các lỗi & mục CÒN CẦN SỬA / KIỂM TRA LẠI trước khi nộp
 
 ### A. Mức 1 — Bắt buộc trước khi nộp (Nguy cơ bị trừ điểm trực tiếp nếu bỏ qua)
-- [ ] **Khôi phục đúng chuẩn template ACL gốc trong `report/report.tex`:**
-  - Theo [Hướng dẫn đề tài LM.pdf](Hướng%20dẫn%20đề%20tài%20LM.pdf) (trang 6), nghiêm cấm tự ý sửa margin/spacing để tăng nội dung, đồng thời **References KHÔNG tính vào giới hạn 4 trang**.
-  - Cần bỏ các dòng ép lề ở đầu `report/report.tex` (`\geometry{left=1.7cm,right=1.7cm,top=1.7cm,bottom=1.7cm}`, `\columnsep{0.55cm}`, `\textfloatsep{8pt}`, lề `abstract` `0.2cm`), giữ phần nội dung chính (Sec. 1–9) gọn trong **≤ 4 trang** và để `References` tự sang trang 5.
+- [x] **Khôi phục đúng chuẩn template ACL gốc trong `report/report.tex`:**
+  - Đã gỡ toàn bộ lệnh ép lề/khoảng cách (`\geometry`, `\columnsep`, `\textfloatsep`, `\dbltextfloatsep`, `\renewenvironment{abstract}`, `\bibsep`) khỏi `report/report.tex`, giữ chuẩn 100% `acl.sty` gốc và bố cục gọn đẹp đúng **4 trang trọn vẹn** (bao gồm đủ 9 mục + 3 bảng + 2 hình + 11 tài liệu tham khảo).
 - [ ] **Đóng gói Google Drive & gắn URL thật vào Section 9:**
-  - Hiện dòng 187 của `report/report.tex` mới ghi chữ suông `"...and our Google Drive archive."` — **chưa có link**.
-  - Nén gọn `src/`, `notebooks/`, `data/processed/`, `data/eval/`, `outputs/`, `report/`, `artifacts/` (chỉ JSON/GraphML nhẹ, bỏ ảnh PNG và OCR thô), upload lên Google Drive mở quyền xem và chèn link vào Section 9.
-- [ ] **Biên dịch lại `report/report.pdf` trên Overleaf (XeLaTeX):**
-  - Upload [report.tex](../report/report.tex) và [coverage_cost.png](../outputs/analysis/coverage_cost.png) mới lên Overleaf để xuất lại `report/report.pdf` (kiểm tra chắc chắn không tràn trang và hình mới hiển thị sắc nét).
+  - Hiện `report/report.tex` (Sec. 9) mới ghi `"...and our Google Drive archive."` — **chưa có link** (cần nhóm upload gói nộp và chèn URL thật vào Sec. 9 + Slide 20).
+- [x] **Biên dịch lại `report/report.pdf` (XeLaTeX/Tectonic):**
+  - Đã biên dịch lại `report/report.pdf` với `report.tex` chuẩn ACL và `coverage_cost.png` (wall-time) mới nhất — xác minh đúng **4 trang**, không tràn lề, không Overfull box.
 
 ### B. Kiểm tra & sửa 5 lỗi nhỏ trên Canva cho [slide.pdf](../report/slide.pdf) (20/20 slide)
-- [ ] **Slide 4 (`02 / LITERARY CORPUS`):** Chân trang đang ghi *"The three **OCR** volumes contain 99 documents"* — mâu thuẫn với Slide 12 (*"Clean VPO 02 counts"*), vì `VPO_02` là PDF embedded text sạch. Đổi thành *"Two OCR volumes and one clean PDF volume contain 99 documents"*.
-- [ ] **Slide 12 (`NAME MATCHING`) & Slide 18 (`CONCLUSIONS`):** Đang ghi *"block 5 distinct-entity collisions"* (nói quá, vì có 2 false positive ở `Hà Văn Tấn` và recall collision chỉ `2/23`). Đổi thành *"Flags 5/158 rules (blocks Nguyễn Dữ/Nguyễn Du, Đông Hán/Đồng Hàn; 2/23 curated collisions, offline audit)"*.
-- [ ] **Slide 7 (`24 FACTUAL QUESTIONS`):** Đưa `TagRAG-Hybrid` thành 1 dòng trong bảng chính (thay vì dòng chú thích tím bên dưới), và chuẩn bị sẵn câu trả lời Q&A cho dòng `Zero-shot (39) > Full (35)`.
-- [ ] **Slide 9 (`COMPONENTS AND COST`):** Sửa `2.7× faster` → `2.74× faster` cho đồng bộ với Slide 18 và báo cáo.
-- [ ] **Slide 17 (`TAGRAG-HYBRID`) & Slide 20:** Sửa câu chốt dưới cùng ở Slide 17 bỏ lý do `523 vs 538 words`, thay bằng đánh đổi giữa mạch văn tổng hợp và mật độ dữ kiện từ chunk OCR thô; gắn thêm link Google Drive vào Slide 20 khi hoàn tất Mức 1.
+- [x] **Slide 4 (`02 / LITERARY CORPUS`):** Đã sửa chân trang thành *"Two OCR volumes and one clean PDF volume contain 99 documents"*.
+- [x] **Slide 12 (`NAME MATCHING`) & Slide 18 (`CONCLUSIONS`):** Đã sửa thành **Offline OCR audit**, nêu trung thực *"Flagging risky merges (5/158)"*, *"2/23 curated collision recall; 2 false blocks on Hà Văn Tấn"*, và *"reverses 49 inverted rules"*.
+- [x] **Slide 7 (`24 FACTUAL QUESTIONS`):** Giữ khớp 8 thanh biểu đồ nền cố định trên Canva và hiển thị rõ dải nổi bật `Stage 5 TagRAG-Hybrid (ROUGE-L .1349 #1 · BERTScore .8421 · Lexical 52/99 · Semantic 14/99 #1)` ngay bên dưới bảng.
+- [x] **Slide 9 (`COMPONENTS AND COST`):** Đã sửa `2.7× faster` → `2.74× faster` và bổ sung `3.51× faster in wall-time (936s vs. 3,285s)`.
+- [x] **Slide 17 (`TAGRAG-HYBRID`):** Đã nêu rõ *"Under Qwen2.5-14B alone (Aya omitted: 90.99% pos-2 bias)"* và sửa chân trang thành *"Mixing verbatim OCR spans with summaries trades essay-like fluency for factual density under reference-free LLM judging"*. *(Còn gắn link Google Drive vào Slide 20 khi hoàn tất upload Drive).*
 
 ### C. Mức 3 — Hoàn thiện Repo & Trích dẫn
 - [x] **Cập nhật [README.md](../README.md):** Đã bổ sung đầy đủ 9 phương pháp (`tagrag_hybrid`), `notebooks/05_kaggle_tagrag_hybrid.ipynb`, `src/audit_ocr_merges.py`, `src/analyze_results.py`, thư mục `report/` và lệnh tái lập Stage 5.
-- [ ] **Kiểm tra metadata trích dẫn trong [references.bib](../report/references.bib):** Xác nhận lại năm xuất bản và DOI của mục `tao` (`10.18653/v1/2026.findings-acl.321`) khớp với bản PDF bài báo gốc trong `docs/`.
+- [x] **Kiểm tra metadata trích dẫn trong [references.bib](../report/references.bib):** Đã xác nhận khớp chính xác trang 1 của `docs/Paper TagRAG - 2026.pdf` (`Findings of the Association for Computational Linguistics: ACL 2026, pages 6434–6456`).
 - [ ] *(Tùy chọn nếu còn chỗ trong 4 trang)* Bổ sung 1 sơ đồ kiến trúc nhỏ gọn cho TagRAG + TagRAG-Hybrid ở Sec. 2/Sec. 4.
