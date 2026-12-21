@@ -63,6 +63,9 @@ OPTIONAL_PAIRS: list[tuple[str, str, str]] = [
     ("tagrag_hybrid_vs_tagrag_full", "tagrag_hybrid", "tagrag_full"),
     ("tagrag_hybrid_vs_naiverag", "tagrag_hybrid", "naiverag"),
     ("tagrag_hybrid_vs_lightrag", "tagrag_hybrid", "lightrag"),
+    ("tagrag_hybrid_v2_vs_tagrag_full", "tagrag_hybrid_v2", "tagrag_full"),
+    ("tagrag_hybrid_v2_vs_naiverag", "tagrag_hybrid_v2", "naiverag"),
+    ("tagrag_hybrid_v2_vs_tagrag_hybrid", "tagrag_hybrid_v2", "tagrag_hybrid"),
 ]
 
 # Expected output file mapping (frozen 8 Stage 4 methods)
@@ -80,6 +83,8 @@ METHOD_FILE_MAP: dict[str, tuple[str, str | None]] = {
 # Optional Stage 5 extension methods (auto-discovered when present)
 OPTIONAL_METHOD_FILE_MAP: dict[str, tuple[str, str | None]] = {
     "tagrag_hybrid": ("tagrag_hybrid.jsonl", None),
+    "tagrag_hybrid_v2": ("tagrag_hybrid_v2.jsonl", None),
+    "tagrag_hybrid_v2_global_heavy": ("tagrag_hybrid_v2_global_heavy.jsonl", None),
 }
 
 # Compact Vietnamese stopword list for Key-Fact lexical overlap scoring
