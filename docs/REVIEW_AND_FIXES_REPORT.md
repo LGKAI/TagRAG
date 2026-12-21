@@ -48,6 +48,6 @@
 - [ ] **Slide 17 (`TAGRAG-HYBRID`) & Slide 20:** Sửa câu chốt dưới cùng ở Slide 17 bỏ lý do `523 vs 538 words`, thay bằng đánh đổi giữa mạch văn tổng hợp và mật độ dữ kiện từ chunk OCR thô; gắn thêm link Google Drive vào Slide 20 khi hoàn tất Mức 1.
 
 ### C. Mức 3 — Hoàn thiện Repo & Trích dẫn
-- [ ] **Cập nhật [README.md](../README.md):** Hiện vẫn ghi *"8 phương pháp"*, chưa cập nhật `tagrag_hybrid`, `notebooks/05_kaggle_tagrag_hybrid.ipynb`, `src/audit_ocr_merges.py`, và thư mục `report/`.
+- [x] **Cập nhật [README.md](../README.md):** Đã bổ sung đầy đủ 9 phương pháp (`tagrag_hybrid`), `notebooks/05_kaggle_tagrag_hybrid.ipynb`, `src/audit_ocr_merges.py`, `src/analyze_results.py`, thư mục `report/` và lệnh tái lập Stage 5.
 - [ ] **Kiểm tra metadata trích dẫn trong [references.bib](../report/references.bib):** Xác nhận lại năm xuất bản và DOI của mục `tao` (`10.18653/v1/2026.findings-acl.321`) khớp với bản PDF bài báo gốc trong `docs/`.
 - [ ] *(Tùy chọn nếu còn chỗ trong 4 trang)* Bổ sung 1 sơ đồ kiến trúc nhỏ gọn cho TagRAG + TagRAG-Hybrid ở Sec. 2/Sec. 4.
