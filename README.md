@@ -49,6 +49,11 @@ Project1_TagRAG/
 │   │   ├── corpus_docs.jsonl
 │   │   ├── corpus_stats.json
 │   │   └── DATA_REPORT.md
+│   ├── extra/                         # Stage 6: 2 tập ngữ liệu mở rộng đã kiểm chứng (VPO_04 & EXT_01, 150 chunks, 16 QA)
+│   │   ├── vpo04_docs.jsonl           # Truyền kỳ mạn lục (Nguyễn Dữ, Public Domain, 20 docs / 91 chunks)
+│   │   ├── ext01_docs.jsonl           # Vi-AI-NLP Wikipedia (CC BY-SA 4.0, 12 docs / 59 chunks)
+│   │   ├── questions_extra.jsonl      # 16 câu hỏi mở rộng (100% key facts đã xác minh)
+│   │   └── EXTRA_DATA_REPORT.md
 │   └── eval/                          # Bộ 84 câu hỏi đánh giá (60 Group A + 24 Group B, 99 key_facts)
 │       ├── questions.jsonl
 │       └── EVAL_DATASET_REPORT.md
@@ -58,33 +63,38 @@ Project1_TagRAG/
 │   ├── preprocess_corpus.py           # Tiền xử lý & tách chunks cho 3 tác phẩm Hán–Việt (VPO_01..03)
 │   ├── tagrag_builder.py              # Pha 1: Trích xuất Object Tags, OCR-merge, DAG chống chu trình & Fusion
 │   ├── tagrag_infer.py                # Pha 2: Truy xuất miền, tích hợp chuỗi DAG & Ablation (w/o Chain, Fusion)
-│   ├── tagrag_hybrid.py               # Stage 5 (Proposal #1): TagRAG-Hybrid (Summary + NaiveRAG Source Spans)
+│   ├── tagrag_hybrid.py               # Stage 5 (Proposal #1): TagRAG-Hybrid v1 (Summary + NaiveRAG Source Spans)
+│   ├── tagrag_hybrid_v2.py            # Stage 6 (Proposed): TagRAG-Hybrid v2 (BM25+Dense RRF, Adaptive Routing, Synthesis-First)
 │   ├── audit_ocr_merges.py            # Stage 5 (Proposal #2): Kiểm toán Context-Gated + Frequency-Guided OCR Merge
+│   ├── fetch_verify_extra_data.py     # Stage 6: Tải & kiểm chứng chất lượng VPO_04 và EXT_01
+│   ├── build_extra_eval.py            # Stage 6: Sinh & kiểm chứng 16 câu hỏi mở rộng
 │   ├── analyze_graph.py               # Phân tích cấu trúc DAG, Semantic Inheritance & kiểm toán OCR-merge
-│   ├── analyze_results.py             # Step 5.1: Tổng hợp định lượng, kiểm tra checksum & vẽ biểu đồ kết quả
+│   ├── analyze_results.py             # Step 5.1: Tổng hợp định lượng, kiểm tra checksum & vẽ biểu đồ kết quả (300 DPI)
 │   ├── baseline_zeroshot.py           # Baseline 1: Zero-shot LLM
 │   ├── baseline_naiverag.py           # Baseline 2: NaiveRAG (Dense Retrieval)
 │   ├── baseline_lightrag.py           # Baseline 3: LightRAG (Graph-RAG nhẹ)
 │   ├── build_eval_dataset.py          # Sinh & kiểm chứng bộ câu hỏi đánh giá (84 câu)
 │   ├── build_efficiency_table.py      # Tổng hợp bảng so sánh Performance–Efficiency
-│   └── evaluate.py                    # GĐ 4: Đánh giá 3 lớp (ROUGE-L/BERTScore/KFR, LLM-as-a-Judge, Error Analysis)
+│   └── evaluate.py                    # GĐ 4–6: Đánh giá 3 lớp (ROUGE-L/BERTScore/KFR, LLM-as-a-Judge, Error Analysis)
 ├── notebooks/
 │   ├── 01_kaggle_tagrag_build.ipynb         # Kaggle T4 x2: Build đồ thị TagRAG tăng dần v1 -> v3
 │   ├── 02_kaggle_stage2_experiments.ipynb   # Kaggle T4 x2: Inference, Ablation, Zero-shot & NaiveRAG
 │   ├── 03_kaggle_lightrag_baseline.ipynb    # Kaggle T4 x2: Chạy LightRAG baseline (hỗ trợ resume)
 │   ├── 04_kaggle_evaluation.ipynb           # Kaggle T4 x2: Đánh giá Lớp 1 + 2 Open-Weights Judges + Tổng hợp
-│   └── 05_kaggle_tagrag_hybrid.ipynb        # Kaggle T4 x2: Suy luận & chấm điểm TagRAG-Hybrid (Stage 5)
+│   ├── 05_kaggle_tagrag_hybrid.ipynb        # Kaggle T4 x2: Suy luận & chấm điểm TagRAG-Hybrid v1 (Stage 5)
+│   └── 06_kaggle_stage6_extensions.ipynb    # Kaggle T4 x2: Suy luận & chấm điểm TagRAG-Hybrid v2 + ablation (Stage 6)
 ├── outputs/
 │   ├── graph/                         # Đồ thị, thống kê xây dựng và sơ đồ DAG
-│   ├── inference/                     # Câu trả lời và thống kê của 9 phương pháp (gồm tagrag_hybrid)
+│   ├── inference/                     # Câu trả lời và thống kê của 11 phương pháp (gồm Hybrid v1 & v2)
 │   ├── efficiency/                    # Bảng thời gian và chi phí
-│   ├── analysis/                      # Bảng, biểu đồ, 6 case studies & kiểm toán OCR Merge
-│   └── evaluation/                    # Báo cáo, điểm tự động và 17 file phiếu chấm (14 Stage 4 + 3 Stage 5)
-├── report/                            # Báo cáo ACL Short Paper (report.tex/pdf), references.bib & slide.pdf
+│   ├── analysis/                      # Bảng, biểu đồ (300 DPI), 6 case studies & kiểm toán OCR Merge
+│   └── evaluation/                    # Báo cáo, điểm tự động và 20 file phiếu chấm (14 Stage 4 + 3 Stage 5 + 3 Stage 6)
+├── report/                            # Báo cáo ACL Short Paper 4 trang (report.tex/pdf), references.bib & slide.pdf (20 trang)
 ├── docs/                              # Bài báo gốc, hướng dẫn đề tài LM, kế hoạch nghiên cứu & báo cáo rà soát
 ├── tests/
 │   ├── test_evaluate_offline.py       # Unit test offline cho pipeline đánh giá GĐ 4
-│   └── test_improvements_offline.py   # Unit test offline cho Stage 5 (TagRAG-Hybrid & OCR Merge Audit)
+│   ├── test_improvements_offline.py   # Unit test offline cho Stage 5 (TagRAG-Hybrid v1 & OCR Merge Audit)
+│   └── test_stage6_offline.py         # Unit test offline cho Stage 6 (Extra Data, TagRAG-Hybrid v2 & BM25+RRF)
 └── README.md
 ```
 
@@ -106,9 +116,9 @@ Project1_TagRAG/
   - Tổng cộng **12,089.77s (~3.36h)**, **7,426 LLM calls** (`0` failed calls, `0/543` parse errors, `287` OCR merges, `75` cycles prevented, `is_valid_dag = true`).
   - *(Ghi chú: bộ snapshot nặng `artifacts/tagrag_v1..v3/` được ignore khỏi Git và chia sẻ qua file nén `tagrag_artifacts_v1_v3.zip` trên Drive).*
 
-## 4. Kết quả đánh giá trên Kaggle (Stage 4 & Stage 5)
+## 4. Kết quả đánh giá trên Kaggle (Stage 4–6)
 
-Nhóm đã chạy đủ **9 phương pháp × 84 câu hỏi (756 câu trả lời)** — gồm 8 cấu hình Stage 4 và đề xuất cải tiến `tagrag_hybrid` ở Stage 5. Xem [báo cáo tổng hợp](outputs/evaluation/eval_report.md), [điểm theo nhóm câu hỏi và phạm vi sách](outputs/evaluation/eval_summary.json) và [kết quả tự động](outputs/evaluation/eval_auto_metrics.json).
+Nhóm đã chạy đủ **11 cấu hình × 84 câu hỏi (924 câu trả lời)** — gồm 8 cấu hình Stage 4, `tagrag_hybrid` (v1) ở Stage 5, cùng đề xuất chính **`tagrag_hybrid_v2` (auto)** và ablation `tagrag_hybrid_v2_global_heavy` ở Stage 6. Xem [báo cáo tổng hợp](outputs/evaluation/eval_report.md), [điểm theo nhóm câu hỏi và phạm vi sách](outputs/evaluation/eval_summary.json) và [kết quả tự động](outputs/evaluation/eval_auto_metrics.json).
 
 Bảng ghi điểm Overall của A. Mỗi giám khảo chấm từng câu theo hai thứ tự. A được 1 điểm nếu thắng cả hai lượt, 0,5 nếu thắng một lượt và 0 nếu thua cả hai. Mỗi cặp có 168 phiếu sau khi gộp hai lượt.
 
@@ -134,14 +144,16 @@ Chạy `python -B src/analyze_results.py` từ thư mục dự án với Python 
 
 [Xem sáu trường hợp đã đối chiếu](outputs/analysis/results_analysis.md) và [dữ liệu kiểm chứng](outputs/analysis/case_studies.json). Hai ví dụ chính là q_080 về sai tên trong ngữ cảnh và q_082 về một sự kiện có căn cứ nằm ngoài các ý tham chiếu.
 
-### Cải tiến đề xuất (Stage 5)
+### Cải tiến đề xuất (Stage 5 & Stage 6)
 
-- **Proposal #1 — `TagRAG-Hybrid` (`src/tagrag_hybrid.py`, `notebooks/05_kaggle_tagrag_hybrid.ipynb`):** Ghép tóm tắt miền mục tiêu (+ backfill chuỗi cha) với các đoạn trích nguồn NaiveRAG trong cùng trần `3,200` tokens. Nâng độ phủ ngữ cảnh Group B từ `33 → 68/99`, đạt **ROUGE-L cao nhất (`0.1349`)**, **Semantic KFR gấp đôi (`14/99`)**, và khớp ngang NaiveRAG về từ khóa (**`52/99`**). Chạy kiểm tra ngữ cảnh offline: `python src/tagrag_hybrid.py --dry-run-context`.
-- **Proposal #2 — Context-Gated OCR Merge Audit (`src/audit_ocr_merges.py`, [ocr_merge_audit.md](outputs/analysis/ocr_merge_audit.md)):** Kiểm toán offline toàn bộ 158 quy tắc gộp dấu thanh (243 sự kiện), gắn cờ chặn `5/158` quy tắc (chặn `NGUYỄN DỮ → NGUYỄN DU`, `ĐÔNG HÁN → ĐỒNG HÀN`; recall `2/23` curated collisions, có 2 ca false positive trên `Hà Văn Tấn`) và đảo đúng chiều `49/153` quy tắc bị gộp ngược theo first-seen (`20/30` curated inversions). Chạy lại offline: `python src/audit_ocr_merges.py`.
+- **Stage 5 — `TagRAG-Hybrid v1` (`src/tagrag_hybrid.py`, `notebooks/05_kaggle_tagrag_hybrid.ipynb`):** Ghép tĩnh tóm tắt miền với các đoạn nguồn NaiveRAG trong trần `3,200` tokens (`33 → 68/99` ngữ cảnh, `52/99` từ khóa, `14/99` ngữ nghĩa, `0.1349` ROUGE-L), nhưng tụt xuống `33.3%` so với `Full` dưới `Qwen2.5-14B` do ghép đoạn OCR thô làm giảm độ mạch lạc.
+- **Stage 6 — `TagRAG-Hybrid v2` (`src/tagrag_hybrid_v2.py`, `notebooks/06_kaggle_stage6_extensions.ipynb`):** Kết hợp **Full-corpus Vietnamese BM25 + Entity/Year Anchor Boost + Dense RRF** (`context 68 → 76/99`), **Rule-based Query-Adaptive Routing** (`factual_heavy`/`balanced`/`global_heavy` trong trần `≤3,200` tok) và **Synthesis-First Grounding** (không xây lại đồ thị, `1,151s` wall-time). Dẫn đầu mọi độ đo Lớp 1 (**ROUGE-L `0.1571`**, **BERTScore `0.8521`**, **Lexical `59/99`**, **Semantic `22/99`**) và đảo ngược hoàn toàn điểm Judge dưới `Qwen2.5-14B` (đảo vị trí A/B): thắng **`80.95%` vs `Full`**, **`86.31%` vs `NaiveRAG`**, và **`89.29%` vs `Hybrid v1`** (consistency `76–88%`).
+- **Stage 5 — Offline Context-Gated OCR Merge Audit (`src/audit_ocr_merges.py`, [ocr_merge_audit.md](outputs/analysis/ocr_merge_audit.md)):** Kiểm toán offline 158 quy tắc dấu thanh (243 sự kiện), gắn cờ `5/158` quy tắc (chặn `NGUYỄN DỮ → NGUYỄN DU`, `ĐÔNG HÁN → ĐỒNG HÀN`; `2/23` curated collisions, 2 false blocks trên `Hà Văn Tấn`) và đảo đúng chiều `49/153` quy tắc (`20/30` curated inversions).
+- **Stage 6 — Ngữ liệu mở rộng đã kiểm chứng (`data/extra/`, [EXTRA_DATA_REPORT.md](data/extra/EXTRA_DATA_REPORT.md)):** `VPO_04` (*Truyền kỳ mạn lục* — Nguyễn Dữ, 20 docs / 91 chunks, Public Domain) và `EXT_01` (*Vi-AI-NLP*, 12 docs / 59 chunks, CC BY-SA 4.0) cùng 16 câu hỏi mở rộng (100% key facts đã xác minh).
 
 ## 5. Chạy lại đánh giá trên Kaggle
 
-Dữ liệu trên main đã đủ **9 phương pháp × 84 câu**, gồm LightRAG và TagRAG-Hybrid. Kiểm tra cục bộ bằng `python src/evaluate.py --stage check`, `python -B src/analyze_results.py` và `python -m unittest discover -s tests` (9/9 PASS).
+Dữ liệu trên main đã đủ **11 cấu hình × 84 câu**. Kiểm tra cục bộ bằng `python src/evaluate.py --stage check`, `python -B src/analyze_results.py` và `python -m unittest discover -s tests` (**14/14 PASS**).
 
 1. Tạo Kaggle Notebook và chọn **File → Import Notebook** để nhập [notebook 04](notebooks/04_kaggle_evaluation.ipynb). Bật **Internet**. Mặc định `CPU_ONLY = True` kiểm tra dữ liệu, ROUGE-L và KFR từ khóa, xuất `stage4_cpu_check.json`. Cell 1 tải repo công khai từ main và in commit được sử dụng.
 2. Để thử với model, chọn **GPU T4 × 2**, đặt `CPU_ONLY = False` và `LIMIT_QUESTIONS = 2` trong Cell 1 và chạy cả 5 cell. Lớp tự động vẫn chấm đủ Group B. Hai judge tạo 28 phiếu thử trong `stage4_pilot.zip`.

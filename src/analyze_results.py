@@ -144,12 +144,13 @@ def plot(pairs, auto, costs):
     ax.set_xlim(35, 100)
     ax.set_xlabel("Overall score of the first method (%) · 84 questions · split votes count as ½")
     ax.legend(loc="lower center", bbox_to_anchor=(.5, 1), ncol=3, frameon=False)
-    fig.savefig(DEST / "judge_scores.png", dpi=200)
+    fig.savefig(DEST / "judge_scores.png", dpi=300)
     plt.close(fig)
-    fig, axes = plt.subplots(1, 3, figsize=(10.2, 4.2), sharey=True, layout="constrained")
+    fig, axes = plt.subplots(1, 3, figsize=(10.2, 4.4), sharey=True, layout="constrained")
     plot_order = [
+        ("tagrag_hybrid_v2", "Hybrid v2", "#6531A6"),
+        ("tagrag_hybrid", "Hybrid v1", "#C26D27"),
         ("tagrag_full", "Full", teal),
-        ("tagrag_hybrid", "Hybrid", "#C26D27"),
         ("naiverag", "NaiveRAG", navy),
         ("lightrag", "LightRAG", navy),
         ("zeroshot", "Zero-shot", navy),
@@ -158,20 +159,26 @@ def plot(pairs, auto, costs):
         ("tagrag_v1", "v1", navy),
         ("tagrag_v2", "v2", navy),
     ]
-    hybrid_stats_path = OUT / "inference" / "tagrag_hybrid_stats.json"
-    hybrid_stats = read(hybrid_stats_path) if hybrid_stats_path.exists() else None
-    active = [(k, lbl, col) for k, lbl, col in plot_order if k in auto and (k in costs or (k == "tagrag_hybrid" and hybrid_stats))]
+    extra_stats: dict[str, dict] = {}
+    for k, fname in (
+        ("tagrag_hybrid", "tagrag_hybrid_stats.json"),
+        ("tagrag_hybrid_v2", "tagrag_hybrid_v2_stats.json"),
+    ):
+        p = OUT / "inference" / fname
+        if p.exists():
+            extra_stats[k] = read(p)
+    active = [(k, lbl, col) for k, lbl, col in plot_order if k in auto and (k in costs or k in extra_stats)]
     labels = [lbl for _, lbl, _ in active]
     colors = [col for _, _, col in active]
 
     def _idx_hours(k: str) -> float:
-        if k == "tagrag_hybrid":
+        if k in extra_stats:
             return (costs["tagrag_full"]["index_elapsed_sec"] + costs["naiverag"]["index_elapsed_sec"]) / 3600.0
         return costs[k]["index_elapsed_sec"] / 3600.0
 
     def _wall_sec(k: str) -> float:
-        if k == "tagrag_hybrid":
-            return float(hybrid_stats["wall_elapsed_sec"])
+        if k in extra_stats:
+            return float(extra_stats[k]["wall_elapsed_sec"])
         return float(costs[k]["query_wall_elapsed_sec"])
 
     for ax, title, values, fmt in zip(
@@ -184,12 +191,12 @@ def plot(pairs, auto, costs):
         ],
         ["%.0f", "%.3g", "%.0f"],
     ):
-        bars = ax.barh(labels, values, color=colors, height=.56)
+        bars = ax.barh(labels, values, color=colors, height=.58)
         ax.bar_label(bars, fmt=fmt, padding=4)
         ax.set_xlim(0, max(values) * 1.28)
         ax.set_title(title, fontsize=11)
     axes[0].invert_yaxis()
-    fig.savefig(DEST / "coverage_cost.png", dpi=200)
+    fig.savefig(DEST / "coverage_cost.png", dpi=300)
     plt.close(fig)
 
 
