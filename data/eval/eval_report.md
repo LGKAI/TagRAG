@@ -2,7 +2,7 @@
 
 ## 1. Tổng quan & Cấu trúc Tập Dữ Liệu
 
-Bộ câu hỏi đánh giá gồm **84 câu hỏi tiếng Việt** được sinh và kiểm chứng tự động qua [stage0_build_eval_dataset.py](../../src/stage0_build_eval_dataset.py), chia làm 2 nhóm bám sát [TagRAG_Research_Plan.md](../../docs/TagRAG_Research_Plan.md) và Appendix C của bài báo TagRAG:
+Bộ câu hỏi đánh giá gồm **84 câu hỏi tiếng Việt** được sinh và kiểm chứng tự động qua [stage0_build_eval_dataset.py](../../src/stage0_build_eval_dataset.py), chia làm 2 nhóm bám sát [OVERVIEW.md](../../docs/OVERVIEW.md) và Appendix C của bài báo TagRAG:
 
 | Nhóm | Số câu | Mục tiêu & Thước đo | Trường dữ liệu bổ sung |
 | :--- | ---: | :--- | :--- |

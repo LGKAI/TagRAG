@@ -1,6 +1,6 @@
 """Build and validate the 84-question Vietnamese evaluation dataset (`data/eval/eval_questions.jsonl`).
 
-Structure aligned with `docs/TagRAG_Research_Plan.md` and TagRAG Appendix C:
+Structure aligned with `docs/OVERVIEW.md` and TagRAG Appendix C:
 - Group A (`q_001`..`q_060`, 60 Global QA questions):
   5 user personas x 4 tasks x 3 questions each, spanning VPO_01 (12), VPO_02 (15),
   VPO_03 (15), and CROSS-book synthesis (18).

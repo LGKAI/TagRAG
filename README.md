@@ -2,7 +2,7 @@
 
 Đồ án Xử lý ngôn ngữ tự nhiên
 
-- [Kế hoạch nghiên cứu và tiến độ Step 1–5](docs/TagRAG_Research_Plan.md)
+- [Tổng quan đồ án, dữ liệu CV04 & hệ thống 8+1 phương pháp](docs/OVERVIEW.md)
 - [Lộ trình thực nghiệm Stage 0–5 & Hướng dẫn chạy Kaggle](docs/TEAM_WORKFLOW.md)
 
 Nghiên cứu, thực nghiệm và cài đặt lại (reproduce) mô hình **TagRAG** dựa trên bài báo khoa học:
@@ -89,7 +89,7 @@ Project1_TagRAG/
 │   ├── analysis/                                  # Bảng, biểu đồ (300 DPI), case studies & kiểm toán OCR Merge
 │   └── evaluation/                                # Báo cáo, điểm tự động và phiếu chấm của 2 giám khảo
 ├── report/                                        # Khung báo cáo ACL Short Paper 4 trang (acl.sty, report.tex, references.bib)
-├── docs/                                          # Bài báo gốc, hướng dẫn đề tài LM, kế hoạch nghiên cứu & phân công nhóm
+├── docs/                                          # Bài báo gốc, hướng dẫn đề tài LM, OVERVIEW.md & TEAM_WORKFLOW.md
 ├── tests/
 │   ├── test_stage0_corpus_and_eval.py             # Stage 0: Kiểm chứng ngữ liệu CV04 (129 docs, 746 chunks) & 99 key_facts
 │   ├── test_stage1_tagrag_build.py                # Stage 1: Kiểm chứng OCR skeleton, DAG chống chu trình & TagRAG builder

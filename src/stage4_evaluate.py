@@ -47,7 +47,7 @@ from llm_client import OpenAICompatibleClient, load_config, strip_thinking_tags 
 
 CRITERIA = ("Comprehensiveness", "Diversity", "Empowerment", "Overall Winner")
 
-# Standard 7 comparison pairs from docs/TagRAG_Research_Plan.md (frozen Stage 4)
+# Standard 7 comparison pairs from docs/OVERVIEW.md (frozen Stage 4)
 DEFAULT_PAIRS: list[tuple[str, str, str]] = [
     ("tagrag_full_vs_zeroshot", "tagrag_full", "zeroshot"),
     ("tagrag_full_vs_naiverag", "tagrag_full", "naiverag"),
