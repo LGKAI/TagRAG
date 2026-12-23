@@ -26,7 +26,7 @@
   },
   "paths": {
     "chunks_file": "data/processed/corpus_chunks.jsonl",
-    "questions_file": "data/eval/questions.jsonl",
+    "questions_file": "data/eval/eval_questions.jsonl",
     "artifacts_dir": "artifacts",
     "outputs_dir": "outputs"
   }

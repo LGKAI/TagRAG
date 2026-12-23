@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Stage 0 — Preprocess the 100%-aligned CV04 Sino-Vietnamese literary dataset
-(`data/van_tho_han_viet/`) into a clean Vietnamese RAG corpus for TagRAG.
+(`data/CV04/`) into a clean Vietnamese RAG corpus for TagRAG.
 
 Combines TWO complementary verified layers per volume without duplication:
   1. Hand-audited 4-column parallel alignment (`04_dong_hang/VPO_0X_parallel.tsv`
@@ -15,7 +15,7 @@ Outputs written to `data/processed/`:
   - corpus_docs.jsonl
   - corpus_chunks.jsonl
   - corpus_stats.json
-  - DATA_REPORT.md
+  - corpus_report.md
 """
 
 from __future__ import annotations
@@ -919,13 +919,13 @@ def build_stats_and_report(
         f"- **Chunking:** TB `{t['avg_chunk_words']}` từ/chunk (`~{t['avg_chunk_est_tokens']}` tokens), min `{t['min_chunk_words']}`, max `{t['max_chunk_words']}`.",
         f"- **Khử nhiễu & trùng lặp:** loại `{t['total_dropped_lines']:,}` dòng header/số trang, khử `{t['total_deduped_ocr_lines']:,}` dòng OCR trùng với TSV dóng hàng sạch, lọc `{t['total_cleaned_artifacts']:,}` cụm ký tự rác.",
     ])
-    (out_dir / "DATA_REPORT.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
+    (out_dir / "corpus_report.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
     return stats
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Stage 0: Preprocess CV04 aligned dataset into TagRAG corpus.")
-    parser.add_argument("--data-dir", type=Path, default=Path("data/van_tho_han_viet"))
+    parser.add_argument("--data-dir", type=Path, default=Path("data/CV04"))
     parser.add_argument("--out-dir", type=Path, default=Path("data/processed"))
     parser.add_argument("--chunk-words", type=int, default=820)
     parser.add_argument("--overlap-words", type=int, default=70)

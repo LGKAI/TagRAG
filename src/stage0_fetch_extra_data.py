@@ -4,10 +4,10 @@
   2. EXT_01 (Cross-domain mini benchmark): Trí tuệ nhân tạo & NLP (Wikipedia Tiếng Việt, CC BY-SA 4.0)
 
 Outputs under data/extra/ (preserving frozen data/processed/ and data/eval/ untouched):
-  - data/extra/vpo04_docs.jsonl, data/extra/vpo04_chunks.jsonl
-  - data/extra/ext01_docs.jsonl, data/extra/ext01_chunks.jsonl
-  - data/extra/extra_corpus_stats.json
-  - data/extra/EXTRA_DATA_REPORT.md
+  - data/extra/extra_vpo04_docs.jsonl, data/extra/extra_vpo04_chunks.jsonl
+  - data/extra/extra_ext01_docs.jsonl, data/extra/extra_ext01_chunks.jsonl
+  - data/extra/extra_stats.json
+  - data/extra/extra_report.md
 """
 
 from __future__ import annotations
@@ -334,7 +334,7 @@ def write_report(out_dir: Path, stats: dict[str, Any]) -> None:
 2. **`EXT_01` (*Vi-AI-NLP Mini Corpus*):**
    - Miền hoàn toàn mới (Khoa học Máy tính / AI / NLP tiếng Việt hiện đại, không có nhiễu OCR), dùng để kiểm thử khả năng **tổng quát hóa đa miền (Cross-Domain Generalization)** của `TagRAG` và `TagRAG-Hybrid v2` với Root Domain `"TRÍ TUỆ NHÂN TẠO VÀ XỬ LÝ NGÔN NGỮ TỰ NHIÊN"`.
 """
-    (out_dir / "EXTRA_DATA_REPORT.md").write_text(md, encoding="utf-8")
+    (out_dir / "extra_report.md").write_text(md, encoding="utf-8")
 
 
 def main() -> None:
@@ -347,28 +347,28 @@ def main() -> None:
     out_dir.mkdir(parents=True, exist_ok=True)
 
     if args.verify_only:
-        v4_docs = [json.loads(l) for l in (out_dir / "vpo04_docs.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
-        v4_chunks = [json.loads(l) for l in (out_dir / "vpo04_chunks.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
-        e1_docs = [json.loads(l) for l in (out_dir / "ext01_docs.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
-        e1_chunks = [json.loads(l) for l in (out_dir / "ext01_chunks.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        v4_docs = [json.loads(l) for l in (out_dir / "extra_vpo04_docs.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        v4_chunks = [json.loads(l) for l in (out_dir / "extra_vpo04_chunks.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        e1_docs = [json.loads(l) for l in (out_dir / "extra_ext01_docs.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        e1_chunks = [json.loads(l) for l in (out_dir / "extra_ext01_chunks.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
     else:
         print("[fetch] Fetching VPO_04 (Truyền kỳ mạn lục) from vi.wikisource.org...", flush=True)
         v4_docs = fetch_vpo04_wikisource()
         v4_chunks = [c for d in v4_docs for c in chunk_document(d)]
-        write_jsonl(out_dir / "vpo04_docs.jsonl", v4_docs)
-        write_jsonl(out_dir / "vpo04_chunks.jsonl", v4_chunks)
+        write_jsonl(out_dir / "extra_vpo04_docs.jsonl", v4_docs)
+        write_jsonl(out_dir / "extra_vpo04_chunks.jsonl", v4_chunks)
 
         print("[fetch] Fetching EXT_01 (Vi-AI-NLP) from vi.wikipedia.org...", flush=True)
         e1_docs = fetch_ext01_wikipedia()
         e1_chunks = [c for d in e1_docs for c in chunk_document(d)]
-        write_jsonl(out_dir / "ext01_docs.jsonl", e1_docs)
-        write_jsonl(out_dir / "ext01_chunks.jsonl", e1_chunks)
+        write_jsonl(out_dir / "extra_ext01_docs.jsonl", e1_docs)
+        write_jsonl(out_dir / "extra_ext01_chunks.jsonl", e1_chunks)
 
     stats = {
         "VPO_04": verify_dataset("VPO_04", v4_docs, v4_chunks),
         "EXT_01": verify_dataset("EXT_01", e1_docs, e1_chunks),
     }
-    (out_dir / "extra_corpus_stats.json").write_text(
+    (out_dir / "extra_stats.json").write_text(
         json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     write_report(out_dir, stats)

@@ -7,9 +7,9 @@ Tài liệu này tổng hợp **lộ trình đầy đủ từ Stage 0 đến Sta
 ## 1. Hướng dẫn Chia sẻ Dữ liệu
 
 ### A. Dữ liệu ĐÃ CÓ SẴN trên GitHub (`main`) — chỉ cần `git pull`
-Mọi thành viên chạy trên Kaggle **KHÔNG cần tải thư mục gốc `van_tho_han_viet/` (~1.32 GB)**, vì toàn bộ phần chữ sạch đã được trích xuất và đóng gói sẵn trên `main` (~5.8 MB):
+Mọi thành viên chạy trên Kaggle **KHÔNG cần tải thư mục gốc `CV04/` (~1.32 GB)**, vì toàn bộ phần chữ sạch đã được trích xuất và đóng gói sẵn trên `main` (~5.8 MB):
 - `data/processed/corpus_chunks.jsonl` (746 chunks — 3.14 MB) & `corpus_docs.jsonl` (129 docs — 2.66 MB)
-- `data/eval/questions.jsonl` (84 câu hỏi, 99 `key_facts`)
+- `data/eval/eval_questions.jsonl` (84 câu hỏi, 99 `key_facts`)
 - `data/extra/` (`VPO_04` + `EXT_01` + 16 câu hỏi mở rộng)
 - `outputs/inference/zeroshot.jsonl` & `zeroshot_stats.json` (Zero-shot không đọc corpus nên đã có sẵn 84/84 câu hợp lệ)
 
@@ -18,7 +18,7 @@ Mọi thành viên chạy trên Kaggle **KHÔNG cần tải thư mục gốc `va
    - Tải output `/kaggle/working/tagrag_artifacts_v1_v3.zip` từ Kaggle (gồm `artifacts/tagrag_v1`, `tagrag_v2`, `tagrag_v3` và `outputs/graph/*`).
    - Tạo **1 Kaggle Dataset** tên **`tagrag-artifacts-v1-v3`** (bật Public hoặc Share Collaborators cho cả nhóm) + lưu 1 bản dự phòng lên Google Drive nhóm.
    - Commit thư mục `outputs/graph/*` lên GitHub `main`.
-2. **Thư mục gốc `data/van_tho_han_viet/` (~1.32 GB — TÙY CHỌN):**
+2. **Thư mục gốc `data/CV04/` (~1.32 GB — TÙY CHỌN):**
    - Lưu trên Google Drive chung của nhóm để đối chiếu bản in PDF hoặc chạy lại Stage 0 khi cần (đã được `.gitignore` chặn commit nhầm lên GitHub).
 
 ---
@@ -68,7 +68,7 @@ Toàn bộ các notebook Kaggle đều chọn **`Accelerator = GPU T4 x2`** và 
    git pull origin main
    git checkout -b stage1-build   # hoặc stage2-infer, stage3-lightrag, stage4-eval...
    ```
-2. **Không bao giờ dùng `git add -f`** cho các thư mục nặng đã bị ignore (`data/van_tho_han_viet/`, `artifacts/`, `*.zip`, `*.log`).
+2. **Không bao giờ dùng `git add -f`** cho các thư mục nặng đã bị ignore (`data/CV04/`, `artifacts/`, `*.zip`, `*.log`).
 3. **Chạy toàn bộ unit test (Stage 0 → Stage 5) trước khi push:**
    ```bash
    python -B -m unittest discover -s tests -v

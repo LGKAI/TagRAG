@@ -95,7 +95,7 @@ class TestEvaluateStage4Offline(unittest.TestCase):
         self.assertEqual(client.complete.call_count, 2)
 
     def test_full_dataset_and_resume(self) -> None:
-        questions = ev.load_questions(_ROOT / "data/eval/questions.jsonl")
+        questions = ev.load_questions(_ROOT / "data/eval/eval_questions.jsonl")
         methods = ev.discover_method_outputs(_ROOT / "outputs")
         # Support clean pre-run repos by filling missing methods with synthetic answers
         if set(ev.METHOD_FILE_MAP) - set(methods):

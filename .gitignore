@@ -22,7 +22,7 @@ env/
 # Dữ liệu gốc nặng (PDF/PNG scan/OCR thô ~1.5 GB) — KHÔNG push lên GitHub
 # Chỉ commit các tập đã tiền xử lý nhẹ (processed, eval, extra) để cả nhóm pull về chạy thẳng Stage 1–6
 data/*
-data/van_tho_han_viet/
+data/CV04/
 data/raw/
 !data/processed/
 !data/processed/**

@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Build and strictly verify Stage 6 Extra Evaluation Benchmark (`data/extra/questions_extra.jsonl`):
+"""Build and strictly verify Stage 6 Extra Evaluation Benchmark (`data/extra/extra_questions.jsonl`):
   - 8 questions on VPO_04 (Truyền kỳ mạn lục — Nguyễn Dữ): 4 Group A (Global) + 4 Group B (Multi-fact)
   - 8 questions on EXT_01 (Vi-AI-NLP Wikipedia corpus): 4 Group A (Global) + 4 Group B (Multi-fact)
 
 Verifies:
-  - 100% source_doc_ids exist in vpo04_docs.jsonl / ext01_docs.jsonl
+  - 100% source_doc_ids exist in extra_vpo04_docs.jsonl / extra_ext01_docs.jsonl
   - 100% Group B key_facts lexically match the union of their source documents
   - Max pairwise question Jaccard < 0.45
 """
@@ -214,7 +214,7 @@ EXTRA_QUESTIONS: list[dict[str, Any]] = [
 
 def verify_extra_questions(extra_dir: Path, questions: list[dict[str, Any]]) -> dict[str, Any]:
     docs: dict[str, dict[str, Any]] = {}
-    for fn in ("vpo04_docs.jsonl", "ext01_docs.jsonl"):
+    for fn in ("extra_vpo04_docs.jsonl", "extra_ext01_docs.jsonl"):
         for l in (extra_dir / fn).read_text(encoding="utf-8").splitlines():
             if l.strip():
                 d = json.loads(l)
@@ -266,11 +266,11 @@ def verify_extra_questions(extra_dir: Path, questions: list[dict[str, Any]]) -> 
 
 
 def main() -> None:
-    p = argparse.ArgumentParser(description="Build and verify data/extra/questions_extra.jsonl.")
+    p = argparse.ArgumentParser(description="Build and verify data/extra/extra_questions.jsonl.")
     p.add_argument("--extra-dir", type=Path, default=Path("data/extra"))
     args = p.parse_args()
 
-    out_path = args.extra_dir / "questions_extra.jsonl"
+    out_path = args.extra_dir / "extra_questions.jsonl"
     out_path.write_text(
         "\n".join(json.dumps(q, ensure_ascii=False) for q in EXTRA_QUESTIONS) + "\n",
         encoding="utf-8",

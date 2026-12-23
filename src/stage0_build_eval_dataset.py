@@ -1,4 +1,4 @@
-"""Build and validate the 84-question Vietnamese evaluation dataset (`data/eval/questions.jsonl`).
+"""Build and validate the 84-question Vietnamese evaluation dataset (`data/eval/eval_questions.jsonl`).
 
 Structure aligned with `docs/TagRAG_Research_Plan.md` and TagRAG Appendix C:
 - Group A (`q_001`..`q_060`, 60 Global QA questions):
@@ -27,7 +27,7 @@ from typing import Any
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_DOCS_PATH = PROJECT_ROOT / "data" / "processed" / "corpus_docs.jsonl"
-DEFAULT_OUT_PATH = PROJECT_ROOT / "data" / "eval" / "questions.jsonl"
+DEFAULT_OUT_PATH = PROJECT_ROOT / "data" / "eval" / "eval_questions.jsonl"
 
 PERSONAS = [
     "Nhà nghiên cứu văn học trung đại Việt Nam",
@@ -927,11 +927,11 @@ def verify_dataset(records: list[dict[str, Any]], docs: dict[str, dict[str, Any]
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Build and validate data/eval/questions.jsonl")
+    parser = argparse.ArgumentParser(description="Build and validate data/eval/eval_questions.jsonl")
     parser.add_argument("--docs", type=Path, default=DEFAULT_DOCS_PATH, help="Path to corpus_docs.jsonl")
-    parser.add_argument("--out", type=Path, default=DEFAULT_OUT_PATH, help="Output path for questions.jsonl")
-    parser.add_argument("--build", action="store_true", help="Write questions.jsonl from curated specs")
-    parser.add_argument("--verify", action="store_true", help="Verify generated/existing questions.jsonl")
+    parser.add_argument("--out", type=Path, default=DEFAULT_OUT_PATH, help="Output path for eval_questions.jsonl")
+    parser.add_argument("--build", action="store_true", help="Write eval_questions.jsonl from curated specs")
+    parser.add_argument("--verify", action="store_true", help="Verify generated/existing eval_questions.jsonl")
     args = parser.parse_args()
 
     if not args.build and not args.verify:

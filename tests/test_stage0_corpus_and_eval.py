@@ -45,7 +45,7 @@ class TestStage0CorpusAndEval(unittest.TestCase):
 
     def test_eval_questions_grounding_and_zeroshot_alignment(self) -> None:
         docs = [json.loads(l) for l in (ROOT / "data/processed/corpus_docs.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
-        qs = [json.loads(l) for l in (ROOT / "data/eval/questions.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        qs = [json.loads(l) for l in (ROOT / "data/eval/eval_questions.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
         doc_ids = {d["doc_id"] for d in docs}
 
         self.assertEqual(len(qs), 84)
@@ -90,8 +90,8 @@ class TestStage0CorpusAndEval(unittest.TestCase):
     def test_extra_datasets_and_questions_verify_pass(self) -> None:
         extra_dir = ROOT / "data" / "extra"
         for name, d_fn, c_fn in (
-            ("VPO_04", "vpo04_docs.jsonl", "vpo04_chunks.jsonl"),
-            ("EXT_01", "ext01_docs.jsonl", "ext01_chunks.jsonl"),
+            ("VPO_04", "extra_vpo04_docs.jsonl", "extra_vpo04_chunks.jsonl"),
+            ("EXT_01", "extra_ext01_docs.jsonl", "extra_ext01_chunks.jsonl"),
         ):
             docs = [json.loads(l) for l in (extra_dir / d_fn).read_text(encoding="utf-8").splitlines() if l.strip()]
             chunks = [json.loads(l) for l in (extra_dir / c_fn).read_text(encoding="utf-8").splitlines() if l.strip()]
@@ -100,7 +100,7 @@ class TestStage0CorpusAndEval(unittest.TestCase):
             self.assertEqual(res["residual_markup_chunks"], 0)
             self.assertEqual(res["duplicate_chunks"], 0)
 
-        qs = [json.loads(l) for l in (extra_dir / "questions_extra.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        qs = [json.loads(l) for l in (extra_dir / "extra_questions.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
         rep = bee.verify_extra_questions(extra_dir, qs)
         self.assertEqual(rep["status"], "PASS", rep["errors"])
         self.assertEqual(rep["num_questions"], 16)

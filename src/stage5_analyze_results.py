@@ -308,7 +308,7 @@ def report(pairs, auto, efficiency, audit, votes, disagreements):
 
 
 def main():
-    rows = ev.load_questions(ROOT / "data/eval/questions.jsonl")
+    rows = ev.load_questions(ROOT / "data/eval/eval_questions.jsonl")
     methods = ev.discover_method_outputs(OUT)
     ev.validate_stage4_inputs(rows, methods)
     questions = {q["qid"]: q for q in rows}

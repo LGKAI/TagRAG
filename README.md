@@ -49,15 +49,15 @@ Project1_TagRAG/
 │   │   ├── corpus_chunks.jsonl
 │   │   ├── corpus_docs.jsonl
 │   │   ├── corpus_stats.json
-│   │   └── DATA_REPORT.md
+│   │   └── corpus_report.md
 │   ├── extra/                                     # 2 tập ngữ liệu mở rộng đã kiểm chứng (VPO_04 & EXT_01, 150 chunks, 16 QA)
-│   │   ├── vpo04_docs.jsonl                       # Truyền kỳ mạn lục (Nguyễn Dữ, Public Domain, 20 docs / 91 chunks)
-│   │   ├── ext01_docs.jsonl                       # Vi-AI-NLP Wikipedia (CC BY-SA 4.0, 12 docs / 59 chunks)
-│   │   ├── questions_extra.jsonl                  # 16 câu hỏi mở rộng (100% key facts đã xác minh)
-│   │   └── EXTRA_DATA_REPORT.md
+│   │   ├── extra_vpo04_docs.jsonl                       # Truyền kỳ mạn lục (Nguyễn Dữ, Public Domain, 20 docs / 91 chunks)
+│   │   ├── extra_ext01_docs.jsonl                       # Vi-AI-NLP Wikipedia (CC BY-SA 4.0, 12 docs / 59 chunks)
+│   │   ├── extra_questions.jsonl                  # 16 câu hỏi mở rộng (100% key facts đã xác minh)
+│   │   └── extra_report.md
 │   └── eval/                                      # Bộ 84 câu hỏi đánh giá (60 Group A + 24 Group B, 99 key_facts)
-│       ├── questions.jsonl
-│       └── EVAL_DATASET_REPORT.md
+│       ├── eval_questions.jsonl
+│       └── eval_report.md
 ├── src/
 │   ├── llm_client.py                              # Client OpenAI-compatible (đa replica vLLM & MockLLMClient)
 │   ├── prompts_vi.py                              # Bộ prompt tiếng Việt tinh chỉnh từ Appendix C bài báo TagRAG
@@ -104,9 +104,9 @@ Project1_TagRAG/
 
 ## 3. Ngữ liệu & Pipeline Thực nghiệm (Stage 0 → Stage 5)
 
-- **Stage 0 — Ngữ liệu chuẩn dóng hàng CV04 (`data/processed/`, [DATA_REPORT.md](data/processed/DATA_REPORT.md)):**
+- **Stage 0 — Ngữ liệu chuẩn dóng hàng CV04 (`data/processed/`, [corpus_report.md](data/processed/corpus_report.md)):**
   - `src/stage0_preprocess_corpus.py` tích hợp **544 tác phẩm / 9.557 dòng song song 4 cột** đã hiệu đính bản in (`04_dong_hang/VPO_0X_parallel.tsv`) cùng hệ thống tiểu dẫn, tiểu sử, lý luận và khảo chứng học thuật thành **129 docs / 746 chunks** (`448.992` từ sạch, `~714.074` tokens; TB `660.1` từ/chunk).
-  - Bộ đánh giá `data/eval/questions.jsonl` gồm **84 câu hỏi** (60 Group A + 24 Group B, 99 `key_facts`), với **99/99 (100%) key facts** có chứng cứ trực tiếp trong ngữ liệu và toàn bộ `source_doc_ids` đã ánh xạ chính xác.
+  - Bộ đánh giá `data/eval/eval_questions.jsonl` gồm **84 câu hỏi** (60 Group A + 24 Group B, 99 `key_facts`), với **99/99 (100%) key facts** có chứng cứ trực tiếp trong ngữ liệu và toàn bộ `source_doc_ids` đã ánh xạ chính xác.
   - Tập mở rộng `data/extra/` (`VPO_04` *Truyền kỳ mạn lục* + `EXT_01` *Vi-AI-NLP* + 16 câu hỏi) và kết quả `outputs/inference/zeroshot.jsonl` đã sẵn sàng.
 - **Stage 1 → Stage 5 — Thực nghiệm trên Kaggle GPU `T4 × 2` (`Qwen/Qwen3-4B` + `BAAI/bge-m3`):**
   - Toàn bộ 5 notebook trong `notebooks/` tự động `git clone https://github.com/LGKAI/TagRAG.git` trực tiếp trên Kaggle (không cần tạo dataset code thủ công).
@@ -123,4 +123,4 @@ pip install -r requirements.txt
 python -B -m unittest discover -s tests -v
 ```
 
-*(Để chạy lại Stage 0 trên máy cá nhân, đặt thư mục dữ liệu gốc `van_tho_han_viet/` vào `data/van_tho_han_viet/` — đã được `.gitignore` bỏ qua khi push Git — rồi chạy `python src/stage0_preprocess_corpus.py`.)*
+*(Để chạy lại Stage 0 trên máy cá nhân, đặt thư mục dữ liệu gốc `CV04/` vào `data/CV04/` — đã được `.gitignore` bỏ qua khi push Git — rồi chạy `python src/stage0_preprocess_corpus.py`.)*

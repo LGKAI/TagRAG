@@ -70,7 +70,7 @@ class TestStage3LightRAG(unittest.TestCase):
         ]
         questions = [
             json.loads(l)
-            for l in (ROOT / "data/eval/questions.jsonl").read_text(encoding="utf-8").splitlines()[:2]
+            for l in (ROOT / "data/eval/eval_questions.jsonl").read_text(encoding="utf-8").splitlines()[:2]
             if l.strip()
         ]
         with tempfile.TemporaryDirectory() as td:

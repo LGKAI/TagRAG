@@ -1255,7 +1255,7 @@ def build_arg_parser() -> argparse.ArgumentParser:
         help="Which evaluation stage to run.",
     )
     p.add_argument("--config", default="config.json", help="Path to config.json.")
-    p.add_argument("--questions", default="data/eval/questions.jsonl", help="Questions JSONL.")
+    p.add_argument("--questions", default="data/eval/eval_questions.jsonl", help="Questions JSONL.")
     p.add_argument("--outputs-dir", default="outputs", help="Directory with method outputs.")
     p.add_argument("--bertscore-model", default="xlm-roberta-large", help="BERTScore model.")
     p.add_argument("--bge-model", default="BAAI/bge-m3", help="SentenceTransformer model.")

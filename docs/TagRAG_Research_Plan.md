@@ -25,8 +25,8 @@ Với đầu vào là câu hỏi tiếng Việt và kho văn bản Hán–Việt
 ## Step 1 — Chuẩn bị ngữ liệu và bộ đánh giá ✓
 
 - [x] Chuẩn hóa ba bộ VPO_01–03 bằng [preprocess_corpus.py](../src/preprocess_corpus.py). Lưu 99 tài liệu và 543 đoạn trong [data/processed](../data/processed/). Giữ mã nguồn tài liệu để tra cứu.
-- [x] Dùng [build_eval_dataset.py](../src/build_eval_dataset.py) tạo [84 câu tiếng Việt](../data/eval/questions.jsonl). Nhóm A gồm 60 câu tổng hợp. Nhóm B gồm 24 câu có đáp án tham chiếu và 99 ý cần đối chiếu. CROSS là phạm vi liên sách, có thể xuất hiện ở cả hai nhóm.
-- [x] Kiểm tra mã câu hỏi, trùng lặp và liên kết nguồn. Xem [báo cáo dữ liệu](../data/eval/EVAL_DATASET_REPORT.md). Khi viết bài, phân biệt kiểm tra tự động với thẩm định thủ công.
+- [x] Dùng [build_eval_dataset.py](../src/build_eval_dataset.py) tạo [84 câu tiếng Việt](../data/eval/eval_questions.jsonl). Nhóm A gồm 60 câu tổng hợp. Nhóm B gồm 24 câu có đáp án tham chiếu và 99 ý cần đối chiếu. CROSS là phạm vi liên sách, có thể xuất hiện ở cả hai nhóm.
+- [x] Kiểm tra mã câu hỏi, trùng lặp và liên kết nguồn. Xem [báo cáo dữ liệu](../data/eval/eval_report.md). Khi viết bài, phân biệt kiểm tra tự động với thẩm định thủ công.
 
 ## Step 2 — Xây dựng và phân tích đồ thị ✓
 

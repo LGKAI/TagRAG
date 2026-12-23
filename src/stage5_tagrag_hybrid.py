@@ -367,7 +367,7 @@ def run_hybrid_inference(
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description="Run TagRAG-Hybrid (Summary + Source Span Grounding).")
     p.add_argument("--config", default="config.json")
-    p.add_argument("--questions", default="data/eval/questions.jsonl")
+    p.add_argument("--questions", default="data/eval/eval_questions.jsonl")
     p.add_argument("--tagrag-input", default="outputs/inference/tagrag_full.jsonl")
     p.add_argument("--naiverag-input", default="outputs/inference/naiverag.jsonl")
     p.add_argument("--output", default="outputs/inference/tagrag_hybrid.jsonl")
