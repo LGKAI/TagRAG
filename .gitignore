@@ -4,9 +4,11 @@
 *$py.class
 *.egg-info/
 
-# OS
+# OS & temporary files
 .DS_Store
 Thumbs.db
+*.tmp
+*.bak
 
 # Môi trường ảo (Virtual environments)
 venv/
@@ -17,14 +19,19 @@ env/
 .env
 .env.local
 
-# Dữ liệu lớn & Cơ sở dữ liệu vector sinh ra khi chạy
+# Dữ liệu gốc nặng (PDF/PNG scan/OCR thô ~1.5 GB) — KHÔNG push lên GitHub
+# Chỉ commit các tập đã tiền xử lý nhẹ (processed, eval, extra) để cả nhóm pull về chạy thẳng Stage 1–6
 data/*
+data/van_tho_han_viet/
+data/raw/
 !data/processed/
 !data/processed/**
 !data/eval/
 !data/eval/**
 !data/extra/
 !data/extra/**
+
+# Snapshot đồ thị & vector DB nặng (chia sẻ qua Kaggle Dataset / Google Drive)
 artifacts/
 chroma_db/
 storage/
@@ -32,12 +39,13 @@ storage/
 *.sqlite3
 *.log
 *.zip
+*.tar.gz
 
 # Cấu hình IDE & Jupyter Notebook
 .vscode/
 .idea/
 .ipynb_checkpoints/
 
-# Chia sẻ toàn bộ kết quả thực nghiệm, kể cả các thư mục con.
+# Chia sẻ toàn bộ kết quả thực nghiệm (JSON/JSONL/MD/biểu đồ), kể cả thư mục con
 !/outputs/
 !/outputs/**
