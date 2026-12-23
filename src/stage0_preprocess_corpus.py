@@ -862,7 +862,7 @@ def build_stats_and_report(
     total_est_tokens = sum(c["est_tokens"] for c in chunks)
     total_clean_words = sum(book_counters[b].clean_words for b in per_book)
     stats = {
-        "corpus_version": "v2_aligned_cv04",
+        "corpus_version": "cv04_aligned",
         "config": {
             "est_tokens_per_viet_word": EST_TOKENS_PER_VIET_WORD,
             "target_chunk_words": 820,
@@ -895,13 +895,13 @@ def build_stats_and_report(
 
     t = stats["total"]
     md_lines = [
-        "# Báo Cáo Tiền Xử Lý Ngữ Liệu Vi-HanNom-RAG v2 (Chuẩn Dóng Hàng CV04 100%)",
+        "# Báo Cáo Tiền Xử Lý Ngữ Liệu Vi-HanNom-RAG (Chuẩn Dóng Hàng CV04)",
         "",
-        "## 1. Nâng cấp cốt lõi so với bản tiền xử lý cũ",
-        "- Thay thế hoàn toàn phần văn thơ OCR thô bị lệch dòng bằng **9.557 dòng dóng hàng 4 cột đã hiệu đính bản in (`04_dong_hang/VPO_0X_parallel.tsv`, 544 tác phẩm, 12.199 bản sửa ô theo ảnh scan, 0 cờ lệch Hán–Âm, 0 dồn đoạn)**.",
-        "- Giữ đầy đủ **hệ thống khảo chứng học thuật** (Tiểu dẫn & Tiểu sử `VPO_01`, Phần 1–2 lý luận & khảo biện `VPO_02` trích bằng PyMuPDF đa nền tảng, Tiểu sử & Khảo đính/Chú thích `VPO_03` + bản dịch sạch trang 25) đã khử trùng lặp dòng với bảng dóng hàng.",
+        "## 1. Kiến trúc tích hợp ngữ liệu",
+        "- **Lớp song song 4 cột đã hiệu đính bản in (`04_dong_hang/VPO_0X_parallel.tsv`):** **9.557 dòng dóng hàng** trên **544 tác phẩm** (`12.199` bản sửa ô theo ảnh scan, `0` cờ lệch Hán–Âm, `0` dồn đoạn), trình bày sạch theo cấu trúc *Tiêu đề + Phiên âm Hán–Việt + Dịch nghĩa + Dịch thơ*.",
+        "- **Lớp khảo chứng học thuật không trùng lặp:** giữ trọn Tiểu dẫn & Tiểu sử (`VPO_01`), Phần 1–2 lý luận & khảo biện (`VPO_02`, trích đa nền tảng bằng PyMuPDF), Tiểu sử & Khảo đính/Chú thích (`VPO_03` + bản dịch sạch trang 25) đã khử dòng trùng với bảng dóng hàng.",
         "",
-        "## 2. Thống kê quy mô ngữ liệu mới",
+        "## 2. Thống kê quy mô ngữ liệu",
         "",
         "| Bộ sách | Nguồn tích hợp | Tác phẩm dóng hàng | Dòng dóng hàng | Docs | Chunks | Từ sạch | Tokens (~1.45×) |",
         "| :--- | :--- | ---: | ---: | ---: | ---: | ---: | ---: |",
@@ -913,7 +913,7 @@ def build_stats_and_report(
             f"{b['num_docs']} | {b['num_chunks']} | {b['clean_words']:,} | {b['est_tokens_total']:,} |"
         )
     md_lines.extend([
-        f"| **Tổng cộng** | **3 bộ sách (v2 Aligned)** | **{t['aligned_works']}** | **{t['aligned_rows']:,}** | "
+        f"| **Tổng cộng** | **3 bộ sách (CV04 Aligned)** | **{t['aligned_works']}** | **{t['aligned_rows']:,}** | "
         f"**{t['num_docs']}** | **{t['num_chunks']}** | **{t['clean_words']:,}** | **{t['est_tokens_total']:,}** |",
         "",
         f"- **Chunking:** TB `{t['avg_chunk_words']}` từ/chunk (`~{t['avg_chunk_est_tokens']}` tokens), min `{t['min_chunk_words']}`, max `{t['max_chunk_words']}`.",
@@ -953,7 +953,7 @@ def main() -> None:
         book_counters={"VPO_01": cnt_1, "VPO_02": cnt_2, "VPO_03": cnt_3},
         out_dir=args.out_dir,
     )
-    print("Stage 0 preprocessing (CV04 aligned v2) completed successfully.")
+    print("Stage 0 preprocessing (CV04 aligned) completed successfully.")
     print(json.dumps(stats["total"], ensure_ascii=False, indent=2))
 
 

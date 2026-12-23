@@ -1,5 +1,5 @@
 {
-  "corpus_version": "v2_aligned_cv04",
+  "corpus_version": "cv04_aligned",
   "config": {
     "est_tokens_per_viet_word": 1.45,
     "target_chunk_words": 820,

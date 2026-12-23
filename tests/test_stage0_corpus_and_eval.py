@@ -1,4 +1,4 @@
-"""Offline integrity tests for Stage 0 aligned v2 corpus and evaluation dataset."""
+"""Offline integrity tests for Stage 0 aligned corpus and evaluation dataset."""
 
 from __future__ import annotations
 
@@ -16,13 +16,13 @@ import stage4_evaluate as ev  # noqa: E402
 
 
 class TestStage0CorpusAndEval(unittest.TestCase):
-    def test_v2_aligned_corpus_integrity(self) -> None:
+    def test_aligned_corpus_integrity(self) -> None:
         proc = ROOT / "data" / "processed"
         stats = json.loads((proc / "corpus_stats.json").read_text(encoding="utf-8"))
         docs = [json.loads(l) for l in (proc / "corpus_docs.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
         chunks = [json.loads(l) for l in (proc / "corpus_chunks.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
 
-        self.assertEqual(stats["corpus_version"], "v2_aligned_cv04")
+        self.assertEqual(stats["corpus_version"], "cv04_aligned")
         self.assertEqual(stats["total"]["aligned_works"], 544)
         self.assertEqual(stats["total"]["aligned_rows"], 9557)
         self.assertEqual(len(docs), stats["total"]["num_docs"])
@@ -51,7 +51,7 @@ class TestStage0CorpusAndEval(unittest.TestCase):
         grp_b = [q for q in qs if q["group"] == "B"]
         self.assertEqual(sum(len(q["key_facts"]) for q in grp_b), 99)
 
-        # Every source_doc_id must exist in v2 corpus_docs.jsonl
+        # Every source_doc_id must exist in corpus_docs.jsonl
         for q in qs:
             self.assertTrue(q.get("source_doc_ids"), f"Empty source_doc_ids in {q['qid']}")
             for did in q["source_doc_ids"]:
@@ -64,7 +64,7 @@ class TestStage0CorpusAndEval(unittest.TestCase):
         self.assertEqual({r["qid"] for r in zs_rows}, {q["qid"] for q in qs})
         self.assertTrue(all((r.get("answer") or "").strip() for r in zs_rows))
 
-        # Grounding check: >=95% of Group B key facts match inside a single v2 document
+        # Grounding check: >=95% of Group B key facts match inside a single corpus document
         doc_toks = {d["doc_id"]: set(ev.tokenize_vi_words(d["text"])) for d in docs}
         doc_nodia = {d["doc_id"]: {ev.strip_diacritics(t) for t in doc_toks[d["doc_id"]]} for d in docs}
         hits = 0

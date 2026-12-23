@@ -82,7 +82,7 @@ class TestStage6Offline(unittest.TestCase):
         if has_live:
             self.assertGreater(auto_res["group_b_context_hits"], 68)
         else:
-            # Even with BM25-only (no live Dense/TagRAG outputs yet), RRF over v2 corpus hits >50/99 key facts
+            # Even with BM25-only (no live Dense/TagRAG outputs yet), RRF over corpus hits >50/99 key facts
             self.assertGreater(auto_res["group_b_context_hits"], 50)
 
     def test_hybrid_v2_mock_inference_and_resume(self) -> None:
