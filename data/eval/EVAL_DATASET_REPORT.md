@@ -2,7 +2,7 @@
 
 ## 1. Tổng quan & Cấu trúc Tập Dữ Liệu
 
-Bộ câu hỏi đánh giá gồm **84 câu hỏi tiếng Việt** được sinh và kiểm chứng tự động qua [build_eval_dataset.py](../../src/build_eval_dataset.py), chia làm 2 nhóm bám sát [TagRAG_Research_Plan.md](../../docs/TagRAG_Research_Plan.md) và Appendix C của bài báo TagRAG:
+Bộ câu hỏi đánh giá gồm **84 câu hỏi tiếng Việt** được sinh và kiểm chứng tự động qua [stage0_build_eval_dataset.py](../../src/stage0_build_eval_dataset.py), chia làm 2 nhóm bám sát [TagRAG_Research_Plan.md](../../docs/TagRAG_Research_Plan.md) và Appendix C của bài báo TagRAG:
 
 | Nhóm | Số câu | Mục tiêu & Thước đo | Trường dữ liệu bổ sung |
 | :--- | ---: | :--- | :--- |
@@ -41,7 +41,7 @@ Mỗi giao điểm `(Persona, Task)` có đúng **3 câu hỏi** phân bố cân
 
 ## 4. Kết Quả Kiểm Chứng Tự Động (`--verify`)
 
-Chạy `python3 src/build_eval_dataset.py --verify` đạt **PASS (0 lỗi, 0 cảnh báo)**:
+Chạy `python3 src/stage0_build_eval_dataset.py --verify` đạt **PASS (0 lỗi, 0 cảnh báo)**:
 - **Độ đa dạng câu hỏi:** Jaccard similarity tối đa giữa mọi cặp câu hỏi trong toàn bộ 84 câu là **`0.3800`** (thấp hơn nhiều ngưỡng trùng lặp `0.55`).
 - **Độ phủ & đối chứng văn bản gốc:** 100% trường `source_doc_ids` tồn tại hợp lệ trong `corpus_docs.jsonl`; 100% câu `CROSS` (24/24) liên kết từ 2 đến 3 đầu sách khác nhau.
 - **Kiểm chứng Group B:** Độ dài `reference_answer` đạt **194–220 từ** (trung bình **205.2 từ**); tổng cộng **99 `key_facts`** nguyên tử (4–5 ý/câu); 100% mốc niên đại và từ khóa nội dung đối khớp trực tiếp trên văn bản nguồn sau tiền xử lý.
