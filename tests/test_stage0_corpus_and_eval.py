@@ -12,6 +12,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "src"))
 
+import stage0_build_extra_eval as bee  # noqa: E402
+import stage0_fetch_extra_data as fved  # noqa: E402
 import stage4_evaluate as ev  # noqa: E402
 
 
@@ -84,6 +86,25 @@ class TestStage0CorpusAndEval(unittest.TestCase):
                 if matched:
                     hits += 1
         self.assertGreaterEqual(hits, 95, f"Expected >=95/99 grounded key facts, got {hits}/99")
+
+    def test_extra_datasets_and_questions_verify_pass(self) -> None:
+        extra_dir = ROOT / "data" / "extra"
+        for name, d_fn, c_fn in (
+            ("VPO_04", "vpo04_docs.jsonl", "vpo04_chunks.jsonl"),
+            ("EXT_01", "ext01_docs.jsonl", "ext01_chunks.jsonl"),
+        ):
+            docs = [json.loads(l) for l in (extra_dir / d_fn).read_text(encoding="utf-8").splitlines() if l.strip()]
+            chunks = [json.loads(l) for l in (extra_dir / c_fn).read_text(encoding="utf-8").splitlines() if l.strip()]
+            res = fved.verify_dataset(name, docs, chunks)
+            self.assertEqual(res["status"], "PASS", res["errors"])
+            self.assertEqual(res["residual_markup_chunks"], 0)
+            self.assertEqual(res["duplicate_chunks"], 0)
+
+        qs = [json.loads(l) for l in (extra_dir / "questions_extra.jsonl").read_text(encoding="utf-8").splitlines() if l.strip()]
+        rep = bee.verify_extra_questions(extra_dir, qs)
+        self.assertEqual(rep["status"], "PASS", rep["errors"])
+        self.assertEqual(rep["num_questions"], 16)
+        self.assertEqual(rep["grounded_key_facts"], rep["total_key_facts"])
 
 
 if __name__ == "__main__":

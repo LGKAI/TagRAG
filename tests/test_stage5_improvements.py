@@ -15,7 +15,7 @@ if str(_ROOT / "src") not in sys.path:
 
 import stage5_audit_ocr_merges as ocr_audit  # noqa: E402
 import stage4_evaluate as ev  # noqa: E402
-import stage5_tagrag_hybrid_v1 as hybrid  # noqa: E402
+import stage5_tagrag_hybrid as hybrid  # noqa: E402
 
 
 class FakeHybridClient:

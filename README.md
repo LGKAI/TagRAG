@@ -3,7 +3,7 @@
 Đồ án Xử lý ngôn ngữ tự nhiên
 
 - [Kế hoạch nghiên cứu và tiến độ Step 1–5](docs/TagRAG_Research_Plan.md)
-- [Kế hoạch chia việc & Hướng dẫn chạy thực nghiệm cho 4 thành viên](docs/TEAM_WORKFLOW.md)
+- [Lộ trình thực nghiệm Stage 0–5 & Hướng dẫn chạy Kaggle](docs/TEAM_WORKFLOW.md)
 
 Nghiên cứu, thực nghiệm và cài đặt lại (reproduce) mô hình **TagRAG** dựa trên bài báo khoa học:
 
@@ -38,7 +38,7 @@ TagRAG giải quyết triệt để hai bài toán trên bằng cách kết hợ
 
 ## 2. Cấu trúc Thư mục Dự án (Project Structure)
 
-Toàn bộ mã nguồn, dữ liệu, kết quả thực nghiệm và tài liệu của đồ án được tổ chức thống nhất theo từng giai đoạn (`stage0` → `stage6`):
+Toàn bộ mã nguồn, dữ liệu, kết quả thực nghiệm và tài liệu của đồ án được tổ chức thống nhất theo từng giai đoạn (`stage0` → `stage5`):
 
 ```text
 Project1_TagRAG/
@@ -75,15 +75,13 @@ Project1_TagRAG/
 │   ├── stage4_build_efficiency_table.py           # Stage 4: Tổng hợp bảng so sánh Performance–Efficiency
 │   ├── stage5_analyze_results.py                  # Stage 5: Tổng hợp định lượng, kiểm tra checksum & vẽ biểu đồ (300 DPI)
 │   ├── stage5_audit_ocr_merges.py                 # Stage 5: Kiểm toán Context-Gated + Frequency-Guided OCR Merge
-│   ├── stage5_tagrag_hybrid_v1.py                 # Stage 5: TagRAG-Hybrid v1 (Summary + NaiveRAG Source Spans)
-│   └── stage6_tagrag_hybrid_v2.py                 # Stage 6: TagRAG-Hybrid v2 (BM25+Dense RRF, Adaptive Routing, Synthesis-First)
+│   └── stage5_tagrag_hybrid.py                    # Stage 5: TagRAG-Hybrid (Summary + NaiveRAG Source Spans)
 ├── notebooks/
 │   ├── stage1_kaggle_tagrag_build.ipynb           # Kaggle T4 x2: Build đồ thị TagRAG tăng dần v1 -> v3 & phân tích DAG
 │   ├── stage2_kaggle_baselines_and_infer.ipynb    # Kaggle T4 x2: TagRAG Inference, Ablation & NaiveRAG Baseline
 │   ├── stage3_kaggle_lightrag_baseline.ipynb      # Kaggle T4 x2: Chạy LightRAG baseline (hỗ trợ resume)
 │   ├── stage4_kaggle_evaluation.ipynb             # Kaggle T4 x2: Đánh giá Lớp 1 + 2 Open-Weights Judges + Tổng hợp
-│   ├── stage5_kaggle_tagrag_hybrid_v1.ipynb       # Kaggle T4 x2: Suy luận & chấm điểm TagRAG-Hybrid v1
-│   └── stage6_kaggle_tagrag_hybrid_v2.ipynb       # Kaggle T4 x2: Suy luận & chấm điểm TagRAG-Hybrid v2 + ablation
+│   └── stage5_kaggle_tagrag_hybrid.ipynb          # Kaggle T4 x2: Suy luận & chấm điểm TagRAG-Hybrid
 ├── outputs/
 │   ├── graph/                                     # Đồ thị, thống kê xây dựng và sơ đồ DAG
 │   ├── inference/                                 # Câu trả lời và thống kê các phương pháp (đã có zeroshot)
@@ -93,24 +91,26 @@ Project1_TagRAG/
 ├── report/                                        # Khung báo cáo ACL Short Paper 4 trang (acl.sty, report.tex, references.bib)
 ├── docs/                                          # Bài báo gốc, hướng dẫn đề tài LM, kế hoạch nghiên cứu & phân công nhóm
 ├── tests/
-│   ├── test_stage0_corpus_and_eval.py             # Unit test kiểm chứng ngữ liệu CV04 (129 docs, 746 chunks) & 99 key_facts
-│   ├── test_stage4_evaluate.py                    # Unit test offline cho pipeline đánh giá Stage 4
-│   ├── test_stage5_improvements.py                # Unit test offline cho Stage 5 (TagRAG-Hybrid v1 & OCR Merge Audit)
-│   └── test_stage6_hybrid_v2.py                   # Unit test offline cho Stage 6 (Extra Data, TagRAG-Hybrid v2 & BM25+RRF)
+│   ├── test_stage0_corpus_and_eval.py             # Stage 0: Kiểm chứng ngữ liệu CV04 (129 docs, 746 chunks) & 99 key_facts
+│   ├── test_stage1_tagrag_build.py                # Stage 1: Kiểm chứng OCR skeleton, DAG chống chu trình & TagRAG builder
+│   ├── test_stage2_inference_and_baselines.py     # Stage 2: Kiểm chứng truy xuất chuỗi DAG, Ablation & NaiveRAG budget
+│   ├── test_stage3_lightrag.py                    # Stage 3: Kiểm chứng LightRAG GraphML, resume checkpoint & mock pipeline
+│   ├── test_stage4_evaluate.py                    # Stage 4: Unit test offline cho pipeline đánh giá 3 lớp & 2 Judges
+│   └── test_stage5_improvements.py                # Stage 5: Unit test offline cho TagRAG-Hybrid & OCR Merge Audit
 └── README.md
 ```
 
 ---
 
-## 3. Ngữ liệu & Pipeline Thực nghiệm (Stage 0 → Stage 6)
+## 3. Ngữ liệu & Pipeline Thực nghiệm (Stage 0 → Stage 5)
 
 - **Stage 0 — Ngữ liệu chuẩn dóng hàng CV04 (`data/processed/`, [DATA_REPORT.md](data/processed/DATA_REPORT.md)):**
   - `src/stage0_preprocess_corpus.py` tích hợp **544 tác phẩm / 9.557 dòng song song 4 cột** đã hiệu đính bản in (`04_dong_hang/VPO_0X_parallel.tsv`) cùng hệ thống tiểu dẫn, tiểu sử, lý luận và khảo chứng học thuật thành **129 docs / 746 chunks** (`448.992` từ sạch, `~714.074` tokens; TB `660.1` từ/chunk).
   - Bộ đánh giá `data/eval/questions.jsonl` gồm **84 câu hỏi** (60 Group A + 24 Group B, 99 `key_facts`), với **99/99 (100%) key facts** có chứng cứ trực tiếp trong ngữ liệu và toàn bộ `source_doc_ids` đã ánh xạ chính xác.
   - Tập mở rộng `data/extra/` (`VPO_04` *Truyền kỳ mạn lục* + `EXT_01` *Vi-AI-NLP* + 16 câu hỏi) và kết quả `outputs/inference/zeroshot.jsonl` đã sẵn sàng.
-- **Stage 1 → Stage 6 — Thực nghiệm trên Kaggle GPU `T4 × 2` (`Qwen/Qwen3-4B` + `BAAI/bge-m3`):**
-  - Toàn bộ 6 notebook trong `notebooks/` tự động `git clone https://github.com/LGKAI/TagRAG.git` trực tiếp trên Kaggle (không cần tạo dataset code thủ công).
-  - Xem hướng dẫn setup chi tiết cho từng Stage và bảng phân công 4 thành viên tại [docs/TEAM_WORKFLOW.md](docs/TEAM_WORKFLOW.md).
+- **Stage 1 → Stage 5 — Thực nghiệm trên Kaggle GPU `T4 × 2` (`Qwen/Qwen3-4B` + `BAAI/bge-m3`):**
+  - Toàn bộ 5 notebook trong `notebooks/` tự động `git clone https://github.com/LGKAI/TagRAG.git` trực tiếp trên Kaggle (không cần tạo dataset code thủ công).
+  - Xem lộ trình đầy đủ Stage 0 → Stage 5, sơ đồ phụ thuộc song song và hướng dẫn setup Kaggle tại [docs/TEAM_WORKFLOW.md](docs/TEAM_WORKFLOW.md).
 
 ## 4. Kiểm tra cục bộ (Local CPU)
 
@@ -119,7 +119,7 @@ git clone https://github.com/LGKAI/TagRAG.git
 cd TagRAG
 pip install -r requirements.txt
 
-# Chạy toàn bộ 16 unit test kiểm chứng ngữ liệu và pipeline
+# Chạy toàn bộ 21 unit test kiểm chứng đầy đủ Stage 0 -> Stage 5
 python -B -m unittest discover -s tests -v
 ```
 
