@@ -14,10 +14,35 @@ sys.path.insert(0, str(ROOT / "src"))
 
 import stage0_build_extra_eval as bee  # noqa: E402
 import stage0_fetch_extra_data as fved  # noqa: E402
+import stage0_preprocess_corpus as corpus  # noqa: E402
+import stage0_build_eval_dataset as evaluation  # noqa: E402
 import stage4_evaluate as ev  # noqa: E402
 
 
 class TestStage0CorpusAndEval(unittest.TestCase):
+    def test_eval_rebuild_matches_cv04(self) -> None:
+        saved = [json.loads(line) for line in evaluation.DEFAULT_OUT_PATH.read_text(
+            encoding="utf-8").splitlines()]
+        records = evaluation.build_records()
+        self.assertEqual(records, saved)
+        ok, report = evaluation.verify_dataset(
+            records, evaluation.load_corpus_docs(evaluation.DEFAULT_DOCS_PATH))
+        self.assertTrue(ok, report)
+
+    def test_cv04_rebuild_without_pdfs(self) -> None:
+        source = ROOT / "data/CV04"
+        if not source.is_dir():
+            self.skipTest("Local CV04 input is not installed")
+        docs = []
+        for build in (corpus.build_vpo_01, corpus.build_vpo_02, corpus.build_vpo_03):
+            docs.extend(build(source)[0])
+        for name, rebuilt in (("docs", docs), ("chunks", corpus.chunk_documents(docs))):
+            path = ROOT / f"data/processed/corpus_{name}.jsonl"
+            saved = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines()]
+            self.assertEqual(len(rebuilt), len(saved))
+            for index, (actual, expected) in enumerate(zip(rebuilt, saved)):
+                self.assertTrue(actual == expected, f"{name} mismatch at row {index + 1}")
+
     def test_aligned_corpus_integrity(self) -> None:
         proc = ROOT / "data" / "processed"
         stats = json.loads((proc / "corpus_stats.json").read_text(encoding="utf-8"))

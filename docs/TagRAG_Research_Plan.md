@@ -9,7 +9,7 @@ Cập nhật ngày 16/12/2026
 | Phạm Chấn Khoa | 24122038 | Thành viên |
 | Cái Hoàng Bảo Kin | 24122040 | Thành viên |
 
-**Step 1–4, 5.1 và 5.2 đã hoàn tất. Khánh phụ trách toàn bộ Step 5.** Thực hiện lần lượt từng mục 5.1–5.5 và đánh dấu khi đã kiểm tra đầu ra. Việc tiếp theo là viết báo cáo ACL ở 5.3.
+**CV04** đã hoàn thành Stage 0 với 129 tài liệu, 746 đoạn và 84 câu hỏi. Tiếp theo là [Stage 1](../notebooks/stage1_kaggle_tagrag_build.ipynb) theo ba vòng tích lũy 63 → 281 → 746 đoạn. Xem [quy trình hiện tại](TEAM_WORKFLOW.md).
 
 ## Mục tiêu và câu hỏi nghiên cứu
 
@@ -21,6 +21,10 @@ Với đầu vào là câu hỏi tiếng Việt và kho văn bản Hán–Việt
 | RQ2. Chuỗi nhãn và tóm tắt tri thức đóng góp ra sao? | So sánh Full với w/o Chain và w/o Fusion, xét cả độ dài ngữ cảnh. |
 | RQ3. Mở rộng kho tài liệu ảnh hưởng thế nào đến chất lượng và chi phí? | So v1, v2, v3 trên cùng tập câu hỏi, tách phạm vi đã có nguồn. Đo thời gian lập chỉ mục và truy vấn. |
 | RQ4. Việc gộp nhãn gần dấu xử lý nhiễu OCR và gây nhầm tên riêng thế nào? | Truy vết quyết định gộp, đoạn gốc, ngữ cảnh truy xuất và câu trả lời. |
+
+## Lưu trữ thí nghiệm cũ
+
+Các bước, liên kết và số liệu bên dưới thuộc bản 543 đoạn trước CV04. Không dùng làm kết quả hay trạng thái của đợt chạy mới.
 
 ## Step 1 — Chuẩn bị ngữ liệu và bộ đánh giá ✓
 

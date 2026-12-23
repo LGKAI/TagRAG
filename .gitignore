@@ -24,6 +24,8 @@ env/
 data/*
 data/CV04/
 data/raw/
+!data/supplements/
+!data/supplements/vpo02_prose.json
 !data/processed/
 !data/processed/**
 !data/eval/

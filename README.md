@@ -123,4 +123,21 @@ pip install -r requirements.txt
 python -B -m unittest discover -s tests -v
 ```
 
-*(Để chạy lại Stage 0 trên máy cá nhân, đặt thư mục dữ liệu gốc `CV04/` vào `data/CV04/` — đã được `.gitignore` bỏ qua khi push Git — rồi chạy `python src/stage0_preprocess_corpus.py`.)*
+### Tái tạo Stage 0 từ CV04
+
+Kaggle dùng trực tiếp `data/processed` và `data/eval`. Để dựng lại ở máy cá nhân, đặt ba thư mục `CV04_VPO_01` đến `CV04_VPO_03` trong `data/CV04/`. Không cần PDF, ảnh, `raw_data` hoặc thư mục Project0.
+
+- Cả ba sách dùng cặp TSV `parallel` và `provenance` trong `04_dong_hang/`.
+- VPO_01 và VPO_03 dùng thêm `02_ocr_tho/ocr_results.jsonl`. VPO_03 cần bản dịch trang 25 trong `01_nguon/bai_03_thien_tong_chi_nam_tu_dich_nghia.txt`.
+- VPO_02 của Project0 bắt đầu ở trang 134. [Văn xuôi bổ sung](data/supplements/vpo02_prose.json) tách từ corpus đã xử lý ở commit `5526e81`, gồm 13 mục mở đầu và chú giải theo `work_id`. Các tác phẩm được dựng từ TSV. Bộ đếm xử lý trang OCR của VPO_02 bằng 0 vì bước này đọc văn bản sạch.
+- TSV có bốn cột. Corpus lưu phiên âm, dịch nghĩa và dịch thơ theo tác phẩm. Nguyên văn chữ Hán và liên kết từng dòng nằm ở CV04.
+
+Chạy từ thư mục gốc với Python 3.10 trở lên.
+
+```bash
+python -B src/stage0_preprocess_corpus.py
+python -B src/stage0_build_eval_dataset.py --build --verify
+python -B -m unittest discover -s tests -p "test_stage0*.py"
+```
+
+Kết quả chuẩn là 129 tài liệu, 746 đoạn, 84 câu hỏi và 99 dữ kiện. Kiểm tra tự động chỉ xác nhận cấu trúc và các điều kiện đối chiếu trong mã. Cần đọc nguồn để xác nhận ý nghĩa từng dữ kiện.

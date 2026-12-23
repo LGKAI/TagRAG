@@ -19,7 +19,7 @@ Mọi thành viên chạy trên Kaggle **KHÔNG cần tải thư mục gốc `CV
    - Tạo **1 Kaggle Dataset** tên **`tagrag-artifacts-v1-v3`** (bật Public hoặc Share Collaborators cho cả nhóm) + lưu 1 bản dự phòng lên Google Drive nhóm.
    - Commit thư mục `outputs/graph/*` lên GitHub `main`.
 2. **Thư mục gốc `data/CV04/` (~1.32 GB — TÙY CHỌN):**
-   - Lưu trên Google Drive chung của nhóm để đối chiếu bản in PDF hoặc chạy lại Stage 0 khi cần (đã được `.gitignore` chặn commit nhầm lên GitHub).
+   - Lưu trên Google Drive chung của nhóm để đối chiếu ảnh hoặc [chạy lại Stage 0](../README.md#tái-tạo-stage-0-từ-cv04) khi cần (đã được `.gitignore` chặn commit nhầm lên GitHub).
 
 ---
 

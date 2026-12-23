@@ -8,8 +8,8 @@ Combines TWO complementary verified layers per volume without duplication:
      corrections, 0 phonetic drift, 0 leakage) rendered cleanly per work as
      Title + Phiên âm Hán–Việt + Dịch nghĩa + Dịch thơ.
   2. Non-overlapping scholarly apparatus (biographies, prefaces, literary theory,
-     and editorial/philological notes) from clean embedded PDF text (VPO_02 via
-     cross-platform PyMuPDF) and deduplicated prose OCR blocks (VPO_01, VPO_03).
+     and editorial/philological notes) from a cleaned text supplement (VPO_02)
+     and deduplicated prose OCR blocks (VPO_01, VPO_03).
 
 Outputs written to `data/processed/`:
   - corpus_docs.jsonl
@@ -29,7 +29,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 
-import fitz  # PyMuPDF (cross-platform Windows / Linux / macOS)
+VPO02_PROSE = Path(__file__).resolve().parents[1] / "data/supplements/vpo02_prose.json"
 
 # ---------------------------------------------------------------------------
 # Constants & Text Normalization
@@ -142,44 +142,6 @@ def _has_corrupt_glyph_signature(token: str) -> bool:
     return False
 
 
-def clean_pdf_glyph_artifacts(text: str, counters: BookCounters) -> str:
-    out_lines: list[str] = []
-    for raw_line in text.splitlines():
-        line = raw_line.strip()
-        if is_running_header_or_pagenum(line):
-            counters.dropped_lines += 1
-            continue
-
-        def _strip_corrupt_paren(m: re.Match[str]) -> str:
-            inner = m.group(1)
-            toks = inner.split()
-            if not toks:
-                return ""
-            bad = sum(1 for t in toks if _has_corrupt_glyph_signature(t))
-            if bad >= max(1, len(toks) // 2):
-                counters.cleaned_artifacts += 1
-                return ""
-            return m.group(0)
-
-        line = re.sub(r"\(([^()]{1,120})\)", _strip_corrupt_paren, line)
-        toks = line.split()
-        kept: list[str] = []
-        for t in toks:
-            if _has_corrupt_glyph_signature(t):
-                counters.cleaned_artifacts += 1
-                continue
-            kept.append(t)
-        cleaned = " ".join(kept)
-        cleaned = re.sub(r"\s+([.,;:!?])", r"\1", cleaned)
-        cleaned = re.sub(r"\(\s*\)", "", cleaned)
-        cleaned = re.sub(r"\s{2,}", " ", cleaned).strip()
-        if cleaned and not is_running_header_or_pagenum(cleaned):
-            out_lines.append(cleaned)
-        else:
-            counters.dropped_lines += 1
-    return "\n".join(out_lines)
-
-
 def _is_ocr_garble_token(token: str) -> bool:
     core = token.strip(".,;:!?\"'“”‘’()[]{}<>-–—")
     if not core:
@@ -254,10 +216,10 @@ def load_aligned_works(book_dir: Path, book_id: str) -> tuple[list[dict[str, Any
     grouped: dict[int, list[tuple[list[str], dict[str, str]]]] = {}
     page_fingerprints: dict[int, set[str]] = {}
 
-    for line, prov in zip(raw_rows, prov_rows):
+    for row, (line, prov) in enumerate(zip(raw_rows, prov_rows), start=1):
         cols = line.split("\t")
-        while len(cols) < 4:
-            cols.append("")
+        if len(cols) != 4 or prov["stt"] != str(row):
+            raise ValueError(f"{book_id}: invalid column count or provenance at row {row}")
         cols = [unicodedata.normalize("NFC", c.strip()) for c in cols[:4]]
         wid = int(prov["work_id"])
         grouped.setdefault(wid, []).append((cols, prov))
@@ -446,19 +408,17 @@ def build_vpo_01(data_dir: Path) -> tuple[list[dict[str, Any]], BookCounters]:
 
 def build_vpo_02(data_dir: Path) -> tuple[list[dict[str, Any]], BookCounters]:
     book_dir = data_dir / "CV04_VPO_02"
-    works, page_fps, total_rows = load_aligned_works(book_dir, "VPO_02")
+    works, _, total_rows = load_aligned_works(book_dir, "VPO_02")
     counters = BookCounters(aligned_works=len(works), aligned_rows=total_rows)
 
-    # Locate VPO_02 PDF dynamically inside data_dir/raw_data/
-    pdf_cands = list((data_dir / "raw_data").glob("*Thể loại từ*.pdf"))
-    if not pdf_cands:
-        pdf_cands = list(data_dir.rglob("*Thể loại từ*.pdf"))
-    if not pdf_cands:
-        raise FileNotFoundError(f"Could not find VPO_02 PDF under {data_dir}")
-    pdf_doc = fitz.open(str(pdf_cands[0]))
-    counters.raw_pages = 544 - 6 + 1  # pages 6..544
+    # The CV04 anthology starts at page 134. Keep the previously cleaned
+    # introduction and commentary separate from the aligned works.
+    prose = json.loads(VPO02_PROSE.read_text(encoding="utf-8"))
+    notes = prose["notes"]
+    if set(notes) != {str(w["work_id"]) for w in works}:
+        raise ValueError("VPO_02 work IDs differ from the prose supplement")
 
-    # Part A (PDF pages 6..135): Clean embedded text (Lời nói đầu, Phần 1 lý luận, Phần 2 khảo biện)
+
     def _part_name(pg: int) -> str:
         if pg <= 7:
             return "Lời nói đầu"
@@ -470,81 +430,21 @@ def build_vpo_02(data_dir: Path) -> tuple[list[dict[str, Any]], BookCounters]:
             return "Phần ba: Tuyển tập từ Việt Nam thời trung đại"
         return "Phụ lục 1: Các tác phẩm có tính chất từ luận của Miên Trinh"
 
-    author_hdr_re = re.compile(r"^[A-ZÀÁÂÃÈÉÊÌÍÒÓÔÕÙÚĂĐĨŨƠƯẠ-Ỹ\s]{5,}\s*\(\d{3,4}.*\)$")
-    subsec_re = re.compile(r"^(Chương\s+[IVX\d]+|\d+\.\d+\.?\s+[A-ZÀ-Ỹ])", re.I)
-
-    intro_pages: list[dict[str, Any]] = []
-    commentary_by_page: dict[int, str] = {}
-
-    for pg in range(6, 545):
-        raw_txt = pdf_doc[pg - 1].get_text("text")
-        norm = normalize_unicode(raw_txt)
-        cleaned = clean_pdf_glyph_artifacts(norm, counters)
-        if pg <= 135:
-            cleaned = clean_prose_block(cleaned)
-            if cleaned:
-                counters.kept_pages += 1
-                intro_pages.append({"page_num": pg, "text": cleaned})
-        else:
-            # Keep non-duplicate scholarly commentary/biographies from PDF pages 136..544
-            kept_lines = []
-            for ln in cleaned.splitlines():
-                if _is_duplicate_of_aligned(ln, pg, page_fps):
-                    counters.deduped_ocr_lines += 1
-                    continue
-                kept_lines.append(ln)
-            block = clean_prose_block("\n".join(kept_lines))
-            if block:
-                counters.kept_pages += 1
-                commentary_by_page[pg] = block
-
-    pdf_doc.close()
-
     docs: list[dict[str, Any]] = []
-
-    # Flush Part A (pages 6..135) into logical section documents
-    cur_pages: list[dict[str, Any]] = []
-    cur_part = ""
-    cur_sub = ""
-
-    def _flush_intro() -> None:
-        if not cur_pages:
-            return
-        full_text = "\n\n".join(p["text"] for p in cur_pages)
-        label = f"{cur_part} — {cur_sub}" if cur_sub and cur_sub != cur_part else cur_part
-        counters.clean_chars += len(full_text)
-        counters.clean_words += len(full_text.split())
+    for section in prose["intro"]:
+        counters.clean_chars += len(section["text"])
+        counters.clean_words += len(section["text"].split())
         docs.append({
             "doc_id": f"VPO_02_doc_{len(docs) + 1:03d}",
             "book_id": "VPO_02",
             "book_title": "Thể Loại Từ Việt Nam Thời Trung Đại (Phạm Văn Ánh)",
-            "section": label[:120],
-            "page_start": cur_pages[0]["page_num"],
-            "page_end": cur_pages[-1]["page_num"],
-            "text": full_text,
+            **section,
         })
 
-    for p in intro_pages:
-        pg = p["page_num"]
-        part = _part_name(pg)
-        new_sub = next((ln.strip() for ln in p["text"].splitlines()[:4] if author_hdr_re.match(ln) or subsec_re.match(ln)), None)
-        cur_words = sum(len(x["text"].split()) for x in cur_pages)
-        if cur_pages and (part != cur_part or (new_sub and cur_words >= 1200) or cur_words >= 4200):
-            _flush_intro()
-            cur_pages = []
-            cur_sub = new_sub or ""
-        elif not cur_pages or (new_sub and not cur_sub):
-            cur_sub = new_sub or ""
-        cur_part = part
-        cur_pages.append(p)
-    _flush_intro()
-
-    # Part B (pages 136..544): Group aligned works + their deduplicated PDF commentary (~3,000-4,000 words/doc)
     cur_blocks: list[str] = []
     cur_p_start = 0
     cur_p_end = 0
     cur_sec_title = ""
-    used_comm_pages: set[int] = set()
 
     def _flush_anthology() -> None:
         if not cur_blocks:
@@ -568,20 +468,11 @@ def build_vpo_02(data_dir: Path) -> tuple[list[dict[str, Any]], BookCounters]:
         w_start = w["page_start"]
         w_end = w["page_end"]
         next_start = works[idx + 1]["page_start"] if idx + 1 < len(works) else 545
-        lo = 136 if idx == 0 else w_start
         hi = min(544, max(w_end, next_start - 1))
-
-        comm_texts = []
-        for p in sorted(commentary_by_page):
-            if lo <= p <= hi and p not in used_comm_pages:
-                comm_texts.append(commentary_by_page[p])
-                used_comm_pages.add(p)
-
-        entry_parts = []
-        if comm_texts:
-            entry_parts.append("[Tiểu sử & Chú giải]\n" + "\n\n".join(comm_texts))
-        entry_parts.append(w["text"])
-        entry_txt = "\n\n".join(entry_parts)
+        note = notes[str(w["work_id"])]
+        entry_txt = w["text"]
+        if note:
+            entry_txt = "[Tiểu sử & Chú giải]\n" + note + "\n\n" + entry_txt
 
         cur_words = sum(len(b.split()) for b in cur_blocks)
         part_changed = cur_blocks and (_part_name(w_start) != _part_name(cur_p_start))
@@ -595,7 +486,7 @@ def build_vpo_02(data_dir: Path) -> tuple[list[dict[str, Any]], BookCounters]:
         if not cur_blocks:
             cur_p_start = w_start
             cur_sec_title = w["title"]
-        cur_p_end = max(cur_p_end, w_end, hi if comm_texts else w_end)
+        cur_p_end = max(cur_p_end, w_end, hi if note else w_end)
         cur_blocks.append(entry_txt)
 
     _flush_anthology()
@@ -652,17 +543,11 @@ def build_vpo_03(data_dir: Path) -> tuple[list[dict[str, Any]], BookCounters]:
             counters.kept_pages += 1
 
     # Supplementary clean translation for blank PDF page 25 (Thiền Tông Chỉ Nam Tự)
-    supp_cands = [
-        book_dir / "01_nguon" / "bai_03_thien_tong_chi_nam_tu_dich_nghia.txt",
-        *list((data_dir / "raw_data").glob("*Nam*.txt")),
-    ]
-    for sp in supp_cands:
-        if sp.is_file():
-            supp_clean = clean_prose_block(normalize_unicode(sp.read_text(encoding="utf-8")))
-            if supp_clean:
-                prose_by_page[25] = "THIỀN TÔNG CHỈ NAM TỰ (Bổ sung phần dịch nghĩa)\n" + supp_clean
-                counters.kept_pages += 1
-            break
+    sp = book_dir / "01_nguon" / "bai_03_thien_tong_chi_nam_tu_dich_nghia.txt"
+    supp_clean = clean_prose_block(normalize_unicode(sp.read_text(encoding="utf-8")))
+    if supp_clean:
+        prose_by_page[25] = "THIỀN TÔNG CHỈ NAM TỰ (Bổ sung phần dịch nghĩa)\n" + supp_clean
+        counters.kept_pages += 1
 
     # Group aligned works + deduplicated biographies/editorial notes chronologically (~3,800 words/doc)
     docs: list[dict[str, Any]] = []
@@ -750,6 +635,8 @@ def chunk_documents(
     chunk_words: int = 820,
     overlap_words: int = 70,
 ) -> list[dict[str, Any]]:
+    if not 0 <= overlap_words < chunk_words:
+        raise ValueError("Expected 0 <= overlap_words < chunk_words")
     chunks: list[dict[str, Any]] = []
     for doc in docs:
         paragraphs = [p.strip() for p in doc["text"].split("\n\n") if p.strip()]
@@ -820,6 +707,8 @@ def build_stats_and_report(
     chunks: list[dict[str, Any]],
     book_counters: dict[str, BookCounters],
     out_dir: Path,
+    chunk_words: int = 820,
+    overlap_words: int = 70,
 ) -> dict[str, Any]:
     by_book_docs: dict[str, list[dict[str, Any]]] = {}
     by_book_chunks: dict[str, list[dict[str, Any]]] = {}
@@ -835,7 +724,7 @@ def build_stats_and_report(
         },
         "VPO_02": {
             "title": "Thể Loại Từ Việt Nam Thời Trung Đại (Phạm Văn Ánh)",
-            "source_type": "PyMuPDF embedded text (p.6–135) + CV04 Aligned TSV (179 works, 2,254 rows)",
+            "source_type": "Clean prose supplement (introduction and commentary) + CV04 Aligned TSV (179 works, 2,254 rows)",
         },
         "VPO_03": {
             "title": "Thơ Văn Lý – Trần Tập II, Quyển Thượng (Nguyễn Huệ Chi chủ biên)",
@@ -865,8 +754,8 @@ def build_stats_and_report(
         "corpus_version": "cv04_aligned",
         "config": {
             "est_tokens_per_viet_word": EST_TOKENS_PER_VIET_WORD,
-            "target_chunk_words": 820,
-            "target_overlap_words": 70,
+            "target_chunk_words": chunk_words,
+            "target_overlap_words": overlap_words,
         },
         "books": per_book,
         "total": {
@@ -899,7 +788,7 @@ def build_stats_and_report(
         "",
         "## 1. Kiến trúc tích hợp ngữ liệu",
         "- **Lớp song song 4 cột đã hiệu đính bản in (`04_dong_hang/VPO_0X_parallel.tsv`):** **9.557 dòng dóng hàng** trên **544 tác phẩm** (`12.199` bản sửa ô theo ảnh scan, `0` cờ lệch Hán–Âm, `0` dồn đoạn), trình bày sạch theo cấu trúc *Tiêu đề + Phiên âm Hán–Việt + Dịch nghĩa + Dịch thơ*.",
-        "- **Lớp khảo chứng học thuật không trùng lặp:** giữ trọn Tiểu dẫn & Tiểu sử (`VPO_01`), Phần 1–2 lý luận & khảo biện (`VPO_02`, trích đa nền tảng bằng PyMuPDF), Tiểu sử & Khảo đính/Chú thích (`VPO_03` + bản dịch sạch trang 25) đã khử dòng trùng với bảng dóng hàng.",
+        "- **Lớp khảo chứng học thuật không trùng lặp:** giữ trọn Tiểu dẫn & Tiểu sử (`VPO_01`), Phần 1–2 lý luận & khảo biện (`VPO_02`, văn bản sạch từ vpo02_prose.json), Tiểu sử & Khảo đính/Chú thích (`VPO_03` + bản dịch sạch trang 25) đã khử dòng trùng với bảng dóng hàng.",
         "",
         "## 2. Thống kê quy mô ngữ liệu",
         "",
@@ -917,7 +806,7 @@ def build_stats_and_report(
         f"**{t['num_docs']}** | **{t['num_chunks']}** | **{t['clean_words']:,}** | **{t['est_tokens_total']:,}** |",
         "",
         f"- **Chunking:** TB `{t['avg_chunk_words']}` từ/chunk (`~{t['avg_chunk_est_tokens']}` tokens), min `{t['min_chunk_words']}`, max `{t['max_chunk_words']}`.",
-        f"- **Khử nhiễu & trùng lặp:** loại `{t['total_dropped_lines']:,}` dòng header/số trang, khử `{t['total_deduped_ocr_lines']:,}` dòng OCR trùng với TSV dóng hàng sạch, lọc `{t['total_cleaned_artifacts']:,}` cụm ký tự rác.",
+        f"- **Khử nhiễu & trùng lặp trong lượt OCR VPO_01 và VPO_03:** loại `{t['total_dropped_lines']:,}` dòng header/số trang, khử `{t['total_deduped_ocr_lines']:,}` dòng OCR trùng với TSV dóng hàng sạch, lọc `{t['total_cleaned_artifacts']:,}` cụm ký tự rác.",
     ])
     (out_dir / "corpus_report.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
     return stats
@@ -952,6 +841,8 @@ def main() -> None:
         chunks=chunks,
         book_counters={"VPO_01": cnt_1, "VPO_02": cnt_2, "VPO_03": cnt_3},
         out_dir=args.out_dir,
+        chunk_words=args.chunk_words,
+        overlap_words=args.overlap_words,
     )
     print("Stage 0 preprocessing (CV04 aligned) completed successfully.")
     print(json.dumps(stats["total"], ensure_ascii=False, indent=2))

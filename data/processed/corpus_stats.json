@@ -25,16 +25,16 @@
     },
     "VPO_02": {
       "title": "Thể Loại Từ Việt Nam Thời Trung Đại (Phạm Văn Ánh)",
-      "source_type": "PyMuPDF embedded text (p.6–135) + CV04 Aligned TSV (179 works, 2,254 rows)",
+      "source_type": "Clean prose supplement (introduction and commentary) + CV04 Aligned TSV (179 works, 2,254 rows)",
       "aligned_works": 179,
       "aligned_rows": 2254,
-      "raw_pages": 539,
-      "kept_pages": 538,
+      "raw_pages": 0,
+      "kept_pages": 0,
       "clean_chars": 588189,
       "clean_words": 128324,
-      "dropped_lines": 1263,
-      "deduped_ocr_lines": 5066,
-      "cleaned_artifacts": 2139,
+      "dropped_lines": 0,
+      "deduped_ocr_lines": 0,
+      "cleaned_artifacts": 0,
       "num_docs": 37,
       "num_chunks": 218,
       "est_tokens_total": 204441,
@@ -71,8 +71,8 @@
     "avg_chunk_est_tokens": 957.2,
     "min_chunk_words": 132,
     "max_chunk_words": 932,
-    "total_dropped_lines": 2744,
-    "total_deduped_ocr_lines": 12282,
-    "total_cleaned_artifacts": 3916
+    "total_dropped_lines": 1481,
+    "total_deduped_ocr_lines": 7216,
+    "total_cleaned_artifacts": 1777
   }
 }
