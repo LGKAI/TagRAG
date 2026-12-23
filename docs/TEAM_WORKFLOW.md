@@ -23,22 +23,72 @@ Mọi thành viên chạy trên Kaggle **KHÔNG cần tải thư mục gốc `CV
 
 ---
 
-## 2. Tổng quan Lộ trình Thực nghiệm (Stage 0 → Stage 5)
+## 2. Phân công 4 thành viên — Ai chạy NGAY & Ai cần đợi
+
+> **Trả lời nhanh:** **KHÔNG cần đợi Stage 1 xong** mới bắt đầu! Duy nhất phần **TagRAG Inference (trong Stage 2)** mới phải đợi Kaggle Dataset `tagrag-artifacts-v1-v3` từ Stage 1. Các thành viên còn lại đều bắt đầu chạy song song ngay được.
+
+### A. Nhóm việc KHÔNG CẦN ĐỢI (bắt đầu chạy song song ngay với Stage 1)
+
+| Thành viên (MSSV) | Việc chạy NGAY | Notebook / Thao tác | Thời lượng | Ghi chú độc lập |
+| :--- | :--- | :--- | :---: | :--- |
+| **Phạm Chấn Khoa** (`24122038`) | **Stage 1 — TagRAG Build (`v1 → v2 → v3`)** *(Đang chạy)* | `notebooks/stage1_kaggle_tagrag_build.ipynb` — kernel `phmchnkhoa/tagrag-vietnamese-builder` (v5) | ~4.5 – 5.0 giờ GPU | Không cần Input Dataset. Xong sẽ tạo Kaggle Dataset **`tagrag-artifacts-v1-v3`** + commit `outputs/graph/*`. |
+| **Cái Hoàng Bảo Kin** (`24122040`) | **Stage 3 — Baseline `LightRAG`** | `notebooks/stage3_kaggle_lightrag_baseline.ipynb` | ~9 – 11 giờ GPU *(1–2 phiên resume)* | Độc lập 100% với Stage 1 (đọc thẳng `data/processed/corpus_chunks.jsonl` trên `main`). **Nhánh lâu nhất — cần bấm chạy ngay.** |
+| **Trần Trung Hiếu** (`24122033`) | **Stage 2 — phần `NaiveRAG`** | `notebooks/stage2_kaggle_baselines_and_infer.ipynb` *(đặt `RUN_TAGRAG = False`, `RUN_NAIVERAG = True`)* | ~30 phút GPU | Độc lập 100% với Stage 1 → commit sớm `outputs/inference/naiverag*`. |
+| **Lê Gia Khánh** (`24122005` — Nhóm trưởng) | **Chốt cấu hình Stage 4** | Rà soát `notebooks/stage4_kaggle_evaluation.ipynb` | CPU / chuẩn bị | Quyết định giữ `aya8b` hay đổi Judge 2 (ví dụ `Mistral-Nemo-Instruct-2407-AWQ`, do đợt 543 chunks trước `aya8b` lệch vị trí `1,070/1,176` lượt); đổi mặc định **`CPU_ONLY = False`**, **`LIMIT_QUESTIONS = 0`** trước khi chạy chính thức. |
+
+### B. Nhóm việc CẦN ĐỢI (ghi rõ phải đợi mốc nào)
+
+1. **Trần Trung Hiếu (`24122033`) — Stage 2 phần TagRAG (`~1.2 – 1.5h` GPU):**
+   - **Cần đợi:** Khoa chạy xong **Stage 1** và chia sẻ Kaggle Dataset **`tagrag-artifacts-v1-v3`**.
+   - **Việc làm:** Chạy `notebooks/stage2_kaggle_baselines_and_infer.ipynb` với `RUN_TAGRAG = True`, `RUN_NAIVERAG = False` (gắn dataset `tagrag-artifacts-v1-v3`) → commit `outputs/inference/tagrag_*`.
+2. **Cái Hoàng Bảo Kin (`24122040`) — Bảng Hiệu năng (CPU):**
+   - **Cần đợi:** Đủ **Stage 1–3** trên `main` (`outputs/graph/*` + `outputs/inference/*`).
+   - **Việc làm:** Chạy `src/stage4_build_efficiency_table.py` → commit `outputs/efficiency/*`.
+3. **Lê Gia Khánh & Trần Trung Hiếu — Stage 4 Evaluation (song song 2 Judges):**
+   - **Cần đợi:** Đủ **8/8 file `outputs/inference/*`** trên `main` (sau khi Hiếu xong Stage 2 TagRAG và Kin xong Stage 3 LightRAG).
+   - **Việc làm:**
+     - **Khánh:** Layer 1 + **Judge 1 (`qwen14b`)** (`~2.5h` GPU).
+     - **Hiếu:** **Judge 2** (`~2.0h` GPU) → Khánh gom phiếu và commit `outputs/evaluation/*`.
+4. **Cả nhóm — Stage 5 & Đồng bộ Báo cáo ACL 4 trang (`report/report.tex`, không có slide):**
+   - **Cần đợi:** Hoàn tất **Stage 1–4** trên `main`.
+   - **Phân công:**
+     - **Hiếu:** Chạy `notebooks/stage5_kaggle_tagrag_hybrid.ipynb` (`~25p` GPU) + cập nhật phần Ablation & Graph Analysis.
+     - **Khoa:** Chạy `src/stage5_audit_ocr_merges.py` (CPU) + cập nhật Sec. 4 (Method, Incremental DAG, OCR Audit) + đóng gói Google Drive (Sec. 9).
+     - **Kin:** Cập nhật Sec. 5 (Setup & Baselines) & bảng Performance–Efficiency.
+     - **Khánh:** Chạy `src/stage5_analyze_results.py` + 4–6 case studies đối chiếu bản in CV04 + đồng bộ toàn bộ số liệu mới & biên dịch cuối `report/report.tex` → `report.pdf` đúng 4 trang.
+
+### C. Bảng tóm tắt phân công theo thành viên
+
+| Thành viên (MSSV) | Chạy NGAY (không cần đợi) | Chạy SAU (và điều kiện đợi) | Stage 5 & Báo cáo ACL 4 trang |
+| :--- | :--- | :--- | :--- |
+| **Phạm Chấn Khoa** (`24122038`) | **Stage 1** (`~4.5–5h` GPU) — *đang chạy* (`tagrag-vietnamese-builder` v5) | Publish **`tagrag-artifacts-v1-v3`** + commit `outputs/graph/*` *(sau khi Stage 1 xong)* | `stage5_audit_ocr_merges.py` (CPU), Sec. 4 (Method, Incremental DAG, OCR Audit) & đóng gói Google Drive (Sec. 9) |
+| **Cái Hoàng Bảo Kin** (`24122040`) | **Stage 3 — LightRAG** (`~9–11h` GPU, 1–2 phiên resume) | `stage4_build_efficiency_table.py` (CPU) *(đợi đủ Stage 1–3 trên `main`)* | Sec. 5 (Setup & Baselines) & bảng Performance–Efficiency |
+| **Trần Trung Hiếu** (`24122033`) | **Stage 2 — NaiveRAG** (`~30p` GPU, `RUN_TAGRAG=False`) | **Stage 2 — TagRAG** (`~1.2–1.5h` GPU, *đợi `tagrag-artifacts-v1-v3`*); **Stage 4 — Judge 2** (`~2.0h` GPU, *đợi đủ 8/8 `outputs/inference/*`*) | `stage5_kaggle_tagrag_hybrid.ipynb` (`~25p` GPU) & phần Ablation + Graph Analysis |
+| **Lê Gia Khánh** (`24122005` — Nhóm trưởng) | Chốt cấu hình Judge 2 & kiểm tra cờ `CPU_ONLY=False`, `LIMIT_QUESTIONS=0` trong Stage 4 | **Stage 4 — Layer 1 + Judge 1 (`qwen14b`)** (`~2.5h` GPU, *đợi đủ 8/8 `outputs/inference/*`*) + gom phiếu `outputs/evaluation/*` | `stage5_analyze_results.py`, 4–6 case studies đối chiếu bản in CV04, đồng bộ & biên dịch `report.pdf` (4 trang ACL) |
+
+### Lưu ý kỹ thuật trước khi bấm chạy
+- **Cấu hình Kaggle chung:** `Accelerator = GPU T4 × 2` và `Internet = ON` (tất cả notebook tự clone `LGKAI/TagRAG` nhánh `main`).
+- **Stage 3 (Kin — Resume):** nếu phiên 1 gần chạm giới hạn 12h, tải checkpoint `artifacts/lightrag/` về làm Kaggle Dataset Input cho phiên 2 và điền lại `RESUME_PRIOR_ELAPSED_SEC` + `RESUME_PRIOR_LLM_CALLS` ở Cell 1.
+- **Stage 4 (Khánh & Hiếu):** mặc định trong `notebooks/stage4_kaggle_evaluation.ipynb` đang là `CPU_ONLY = True` và `LIMIT_QUESTIONS = 2` — bắt buộc đổi thành **`CPU_ONLY = False`** và **`LIMIT_QUESTIONS = 0`** để chạy đủ 84 câu.
+
+---
+
+## 3. Tổng quan Lộ trình Thực nghiệm (Stage 0 → Stage 5)
 
 Toàn bộ các notebook Kaggle đều chọn **`Accelerator = GPU T4 x2`** và **`Internet = ON`**, tự động `git clone https://github.com/LGKAI/TagRAG.git` (không cần tạo dataset code thủ công).
 
 | Giai đoạn | Nội dung chính | Notebook / Script | Điều kiện đầu vào | Thời lượng GPU ước tính | Trạng thái |
 | :--- | :--- | :--- | :--- | :---: | :--- |
 | **Stage 0** | Tiền xử lý ngữ liệu CV04 dóng hàng chuẩn (129 docs / 746 chunks) + bộ đánh giá 84 câu + tập mở rộng `data/extra/` | `src/stage0_preprocess_corpus.py`<br>`src/stage0_build_eval_dataset.py` | Local CPU | ~20s (CPU) | **Đã xong trên `main`** |
-| **Stage 1** | Xây dựng đồ thị tri thức phân cấp TagRAG tăng dần (`v1 → v2 → v3`) & phân tích cấu trúc DAG | `notebooks/stage1_kaggle_tagrag_build.ipynb`<br>`src/stage1_tagrag_builder.py`<br>`src/stage1_analyze_graph.py` | Không cần Input Dataset *(có thể chạy song song với Stage 2-NaiveRAG & Stage 3)* | ~4.2 – 5.0 giờ | Sẵn sàng chạy |
-| **Stage 2** | Suy luận TagRAG (`full`, `wo_chain`, `wo_fusion`, `inc_v1_v2`) + Baseline `NaiveRAG` *(tự bỏ qua Zero-shot đã có sẵn)* | `notebooks/stage2_kaggle_baselines_and_infer.ipynb`<br>`src/stage2_tagrag_infer.py`<br>`src/stage2_baseline_naiverag.py` | - `NaiveRAG`: không cần Input (`RUN_TAGRAG=False`)<br>- `TagRAG`: cần Kaggle Dataset **`tagrag-artifacts-v1-v3`** từ Stage 1 | - NaiveRAG: ~30 phút<br>- TagRAG variants: ~1.2 giờ | Sẵn sàng chạy |
-| **Stage 3** | Baseline `LightRAG` (`lightrag-hku`, chế độ `hybrid`, hỗ trợ resume nhiều phiên) | `notebooks/stage3_kaggle_lightrag_baseline.ipynb`<br>`src/stage3_baseline_lightrag.py` | Không cần Input ở phiên 1 *(chạy song song được ngay từ đầu)*; phiên 2 gắn checkpoint `artifacts/lightrag/` nếu chạm 11h | ~9 – 11 giờ *(chia 1–2 phiên)* | Sẵn sàng chạy |
-| **Stage 4** | Đánh giá 3 lớp: Lớp 1 tự động (ROUGE-L, BERTScore, BGE-M3, KFR) + Lớp 2 hai Open-Weights Judges đảo vị trí (`Qwen2.5-14B` & `Aya-8B`) + Bảng hiệu quả | `notebooks/stage4_kaggle_evaluation.ipynb`<br>`src/stage4_evaluate.py`<br>`src/stage4_build_efficiency_table.py` | Cần đủ file `outputs/inference/*` từ Stage 2 & Stage 3 trên `main` *(có thể tách chạy song song 2 Judges)* | - Layer 1 + Judge 1 (`qwen14b`): ~2.5 giờ<br>- Judge 2 (`aya8b`): ~2.0 giờ | Sẵn sàng chạy |
-| **Stage 5** | Phân tích định lượng & vẽ biểu đồ (300 DPI), phân tích lỗi định tính đối chiếu bản in, kiểm toán OCR Merge, đề xuất `TagRAG-Hybrid` & hoàn thiện Báo cáo ACL (4 trang) | `notebooks/stage5_kaggle_tagrag_hybrid.ipynb`<br>`src/stage5_tagrag_hybrid.py`<br>`src/stage5_analyze_results.py`<br>`src/stage5_audit_ocr_merges.py` | Cần kết quả Stage 1–4 trên `main` | ~25 phút GPU (Hybrid) + CPU (Analysis & OCR Audit) | Sẵn sàng chạy |
+| **Stage 1** | Xây dựng đồ thị tri thức phân cấp TagRAG tăng dần (`v1 → v2 → v3`) & phân tích cấu trúc DAG | `notebooks/stage1_kaggle_tagrag_build.ipynb`<br>`src/stage1_tagrag_builder.py`<br>`src/stage1_analyze_graph.py` | Không cần Input Dataset *(có thể chạy song song với Stage 2-NaiveRAG & Stage 3)* | ~4.5 – 5.0 giờ | **Đang chạy (Khoa)** — `phmchnkhoa/tagrag-vietnamese-builder` v5 |
+| **Stage 2** | Suy luận TagRAG (`full`, `wo_chain`, `wo_fusion`, `inc_v1_v2`) + Baseline `NaiveRAG` *(tự bỏ qua Zero-shot đã có sẵn)* | `notebooks/stage2_kaggle_baselines_and_infer.ipynb`<br>`src/stage2_tagrag_infer.py`<br>`src/stage2_baseline_naiverag.py` | - `NaiveRAG`: không cần Input (`RUN_TAGRAG=False`)<br>- `TagRAG`: cần Kaggle Dataset **`tagrag-artifacts-v1-v3`** từ Stage 1 | - NaiveRAG: ~30 phút<br>- TagRAG variants: ~1.2–1.5 giờ | NaiveRAG: **Chạy ngay (Hiếu)**<br>TagRAG: **Đợi Stage 1** |
+| **Stage 3** | Baseline `LightRAG` (`lightrag-hku`, chế độ `hybrid`, hỗ trợ resume nhiều phiên) | `notebooks/stage3_kaggle_lightrag_baseline.ipynb`<br>`src/stage3_baseline_lightrag.py` | Không cần Input ở phiên 1 *(chạy song song được ngay từ đầu)*; phiên 2 gắn checkpoint `artifacts/lightrag/` nếu chạm 11h | ~9 – 11 giờ *(chia 1–2 phiên)* | **Chạy ngay (Kin)** |
+| **Stage 4** | Đánh giá 3 lớp: Lớp 1 tự động (ROUGE-L, BERTScore, BGE-M3, KFR) + Lớp 2 hai Open-Weights Judges đảo vị trí (`Qwen2.5-14B` & Judge 2) + Bảng hiệu quả | `notebooks/stage4_kaggle_evaluation.ipynb`<br>`src/stage4_evaluate.py`<br>`src/stage4_build_efficiency_table.py` | Cần đủ file `outputs/inference/*` từ Stage 2 & Stage 3 trên `main` *(tách chạy song song 2 Judges)* | - Layer 1 + Judge 1 (`qwen14b`): ~2.5 giờ<br>- Judge 2: ~2.0 giờ | **Đợi đủ Stage 2 & 3** (Khánh + Hiếu; bảng hiệu năng: Kin) |
+| **Stage 5** | Phân tích định lượng & vẽ biểu đồ (300 DPI), phân tích lỗi định tính đối chiếu bản in, kiểm toán OCR Merge, đề xuất `TagRAG-Hybrid` & hoàn thiện Báo cáo ACL (4 trang) | `notebooks/stage5_kaggle_tagrag_hybrid.ipynb`<br>`src/stage5_tagrag_hybrid.py`<br>`src/stage5_analyze_results.py`<br>`src/stage5_audit_ocr_merges.py` | Cần kết quả Stage 1–4 trên `main` | ~25 phút GPU (Hybrid) + CPU (Analysis & OCR Audit) | **Đợi Stage 1–4** |
 
 ---
 
-## 3. Sơ đồ Phụ thuộc để Nhóm Tự Phân Công Song Song
+## 4. Sơ đồ Phụ thuộc để Nhóm Tự Phân Công Song Song
 
 ```text
 [Đã xong trên main: Stage 0 + Zero-shot]
@@ -60,7 +110,7 @@ Toàn bộ các notebook Kaggle đều chọn **`Accelerator = GPU T4 x2`** và 
 
 ---
 
-## 4. Quy tắc Git để Cả Nhóm Không Xung Đột
+## 5. Quy tắc Git để Cả Nhóm Không Xung Đột
 
 1. **Luôn tạo nhánh riêng theo Stage trước khi push output:**
    ```bash
