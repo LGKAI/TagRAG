@@ -1,0 +1,3108 @@
+{
+  "versions": {
+    "v1": {
+      "version": "v1",
+      "root_domain": "VĂN HỌC VÀ TƯ TƯỞNG HÁN–VIỆT TRUNG ĐẠI",
+      "embedding_dim": 1024,
+      "counts": {
+        "Vo": 362,
+        "Eo": 378,
+        "Vd": 543,
+        "Ed": 579,
+        "Eod": 362,
+        "domains_with_objects": 327,
+        "levels": {
+          "L0": 1,
+          "L1": 99,
+          "L2": 283,
+          "L3": 160
+        }
+      },
+      "dag_verification": {
+        "is_valid_dag": true,
+        "max_topological_depth": 7,
+        "max_node_level": 3,
+        "multi_parent_nodes": 27,
+        "multi_parent_ratio": 0.0498
+      },
+      "degree_stats": {
+        "out_degree_all": {
+          "count": 543,
+          "min": 0.0,
+          "max": 99.0,
+          "mean": 1.0663,
+          "std": 5.459,
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 1.0
+        },
+        "out_degree_excl_root": {
+          "count": 542,
+          "min": 0.0,
+          "max": 45.0,
+          "mean": 0.8856,
+          "std": 3.4824,
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 1.0
+        },
+        "in_degree_excl_root": {
+          "count": 542,
+          "min": 1.0,
+          "max": 5.0,
+          "mean": 1.0683,
+          "std": 0.3395,
+          "median": 1.0,
+          "p10": 1.0,
+          "p90": 1.0
+        },
+        "objects_per_domain_all": {
+          "count": 543,
+          "min": 0.0,
+          "max": 15.0,
+          "mean": 0.6667,
+          "std": 0.8823,
+          "median": 1.0,
+          "p10": 0.0,
+          "p90": 1.0
+        },
+        "objects_per_domain_nonzero": {
+          "count": 327,
+          "min": 1.0,
+          "max": 15.0,
+          "mean": 1.107,
+          "std": 0.8972,
+          "median": 1.0,
+          "p10": 1.0,
+          "p90": 1.0
+        },
+        "top_out_hubs_excl_root": [
+          {
+            "domain": "THỂ LOẠI TỪ TRUNG ĐẠI",
+            "out_degree": 45,
+            "level": 1
+          },
+          {
+            "domain": "TƯ TƯỞNG NHO–PHẬT–THIỀN",
+            "out_degree": 45,
+            "level": 1
+          },
+          {
+            "domain": "THƠ VĂN LÝ–TRẦN",
+            "out_degree": 38,
+            "level": 1
+          },
+          {
+            "domain": "VĂN HỌC THỜI TRUNG ĐẠI",
+            "out_degree": 27,
+            "level": 1
+          },
+          {
+            "domain": "VĂN HỌC TRUNG ĐẠI",
+            "out_degree": 9,
+            "level": 1
+          },
+          {
+            "domain": "VĂN HỌC VIỆT NAM THỜI TRUNG ĐẠI",
+            "out_degree": 9,
+            "level": 1
+          },
+          {
+            "domain": "NHÂN VẬT TRUNG ĐẠI",
+            "out_degree": 6,
+            "level": 1
+          },
+          {
+            "domain": "THỂ LOẠI TỪ VIỆT NAM THỜI TRUNG ĐẠI",
+            "out_degree": 6,
+            "level": 2
+          },
+          {
+            "domain": "LỊCH SỬ TRUNG ĐẠI",
+            "out_degree": 5,
+            "level": 1
+          },
+          {
+            "domain": "NHÂN VẬT LỊCH SỬ TRUNG ĐẠI",
+            "out_degree": 5,
+            "level": 2
+          }
+        ],
+        "top_multi_parent_nodes": [
+          {
+            "domain": "TƯ TƯỞNG NHO–PHẬT–THIỀN",
+            "in_degree": 5,
+            "level": 1
+          },
+          {
+            "domain": "THỂ LOẠI TỪ TRUNG ĐẠI",
+            "in_degree": 4,
+            "level": 1
+          },
+          {
+            "domain": "NHÂN VẬT LỊCH SỬ THỜI TRƯNG ĐẠI",
+            "in_degree": 3,
+            "level": 1
+          },
+          {
+            "domain": "NHÂN VẬT TRUNG ĐẠI",
+            "in_degree": 3,
+            "level": 1
+          },
+          {
+            "domain": "THƠ VĂN TRUNG ĐẠI",
+            "in_degree": 3,
+            "level": 1
+          },
+          {
+            "domain": "TƯ TƯỞNG NHO",
+            "in_degree": 3,
+            "level": 1
+          },
+          {
+            "domain": "VĂN HỌC THỜI TRUNG ĐẠI",
+            "in_degree": 3,
+            "level": 1
+          },
+          {
+            "domain": "CHÍNH TRỊ THỜI TRUNG ĐẠI",
+            "in_degree": 2,
+            "level": 1
+          },
+          {
+            "domain": "LƯU CƠ",
+            "in_degree": 2,
+            "level": 3
+          },
+          {
+            "domain": "NHÀ NƯỚC VÀ CHÍNH TRỊ THỜI TRUNG ĐẠI",
+            "in_degree": 2,
+            "level": 1
+          }
+        ],
+        "top_object_domains": [
+          {
+            "domain": "THỂ LOẠI TỪ TRUNG ĐẠI",
+            "num_objects": 15,
+            "level": 1
+          },
+          {
+            "domain": "THỂ LOẠI TỪ THỜI TRUNG ĐẠI",
+            "num_objects": 6,
+            "level": 2
+          },
+          {
+            "domain": "THỂ LOẠI TỪ VIỆT NAM THỜI TRUNG ĐẠI",
+            "num_objects": 6,
+            "level": 2
+          },
+          {
+            "domain": "TỪ TRUNG ĐẠI",
+            "num_objects": 4,
+            "level": 2
+          },
+          {
+            "domain": "THỂ LOẠI TỪ",
+            "num_objects": 3,
+            "level": 2
+          },
+          {
+            "domain": "TƯ TƯỞNG NHO–PHẬT–THIỀN",
+            "num_objects": 3,
+            "level": 1
+          },
+          {
+            "domain": "LƯU CƠ",
+            "num_objects": 2,
+            "level": 3
+          },
+          {
+            "domain": "THỂ LOẠI VĂN HỌC TRUNG ĐẠI",
+            "num_objects": 2,
+            "level": 1
+          },
+          {
+            "domain": "ĐỊA ĐIỂM VĂN HÓA TRUNG ĐẠI",
+            "num_objects": 2,
+            "level": 2
+          },
+          {
+            "domain": "ĐỖ MỤC",
+            "num_objects": 2,
+            "level": 3
+          }
+        ]
+      },
+      "summary_word_counts": {
+        "count": 543,
+        "min": 111.0,
+        "max": 209.0,
+        "mean": 154.4549,
+        "std": 15.1437,
+        "median": 153.0,
+        "p10": 136.0,
+        "p90": 175.0
+      },
+      "semantic_inheritance": {
+        "all_edges": {
+          "count": 579,
+          "min": 0.5183,
+          "max": 0.9802,
+          "mean": 0.8336,
+          "std": 0.0955,
+          "median": 0.847,
+          "p10": 0.703,
+          "p90": 0.9453
+        },
+        "by_edge_layer": {
+          "L0->L1": {
+            "count": 99,
+            "min": 0.7498,
+            "max": 0.9657,
+            "mean": 0.9219,
+            "std": 0.0316,
+            "median": 0.9295,
+            "p10": 0.8804,
+            "p90": 0.9528
+          },
+          "L1->L1": {
+            "count": 28,
+            "min": 0.8764,
+            "max": 0.9746,
+            "mean": 0.9424,
+            "std": 0.0247,
+            "median": 0.9507,
+            "p10": 0.8978,
+            "p90": 0.9693
+          },
+          "L1->L2": {
+            "count": 290,
+            "min": 0.5183,
+            "max": 0.9802,
+            "mean": 0.8368,
+            "std": 0.0864,
+            "median": 0.8477,
+            "p10": 0.7184,
+            "p90": 0.9394
+          },
+          "L1->L3": {
+            "count": 8,
+            "min": 0.6787,
+            "max": 0.8735,
+            "mean": 0.7608,
+            "std": 0.0635,
+            "median": 0.7677,
+            "p10": 0.6787,
+            "p90": 0.8217
+          },
+          "L2->L3": {
+            "count": 154,
+            "min": 0.5355,
+            "max": 0.9412,
+            "mean": 0.7549,
+            "std": 0.0749,
+            "median": 0.7538,
+            "p10": 0.6608,
+            "p90": 0.8492
+          }
+        },
+        "root_to_layer": {
+          "L0->L1": {
+            "count": 99,
+            "min": 0.7498,
+            "max": 0.9657,
+            "mean": 0.9219,
+            "std": 0.0316,
+            "median": 0.9295,
+            "p10": 0.8804,
+            "p90": 0.9528
+          },
+          "L0->L2": {
+            "count": 283,
+            "min": 0.4786,
+            "max": 0.9373,
+            "mean": 0.7729,
+            "std": 0.0965,
+            "median": 0.7808,
+            "p10": 0.6327,
+            "p90": 0.8893
+          },
+          "L0->L3": {
+            "count": 160,
+            "min": 0.3886,
+            "max": 0.8588,
+            "mean": 0.6414,
+            "std": 0.0822,
+            "median": 0.6471,
+            "p10": 0.5258,
+            "p90": 0.7409
+          }
+        },
+        "random_non_edge_baseline": {
+          "count": 2000,
+          "min": 0.3865,
+          "max": 0.9787,
+          "mean": 0.6905,
+          "std": 0.1149,
+          "median": 0.6794,
+          "p10": 0.5456,
+          "p90": 0.8544
+        },
+        "edge_minus_random_mean_delta": 0.1431
+      },
+      "ocr_merge_audit": {
+        "total_events": 24,
+        "unique_rules": 20,
+        "by_kind": {
+          "object": 17,
+          "domain": 7
+        },
+        "by_bucket": {
+          "format_punctuation_only": 8,
+          "diacritic_or_tone_diff": 16
+        },
+        "unique_diacritic_or_tone_rules_count": 12,
+        "diacritic_or_tone_rules": [
+          {
+            "kind": "domain",
+            "from": "NHÂN VẬT LỊCH SỬ THỜI TRUNG ĐẠI",
+            "to": "NHÂN VẬT LỊCH SỬ THỜI TRƯNG ĐẠI",
+            "count": 3
+          },
+          {
+            "kind": "domain",
+            "from": "LỊCH SỬ THỜI TRUNG ĐẠI",
+            "to": "LỊCH SỬ THỜI TRƯNG ĐẠI",
+            "count": 3
+          },
+          {
+            "kind": "object",
+            "from": "PHÉP TRỊ DÂN KHOAN VÃ MÃNH",
+            "to": "PHÉP TRỊ DÂN KHOAN VÀ MÃNH",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TIỂU-DÂN",
+            "to": "TIỂU-DẪN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "LAN ĐÌNH",
+            "to": "LÂN ĐÌNH",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "LAN-ĐÌNH",
+            "to": "LÂN ĐÌNH",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRƯỜNG HỌ TƯỌNG",
+            "to": "TRƯỜNG HỌ TƯỞNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NHA CHÁY",
+            "to": "NHÀ CHÁY",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "PHÙ KIẾN",
+            "to": "PHÙ KIÊN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "PHẠM TRỌNG YÊM",
+            "to": "PHẠM-TRỌNG-YÉM",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TÌNH YÊU",
+            "to": "TÌNH YẾU",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "NHÂN VẬT VĂN HỌC TRUNG ĐẠI",
+            "to": "NHÂN VẬT VĂN HÓC TRUNG ĐẠI",
+            "count": 1
+          }
+        ],
+        "format_punctuation_sample": [
+          {
+            "kind": "object",
+            "from": "THÚC HƯỚNG",
+            "to": "THÚC-HƯỚNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "LOAN VŨ TỬ",
+            "to": "LOAN-VŨ-TỬ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "KHỔNG-TỬ",
+            "to": "KHỔNG TỬ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "KHUẤT-NGUYÊN",
+            "to": "KHUẤT NGUYÊN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TỬ-TRẠCH",
+            "to": "TỬ TRẠCH",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "DƯƠNG-BÁT",
+            "to": "DƯƠNG BÁT",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TIỂU DẪN",
+            "to": "TIỂU-DẪN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THIÊN-THỜI",
+            "to": "THIÊN THỜI",
+            "count": 1
+          }
+        ]
+      },
+      "cycle_prevention_audit": {
+        "total_events": 13,
+        "unique_blocked_pairs": 5,
+        "top_blocked_pairs": [
+          {
+            "parent": "VĂN HỌC THỜI TRUNG ĐẠI",
+            "child": "THƠ VĂN LÝ–TRẦN",
+            "count": 6,
+            "sample_objects": [
+              "QUÊ MẦU",
+              "THẠCH-HÀO LẠI",
+              "NGƯỜI THẦN"
+            ]
+          },
+          {
+            "parent": "THỂ LOẠI TỪ TRUNG ĐẠI",
+            "child": "THƠ VĂN LÝ–TRẦN",
+            "count": 3,
+            "sample_objects": [
+              "THIÊN THU",
+              "TRƯNG-THU",
+              "ĐÊM KHUY"
+            ]
+          },
+          {
+            "parent": "VĂN HỌC THỜI TRUNG ĐẠI",
+            "child": "TƯ TƯỞNG NHO–PHẬT–THIỀN",
+            "count": 2,
+            "sample_objects": [
+              "QUÁC CHÂU",
+              "THUẾ MÁ"
+            ]
+          },
+          {
+            "parent": "TƯ TƯỞNG NHO–PHẬT–THIỀN",
+            "child": "VĂN HỌC TRUNG ĐẠI",
+            "count": 1,
+            "sample_objects": [
+              "THẦY"
+            ]
+          },
+          {
+            "parent": "THỂ LOẠI TỪ TRUNG ĐẠI",
+            "child": "VĂN HỌC TRUNG ĐẠI",
+            "count": 1,
+            "sample_objects": [
+              "LỜI NGƯỜI BẮT RẮN"
+            ]
+          }
+        ]
+      }
+    },
+    "v2": {
+      "version": "v2",
+      "root_domain": "VĂN HỌC VÀ TƯ TƯỞNG HÁN–VIỆT TRUNG ĐẠI",
+      "embedding_dim": 1024,
+      "counts": {
+        "Vo": 1454,
+        "Eo": 1580,
+        "Vd": 1942,
+        "Ed": 2085,
+        "Eod": 1454,
+        "domains_with_objects": 1294,
+        "levels": {
+          "L0": 1,
+          "L1": 288,
+          "L2": 1083,
+          "L3": 570
+        }
+      },
+      "dag_verification": {
+        "is_valid_dag": true,
+        "max_topological_depth": 9,
+        "max_node_level": 3,
+        "multi_parent_nodes": 96,
+        "multi_parent_ratio": 0.0495
+      },
+      "degree_stats": {
+        "out_degree_all": {
+          "count": 1942,
+          "min": 0.0,
+          "max": 288.0,
+          "mean": 1.0736,
+          "std": 10.5818,
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 1.0
+        },
+        "out_degree_excl_root": {
+          "count": 1941,
+          "min": 0.0,
+          "max": 285.0,
+          "mean": 0.9258,
+          "std": 8.3423,
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 1.0
+        },
+        "in_degree_excl_root": {
+          "count": 1941,
+          "min": 1.0,
+          "max": 7.0,
+          "mean": 1.0742,
+          "std": 0.3901,
+          "median": 1.0,
+          "p10": 1.0,
+          "p90": 1.0
+        },
+        "objects_per_domain_all": {
+          "count": 1942,
+          "min": 0.0,
+          "max": 44.0,
+          "mean": 0.7487,
+          "std": 1.3097,
+          "median": 1.0,
+          "p10": 0.0,
+          "p90": 1.0
+        },
+        "objects_per_domain_nonzero": {
+          "count": 1294,
+          "min": 1.0,
+          "max": 44.0,
+          "mean": 1.1236,
+          "std": 1.4674,
+          "median": 1.0,
+          "p10": 1.0,
+          "p90": 1.0
+        },
+        "top_out_hubs_excl_root": [
+          {
+            "domain": "THỂ LOẠI TỪ TRUNG ĐẠI",
+            "out_degree": 285,
+            "level": 1
+          },
+          {
+            "domain": "THƠ VĂN LÝ–TRẦN",
+            "out_degree": 192,
+            "level": 1
+          },
+          {
+            "domain": "TƯ TƯỞNG NHO–PHẬT–THIỀN",
+            "out_degree": 93,
+            "level": 1
+          },
+          {
+            "domain": "VĂN HỌC THỜI TRUNG ĐẠI",
+            "out_degree": 54,
+            "level": 1
+          },
+          {
+            "domain": "THỂ LOẠI TỪ",
+            "out_degree": 30,
+            "level": 1
+          },
+          {
+            "domain": "THƠ VĂN THỜI TRUNG ĐẠI",
+            "out_degree": 28,
+            "level": 1
+          },
+          {
+            "domain": "VĂN HỌC TRUNG ĐẠI",
+            "out_degree": 28,
+            "level": 1
+          },
+          {
+            "domain": "THỂ LOẠI TỪ VIỆT NAM THỜI TRUNG ĐẠI",
+            "out_degree": 26,
+            "level": 1
+          },
+          {
+            "domain": "VĂN HỌC VIỆT NAM THỜI TRUNG ĐẠI",
+            "out_degree": 24,
+            "level": 1
+          },
+          {
+            "domain": "THỂ LOẠI TỪ THỜI TRUNG ĐẠI",
+            "out_degree": 18,
+            "level": 2
+          }
+        ],
+        "top_multi_parent_nodes": [
+          {
+            "domain": "THỂ LOẠI TỪ TRUNG ĐẠI",
+            "in_degree": 7,
+            "level": 1
+          },
+          {
+            "domain": "TỪ TRUNG ĐẠI",
+            "in_degree": 6,
+            "level": 2
+          },
+          {
+            "domain": "THƠ VĂN LÝ–TRẦN",
+            "in_degree": 5,
+            "level": 1
+          },
+          {
+            "domain": "THỂ LOẠI TỪ",
+            "in_degree": 5,
+            "level": 1
+          },
+          {
+            "domain": "TƯ TƯỞNG NHO–PHẬT–THIỀN",
+            "in_degree": 5,
+            "level": 1
+          },
+          {
+            "domain": "NHÂN VẬT TRUNG ĐẠI",
+            "in_degree": 4,
+            "level": 1
+          },
+          {
+            "domain": "NHÂN VẬT VĂN HỌC",
+            "in_degree": 4,
+            "level": 2
+          },
+          {
+            "domain": "THƠ VĂN TRUNG ĐẠI",
+            "in_degree": 4,
+            "level": 1
+          },
+          {
+            "domain": "THỂ LOẠI THƠ TRUNG ĐẠI",
+            "in_degree": 4,
+            "level": 1
+          },
+          {
+            "domain": "THỂ LOẠI TỪ THỜI TRUNG ĐẠI",
+            "in_degree": 4,
+            "level": 2
+          }
+        ],
+        "top_object_domains": [
+          {
+            "domain": "THỂ LOẠI TỪ TRUNG ĐẠI",
+            "num_objects": 44,
+            "level": 1
+          },
+          {
+            "domain": "TÁC GIẢ TỪ TRUNG ĐẠI",
+            "num_objects": 20,
+            "level": 1
+          },
+          {
+            "domain": "THỂ LOẠI TỪ THỜI TRUNG ĐẠI",
+            "num_objects": 15,
+            "level": 2
+          },
+          {
+            "domain": "NGHỆ THUẬT TỪ ĐIỆU VÀ CÁCH LUẬT",
+            "num_objects": 12,
+            "level": 2
+          },
+          {
+            "domain": "TỪ TRUNG ĐẠI",
+            "num_objects": 10,
+            "level": 2
+          },
+          {
+            "domain": "THỂ LOẠI TỪ VIỆT NAM THỜI TRUNG ĐẠI",
+            "num_objects": 9,
+            "level": 1
+          },
+          {
+            "domain": "THỂ LOẠI TỪ",
+            "num_objects": 7,
+            "level": 1
+          },
+          {
+            "domain": "DIỄU TỪ TRUNG ĐẠI",
+            "num_objects": 5,
+            "level": 2
+          },
+          {
+            "domain": "TƯ TƯỞNG NHO–PHẬT–THIỀN",
+            "num_objects": 5,
+            "level": 1
+          },
+          {
+            "domain": "BÀI THƠ TỪ",
+            "num_objects": 4,
+            "level": 2
+          }
+        ]
+      },
+      "summary_word_counts": {
+        "count": 1942,
+        "min": 111.0,
+        "max": 249.0,
+        "mean": 152.7302,
+        "std": 16.6455,
+        "median": 151.0,
+        "p10": 134.0,
+        "p90": 173.0
+      },
+      "semantic_inheritance": {
+        "all_edges": {
+          "count": 2085,
+          "min": 0.5183,
+          "max": 0.9802,
+          "mean": 0.8123,
+          "std": 0.0816,
+          "median": 0.8131,
+          "p10": 0.7064,
+          "p90": 0.9172
+        },
+        "by_edge_layer": {
+          "L0->L1": {
+            "count": 288,
+            "min": 0.7259,
+            "max": 0.9587,
+            "mean": 0.8966,
+            "std": 0.0357,
+            "median": 0.9052,
+            "p10": 0.8501,
+            "p90": 0.9324
+          },
+          "L1->L1": {
+            "count": 85,
+            "min": 0.8125,
+            "max": 0.9734,
+            "mean": 0.9006,
+            "std": 0.0382,
+            "median": 0.9042,
+            "p10": 0.8406,
+            "p90": 0.9497
+          },
+          "L1->L2": {
+            "count": 1124,
+            "min": 0.5183,
+            "max": 0.9802,
+            "mean": 0.8096,
+            "std": 0.0767,
+            "median": 0.8097,
+            "p10": 0.7123,
+            "p90": 0.91
+          },
+          "L1->L3": {
+            "count": 33,
+            "min": 0.6649,
+            "max": 0.849,
+            "mean": 0.7595,
+            "std": 0.0438,
+            "median": 0.7601,
+            "p10": 0.7021,
+            "p90": 0.8105
+          },
+          "L2->L1": {
+            "count": 1,
+            "min": 0.8093,
+            "max": 0.8093,
+            "mean": 0.8093,
+            "std": 0.0,
+            "median": 0.8093,
+            "p10": 0.8093,
+            "p90": 0.8093
+          },
+          "L2->L2": {
+            "count": 15,
+            "min": 0.6077,
+            "max": 0.9087,
+            "mean": 0.7827,
+            "std": 0.0881,
+            "median": 0.7976,
+            "p10": 0.6352,
+            "p90": 0.8835
+          },
+          "L2->L3": {
+            "count": 539,
+            "min": 0.5355,
+            "max": 0.9454,
+            "mean": 0.763,
+            "std": 0.0679,
+            "median": 0.7631,
+            "p10": 0.6755,
+            "p90": 0.8461
+          }
+        },
+        "root_to_layer": {
+          "L0->L1": {
+            "count": 288,
+            "min": 0.7259,
+            "max": 0.9587,
+            "mean": 0.8966,
+            "std": 0.0357,
+            "median": 0.9052,
+            "p10": 0.8501,
+            "p90": 0.9324
+          },
+          "L0->L2": {
+            "count": 1083,
+            "min": 0.4914,
+            "max": 0.9462,
+            "mean": 0.7478,
+            "std": 0.0899,
+            "median": 0.7443,
+            "p10": 0.6328,
+            "p90": 0.8645
+          },
+          "L0->L3": {
+            "count": 570,
+            "min": 0.399,
+            "max": 0.885,
+            "mean": 0.646,
+            "std": 0.0742,
+            "median": 0.6439,
+            "p10": 0.5496,
+            "p90": 0.7372
+          }
+        },
+        "random_non_edge_baseline": {
+          "count": 2000,
+          "min": 0.3501,
+          "max": 0.9602,
+          "mean": 0.6594,
+          "std": 0.1016,
+          "median": 0.6525,
+          "p10": 0.5352,
+          "p90": 0.7977
+        },
+        "edge_minus_random_mean_delta": 0.1529
+      },
+      "ocr_merge_audit": {
+        "total_events": 101,
+        "unique_rules": 70,
+        "by_kind": {
+          "object": 71,
+          "domain": 30
+        },
+        "by_bucket": {
+          "format_punctuation_only": 13,
+          "diacritic_or_tone_diff": 88
+        },
+        "unique_diacritic_or_tone_rules_count": 59,
+        "diacritic_or_tone_rules": [
+          {
+            "kind": "domain",
+            "from": "LỊCH SỬ THỜI TRUNG ĐẠI",
+            "to": "LỊCH SỬ THỜI TRƯNG ĐẠI",
+            "count": 7
+          },
+          {
+            "kind": "object",
+            "from": "TÌNH YÊU",
+            "to": "TÌNH YẾU",
+            "count": 6
+          },
+          {
+            "kind": "domain",
+            "from": "NHÂN VẬT LỊCH SỬ THỜI TRUNG ĐẠI",
+            "to": "NHÂN VẬT LỊCH SỬ THỜI TRƯNG ĐẠI",
+            "count": 5
+          },
+          {
+            "kind": "domain",
+            "from": "ĐIỆU TỪ TRUNG ĐẠI",
+            "to": "DIỄU TỪ TRUNG ĐẠI",
+            "count": 5
+          },
+          {
+            "kind": "object",
+            "from": "PHÉP TRỊ DÂN KHOAN VÃ MÃNH",
+            "to": "PHÉP TRỊ DÂN KHOAN VÀ MÃNH",
+            "count": 3
+          },
+          {
+            "kind": "domain",
+            "from": "NHÂN VẬT VĂN HỌC TRUNG ĐẠI",
+            "to": "NHÂN VẬT VĂN HÓC TRUNG ĐẠI",
+            "count": 3
+          },
+          {
+            "kind": "object",
+            "from": "PHẠM TRỌNG YÊM",
+            "to": "PHẠM-TRỌNG-YÉM",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "NGUYỄN DỮ",
+            "to": "NGUYỄN DU",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "VỌNG GIANG NAM",
+            "to": "VỢNG GIANG NAM",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "ĐIỀU MÃN ĐÌNH PHƯƠNG",
+            "to": "ĐIỆU MÃN ĐÌNH PHƯƠNG",
+            "count": 2
+          },
+          {
+            "kind": "domain",
+            "from": "ĐỊA ĐÁNH TRONG VĂN BẢN",
+            "to": "ĐỊA DANH TRONG VĂN BẢN",
+            "count": 2
+          },
+          {
+            "kind": "domain",
+            "from": "THƠ THỜI ĐẠI LÝ–TRẦN",
+            "to": "THƠ THƠI ĐẠI LÝ–TRẦN",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "TIỂU-DÂN",
+            "to": "TIỂU-DẪN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "LAN ĐÌNH",
+            "to": "LÂN ĐÌNH",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "LAN-ĐÌNH",
+            "to": "LÂN ĐÌNH",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRƯỜNG HỌ TƯỌNG",
+            "to": "TRƯỜNG HỌ TƯỞNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NHA CHÁY",
+            "to": "NHÀ CHÁY",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "PHÙ KIẾN",
+            "to": "PHÙ KIÊN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "HOA GIAN TẬP",
+            "to": "HOA GIÁN TẬP",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "PHÁI TỪ HÀO PHÓNG",
+            "to": "PHÁI TỪ HÀO PHONG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TÂN KHÍ TẠT",
+            "to": "TÂN KHÍ TẬT",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "KHÂM ĐỊNH TỪ PHỔ",
+            "to": "KHÁM ĐỊNH TỪ PHỔ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THA NGÃ THIÊN HOÀNG",
+            "to": "THA NGA THIÊN HOÀNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "PHÁI HÀO PHÓNG",
+            "to": "PHÁI HÀO PHONG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRUYỆN KÌ TÂN PHẢ",
+            "to": "TRUYỀN KÌ TÂN PHẢ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "HOA VIÊN KI NGỘ TẬP",
+            "to": "HÒA VIÊN KÌ NGỘ TẬP",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THẦN TƯỢNG",
+            "to": "THẦN TƯỞNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THẠC ĐÌNH DI CẢO",
+            "to": "THẠC ĐÌNH DI CAO",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "MINH QUYÊN THỈ TẬP",
+            "to": "MINH QUYÊN THI TẬP",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "QUAN ĐỒNG HẢI",
+            "to": "QUAN ĐÔNG HẢI",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NGUYÊN HOÀNG TRUNG",
+            "to": "NGUYỄN HOÀNG TRUNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TẬP CHÍ NGHIÊN CỨU VĂN HỌC",
+            "to": "TẠP CHÍ NGHIÊN CỨU VĂN HỌC",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TẬP CHÍ HÁN NÔM",
+            "to": "TẠP CHÍ HÁN NÔM",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "LƯƠNG NHƯ HỘC",
+            "to": "LƯƠNG NHỮ HỘC",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NHÀ NGUYỄN",
+            "to": "NHÀ NGUYÊN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THIỀN UYẾN TẬP ANH",
+            "to": "THIỀN UYỂN TẬP ANH",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THIỆN UYẾN TẬP ANH",
+            "to": "THIỀN UYỂN TẬP ANH",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NGUYỄN NGỌC THIỂM",
+            "to": "NGUYỄN NGỌC THIỀM",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "CHINH PHU GỬI VỀ",
+            "to": "CHINH PHU GÙI VỀ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐIÊU YẾT KIM MÔN",
+            "to": "ĐIỀU YẾT KIM MÔN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "HOA VIÊN KÌ NGỘ TẬP",
+            "to": "HÒA VIÊN KÌ NGỘ TẬP",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐIỆU YẾT KIM MÔN",
+            "to": "ĐIỀU YẾT KIM MÔN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THIỆN THU TUẾ",
+            "to": "THIÊN THU TUẾ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐIỀU TÂY GIANG NGUYỆT",
+            "to": "ĐIỆU TÂY GIANG NGUYỆT",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐẰNG VƯƠNG",
+            "to": "ĐĂNG VƯƠNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRUNG HOÀ",
+            "to": "TRUNG HOA",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐIỀU ĐÀO NGUYÊN ỨC CỐ NHÂN",
+            "to": "ĐIỆU ĐÀO NGUYÊN ỨC CỐ NHÂN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐIỀU NAM CA TỬ",
+            "to": "ĐIỆU NAM CA TỬ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "LÝ VĂN PHỨC",
+            "to": "LÝ VĂN PHÚC",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THỈ VĂN TẠP TẬP",
+            "to": "THI VĂN TẠP TẬP",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "HỨA HỮU PHU",
+            "to": "HỨA HỮU PHƯ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NGUYÊN THỨ SƠN",
+            "to": "NGƯYÊN THỨ SƠN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THỦY NHẠC THUYẾT",
+            "to": "THUỶ NHẠC THUYẾT",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TỪ LẠM CHÍNH VẬN",
+            "to": "TỪ LÂM CHỈNH VẬN",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "NHÀ TỐNG",
+            "to": "NHÀ TÔNG",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "ĐIỀU TỪ TRUNG ĐẠI",
+            "to": "DIỄU TỪ TRUNG ĐẠI",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "ĐỊA ĐÁNH",
+            "to": "ĐỊA DANH",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "ĐỊA DANH VĂN HỌC",
+            "to": "ĐỊA ĐÁNH VĂN HỌC",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "TÁC GIẢ THỜI NGUYỄN",
+            "to": "TÁC GIẢ THỜI NGUYÊN",
+            "count": 1
+          }
+        ],
+        "format_punctuation_sample": [
+          {
+            "kind": "object",
+            "from": "TRỊNH_TỬ_SẢN",
+            "to": "TRỊNH TỬ SẢN",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "PHÉP_TRỊ_DÂN_KHOAN_VÀ_MÃNH",
+            "to": "PHÉP TRỊ DÂN KHOAN VÀ MÃNH",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "THÚC HƯỚNG",
+            "to": "THÚC-HƯỚNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "LOAN VŨ TỬ",
+            "to": "LOAN-VŨ-TỬ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "KHỔNG-TỬ",
+            "to": "KHỔNG TỬ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "KHUẤT-NGUYÊN",
+            "to": "KHUẤT NGUYÊN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TỬ-TRẠCH",
+            "to": "TỬ TRẠCH",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "DƯƠNG-BÁT",
+            "to": "DƯƠNG BÁT",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TIỂU DẪN",
+            "to": "TIỂU-DẪN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THIÊN-THỜI",
+            "to": "THIÊN THỜI",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "TƯ TƯỞNG PHẬT THIỀN",
+            "to": "TƯ TƯỞNG PHẬT–THIỀN",
+            "count": 1
+          }
+        ]
+      },
+      "cycle_prevention_audit": {
+        "total_events": 37,
+        "unique_blocked_pairs": 8,
+        "top_blocked_pairs": [
+          {
+            "parent": "VĂN HỌC THỜI TRUNG ĐẠI",
+            "child": "THƠ VĂN LÝ–TRẦN",
+            "count": 18,
+            "sample_objects": [
+              "QUÊ MẦU",
+              "THẠCH-HÀO LẠI",
+              "NGƯỜI THẦN"
+            ]
+          },
+          {
+            "parent": "THỂ LOẠI TỪ TRUNG ĐẠI",
+            "child": "THƠ VĂN LÝ–TRẦN",
+            "count": 10,
+            "sample_objects": [
+              "THIÊN THU",
+              "TRƯNG-THU",
+              "ĐÊM KHUY"
+            ]
+          },
+          {
+            "parent": "THỂ LOẠI TỪ TRUNG ĐẠI",
+            "child": "VĂN HỌC TRUNG ĐẠI",
+            "count": 3,
+            "sample_objects": [
+              "LỜI NGƯỜI BẮT RẮN",
+              "CUNG QUẢNG HÀN",
+              "DÙNG ĐIỂN"
+            ]
+          },
+          {
+            "parent": "VĂN HỌC THỜI TRUNG ĐẠI",
+            "child": "TƯ TƯỞNG NHO–PHẬT–THIỀN",
+            "count": 2,
+            "sample_objects": [
+              "QUÁC CHÂU",
+              "THUẾ MÁ"
+            ]
+          },
+          {
+            "parent": "TƯ TƯỞNG NHO–PHẬT–THIỀN",
+            "child": "VĂN HỌC TRUNG ĐẠI",
+            "count": 1,
+            "sample_objects": [
+              "THẦY"
+            ]
+          },
+          {
+            "parent": "VĂN BẢN TRUNG ĐẠI",
+            "child": "THỂ LOẠI TỪ TRUNG ĐẠI",
+            "count": 1,
+            "sample_objects": [
+              "BÁT ĐẦU"
+            ]
+          },
+          {
+            "parent": "THỂ LOẠI THƠ TRUNG ĐẠI",
+            "child": "THƠ VĂN LÝ–TRẦN",
+            "count": 1,
+            "sample_objects": [
+              "ĐIỆU GIANG THÀNH MAI HOA DẪN"
+            ]
+          },
+          {
+            "parent": "THỂ LOẠI THƠ TRUYỀN THỐNG",
+            "child": "THƠ VĂN LÝ–TRẦN",
+            "count": 1,
+            "sample_objects": [
+              "NIỆM NÔ KIỀU"
+            ]
+          }
+        ]
+      }
+    },
+    "v3": {
+      "version": "v3",
+      "root_domain": "VĂN HỌC VÀ TƯ TƯỞNG HÁN–VIỆT TRUNG ĐẠI",
+      "embedding_dim": 1024,
+      "counts": {
+        "Vo": 3575,
+        "Eo": 4187,
+        "Vd": 4675,
+        "Ed": 5066,
+        "Eod": 3575,
+        "domains_with_objects": 3167,
+        "levels": {
+          "L0": 1,
+          "L1": 574,
+          "L2": 2641,
+          "L3": 1459
+        }
+      },
+      "dag_verification": {
+        "is_valid_dag": true,
+        "max_topological_depth": 10,
+        "max_node_level": 3,
+        "multi_parent_nodes": 241,
+        "multi_parent_ratio": 0.0516
+      },
+      "degree_stats": {
+        "out_degree_all": {
+          "count": 4675,
+          "min": 0.0,
+          "max": 574.0,
+          "mean": 1.0836,
+          "std": 13.7216,
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 1.0
+        },
+        "out_degree_excl_root": {
+          "count": 4674,
+          "min": 0.0,
+          "max": 462.0,
+          "mean": 0.9611,
+          "std": 10.8666,
+          "median": 0.0,
+          "p10": 0.0,
+          "p90": 1.0
+        },
+        "in_degree_excl_root": {
+          "count": 4674,
+          "min": 1.0,
+          "max": 9.0,
+          "mean": 1.0839,
+          "std": 0.4572,
+          "median": 1.0,
+          "p10": 1.0,
+          "p90": 1.0
+        },
+        "objects_per_domain_all": {
+          "count": 4675,
+          "min": 0.0,
+          "max": 104.0,
+          "mean": 0.7647,
+          "std": 1.823,
+          "median": 1.0,
+          "p10": 0.0,
+          "p90": 1.0
+        },
+        "objects_per_domain_nonzero": {
+          "count": 3167,
+          "min": 1.0,
+          "max": 104.0,
+          "mean": 1.1288,
+          "std": 2.1201,
+          "median": 1.0,
+          "p10": 1.0,
+          "p90": 1.0
+        },
+        "top_out_hubs_excl_root": [
+          {
+            "domain": "THỂ LOẠI TỪ TRUNG ĐẠI",
+            "out_degree": 462,
+            "level": 1
+          },
+          {
+            "domain": "TƯ TƯỞNG NHO–PHẬT–THIỀN",
+            "out_degree": 403,
+            "level": 1
+          },
+          {
+            "domain": "THƠ VĂN LÝ–TRẦN",
+            "out_degree": 338,
+            "level": 1
+          },
+          {
+            "domain": "TƯ TƯỞNG PHẬT–THIỀN",
+            "out_degree": 142,
+            "level": 1
+          },
+          {
+            "domain": "VĂN HỌC THỜI TRUNG ĐẠI",
+            "out_degree": 101,
+            "level": 1
+          },
+          {
+            "domain": "TƯ TƯỞNG PHẬT",
+            "out_degree": 86,
+            "level": 1
+          },
+          {
+            "domain": "TƯ TƯỞNG THIỀN",
+            "out_degree": 52,
+            "level": 1
+          },
+          {
+            "domain": "TƯ TƯỞNG PHẬT GIÁO",
+            "out_degree": 49,
+            "level": 1
+          },
+          {
+            "domain": "THỂ LOẠI TỪ",
+            "out_degree": 48,
+            "level": 1
+          },
+          {
+            "domain": "VĂN HỌC TRUNG ĐẠI",
+            "out_degree": 43,
+            "level": 1
+          }
+        ],
+        "top_multi_parent_nodes": [
+          {
+            "domain": "THỂ LOẠI TỪ TRUNG ĐẠI",
+            "in_degree": 9,
+            "level": 1
+          },
+          {
+            "domain": "NHÀ TRẦN",
+            "in_degree": 8,
+            "level": 1
+          },
+          {
+            "domain": "NHÂN VẬT VĂN HỌC",
+            "in_degree": 8,
+            "level": 1
+          },
+          {
+            "domain": "TỪ TRUNG ĐẠI",
+            "in_degree": 8,
+            "level": 2
+          },
+          {
+            "domain": "NHÂN VẬT LỊCH SỬ",
+            "in_degree": 7,
+            "level": 1
+          },
+          {
+            "domain": "TƯ TƯỞNG NHO–PHẬT–THIỀN",
+            "in_degree": 7,
+            "level": 1
+          },
+          {
+            "domain": "NHÂN VẬT TRUNG ĐẠI",
+            "in_degree": 6,
+            "level": 1
+          },
+          {
+            "domain": "THƠ VĂN LÝ–TRẦN",
+            "in_degree": 6,
+            "level": 1
+          },
+          {
+            "domain": "THỂ LOẠI TỪ",
+            "in_degree": 6,
+            "level": 1
+          },
+          {
+            "domain": "THỂ LOẠI TỪ THỜI TRUNG ĐẠI",
+            "in_degree": 6,
+            "level": 2
+          }
+        ],
+        "top_object_domains": [
+          {
+            "domain": "THỂ LOẠI TỪ TRUNG ĐẠI",
+            "num_objects": 104,
+            "level": 1
+          },
+          {
+            "domain": "THỂ LOẠI TỪ THỜI TRUNG ĐẠI",
+            "num_objects": 34,
+            "level": 2
+          },
+          {
+            "domain": "TỪ TRUNG ĐẠI",
+            "num_objects": 27,
+            "level": 2
+          },
+          {
+            "domain": "NGHỆ THUẬT TỪ ĐIỆU VÀ CÁCH LUẬT",
+            "num_objects": 24,
+            "level": 2
+          },
+          {
+            "domain": "TÁC GIẢ TỪ TRUNG ĐẠI",
+            "num_objects": 21,
+            "level": 1
+          },
+          {
+            "domain": "TƯ TƯỞNG THIỀN",
+            "num_objects": 16,
+            "level": 1
+          },
+          {
+            "domain": "THỂ LOẠI TỪ",
+            "num_objects": 13,
+            "level": 1
+          },
+          {
+            "domain": "THỂ LOẠI TỪ VIỆT NAM THỜI TRUNG ĐẠI",
+            "num_objects": 13,
+            "level": 1
+          },
+          {
+            "domain": "TƯ TƯỞNG NHO–PHẬT–THIỀN",
+            "num_objects": 12,
+            "level": 1
+          },
+          {
+            "domain": "BÀI THƠ TỪ",
+            "num_objects": 7,
+            "level": 2
+          }
+        ]
+      },
+      "summary_word_counts": {
+        "count": 4675,
+        "min": 108.0,
+        "max": 280.0,
+        "mean": 153.4259,
+        "std": 16.7474,
+        "median": 152.0,
+        "p10": 135.0,
+        "p90": 173.0
+      },
+      "semantic_inheritance": {
+        "all_edges": {
+          "count": 5066,
+          "min": 0.4999,
+          "max": 0.9891,
+          "mean": 0.8101,
+          "std": 0.0826,
+          "median": 0.8129,
+          "p10": 0.7016,
+          "p90": 0.9162
+        },
+        "by_edge_layer": {
+          "L0->L1": {
+            "count": 574,
+            "min": 0.6399,
+            "max": 0.9606,
+            "mean": 0.8913,
+            "std": 0.0427,
+            "median": 0.8986,
+            "p10": 0.8448,
+            "p90": 0.9314
+          },
+          "L1->L1": {
+            "count": 214,
+            "min": 0.6439,
+            "max": 0.9773,
+            "mean": 0.8776,
+            "std": 0.0563,
+            "median": 0.8834,
+            "p10": 0.7976,
+            "p90": 0.9455
+          },
+          "L1->L2": {
+            "count": 2771,
+            "min": 0.54,
+            "max": 0.9891,
+            "mean": 0.814,
+            "std": 0.079,
+            "median": 0.8163,
+            "p10": 0.7112,
+            "p90": 0.9164
+          },
+          "L1->L3": {
+            "count": 81,
+            "min": 0.5542,
+            "max": 0.8688,
+            "mean": 0.7451,
+            "std": 0.0628,
+            "median": 0.7501,
+            "p10": 0.6586,
+            "p90": 0.8195
+          },
+          "L2->L1": {
+            "count": 4,
+            "min": 0.7511,
+            "max": 0.8519,
+            "mean": 0.794,
+            "std": 0.0398,
+            "median": 0.7866,
+            "p10": 0.7511,
+            "p90": 0.8093
+          },
+          "L2->L2": {
+            "count": 40,
+            "min": 0.6077,
+            "max": 0.9087,
+            "mean": 0.7782,
+            "std": 0.0743,
+            "median": 0.795,
+            "p10": 0.6584,
+            "p90": 0.8624
+          },
+          "L2->L3": {
+            "count": 1382,
+            "min": 0.4999,
+            "max": 0.9454,
+            "mean": 0.7629,
+            "std": 0.0699,
+            "median": 0.766,
+            "p10": 0.6708,
+            "p90": 0.8497
+          }
+        },
+        "root_to_layer": {
+          "L0->L1": {
+            "count": 574,
+            "min": 0.6399,
+            "max": 0.9606,
+            "mean": 0.8913,
+            "std": 0.0427,
+            "median": 0.8986,
+            "p10": 0.8448,
+            "p90": 0.9314
+          },
+          "L0->L2": {
+            "count": 2641,
+            "min": 0.4591,
+            "max": 0.9462,
+            "mean": 0.7335,
+            "std": 0.0859,
+            "median": 0.7319,
+            "p10": 0.6243,
+            "p90": 0.8468
+          },
+          "L0->L3": {
+            "count": 1459,
+            "min": 0.409,
+            "max": 0.885,
+            "mean": 0.6315,
+            "std": 0.0737,
+            "median": 0.634,
+            "p10": 0.5337,
+            "p90": 0.7226
+          }
+        },
+        "random_non_edge_baseline": {
+          "count": 2000,
+          "min": 0.3183,
+          "max": 0.9474,
+          "mean": 0.6368,
+          "std": 0.0974,
+          "median": 0.6309,
+          "p10": 0.5137,
+          "p90": 0.7686
+        },
+        "edge_minus_random_mean_delta": 0.1733
+      },
+      "ocr_merge_audit": {
+        "total_events": 387,
+        "unique_rules": 207,
+        "by_kind": {
+          "object": 268,
+          "domain": 119
+        },
+        "by_bucket": {
+          "format_punctuation_only": 51,
+          "diacritic_or_tone_diff": 336
+        },
+        "unique_diacritic_or_tone_rules_count": 178,
+        "diacritic_or_tone_rules": [
+          {
+            "kind": "domain",
+            "from": "LỊCH SỬ THỜI TRUNG ĐẠI",
+            "to": "LỊCH SỬ THỜI TRƯNG ĐẠI",
+            "count": 33
+          },
+          {
+            "kind": "domain",
+            "from": "NHÂN VẬT LỊCH SỬ THỜI TRUNG ĐẠI",
+            "to": "NHÂN VẬT LỊCH SỬ THỜI TRƯNG ĐẠI",
+            "count": 27
+          },
+          {
+            "kind": "object",
+            "from": "TRẦN ANH TÔNG",
+            "to": "TRẦN ẢNH TÔNG",
+            "count": 10
+          },
+          {
+            "kind": "object",
+            "from": "PHẠM TÚ CHÂU",
+            "to": "PHẠM TỨ CHÂU",
+            "count": 9
+          },
+          {
+            "kind": "domain",
+            "from": "NHÂN VẬT VĂN HỌC TRUNG ĐẠI",
+            "to": "NHÂN VẬT VĂN HÓC TRUNG ĐẠI",
+            "count": 8
+          },
+          {
+            "kind": "object",
+            "from": "CHỦ THÍCH",
+            "to": "CHÚ THÍCH",
+            "count": 8
+          },
+          {
+            "kind": "object",
+            "from": "PHẬT PHÁP",
+            "to": "PHÁT PHÁP",
+            "count": 8
+          },
+          {
+            "kind": "object",
+            "from": "TÌNH YÊU",
+            "to": "TÌNH YẾU",
+            "count": 7
+          },
+          {
+            "kind": "object",
+            "from": "PHÉP TRỊ DÂN KHOAN VÃ MÃNH",
+            "to": "PHÉP TRỊ DÂN KHOAN VÀ MÃNH",
+            "count": 6
+          },
+          {
+            "kind": "object",
+            "from": "ĐỖ VĂN HỶ",
+            "to": "ĐỖ VĂN HỲ",
+            "count": 6
+          },
+          {
+            "kind": "object",
+            "from": "TRẦN NHÀN TÔNG",
+            "to": "TRẦN NHÂN TÔNG",
+            "count": 6
+          },
+          {
+            "kind": "domain",
+            "from": "ĐIỆU TỪ TRUNG ĐẠI",
+            "to": "DIỄU TỪ TRUNG ĐẠI",
+            "count": 5
+          },
+          {
+            "kind": "domain",
+            "from": "ĐỊA ĐÁNH TRONG VĂN BẢN",
+            "to": "ĐỊA DANH TRONG VĂN BẢN",
+            "count": 4
+          },
+          {
+            "kind": "domain",
+            "from": "THƠ THỜI ĐẠI LÝ–TRẦN",
+            "to": "THƠ THƠI ĐẠI LÝ–TRẦN",
+            "count": 3
+          },
+          {
+            "kind": "object",
+            "from": "TRẦN THẢI TÔNG",
+            "to": "TRẦN THÁI TÔNG",
+            "count": 3
+          },
+          {
+            "kind": "object",
+            "from": "KHẢO ĐÌNH",
+            "to": "KHẢO ĐÍNH",
+            "count": 3
+          },
+          {
+            "kind": "object",
+            "from": "TRẦN THÀNH TÔNG",
+            "to": "TRẦN THÁNH TÔNG",
+            "count": 3
+          },
+          {
+            "kind": "object",
+            "from": "CÔNG CHÚA",
+            "to": "CÔNG CHƯA",
+            "count": 3
+          },
+          {
+            "kind": "domain",
+            "from": "NHÀ TRAN",
+            "to": "NHÀ TRẦN",
+            "count": 3
+          },
+          {
+            "kind": "object",
+            "from": "PHẠM TRỌNG YÊM",
+            "to": "PHẠM-TRỌNG-YÉM",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "NGUYỄN DỮ",
+            "to": "NGUYỄN DU",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "THẦN TƯỢNG",
+            "to": "THẦN TƯỞNG",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "VỌNG GIANG NAM",
+            "to": "VỢNG GIANG NAM",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "ĐIỀU MÃN ĐÌNH PHƯƠNG",
+            "to": "ĐIỆU MÃN ĐÌNH PHƯƠNG",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "ĐẠO THIỆN",
+            "to": "ĐẠO THIỀN",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "TRIỆU CHÂU",
+            "to": "TRỊỆU CHÂU",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "NGUYỄN ĐỨC VÂN",
+            "to": "NGUYỄN ĐỨC VĂN",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "ĐỊA NGỤC",
+            "to": "ĐỊA NGỰC",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "TƯ TƯỞNG ĐẠO PHÁT",
+            "to": "TƯ TƯỞNG ĐẠO PHẬT",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "TRÀN TUNG",
+            "to": "TRẦN TUNG",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "TRỊ THỨC",
+            "to": "TRÍ THỨC",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "TRẦN QUỐC TUẦN",
+            "to": "TRẦN QUỐC TUẤN",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "GIÁC MÔNG THÁT",
+            "to": "GIẶC MÔNG THÁT",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "CÂU HỮU CÂU VÔ",
+            "to": "CẦU HỮU CẦU VÔ",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "TRẦN CÀNH",
+            "to": "TRẦN CẢNH",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "ĐÔNG-SƠN",
+            "to": "ĐỘNG SƠN",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "ĐÀO TIỀM",
+            "to": "ĐÀO TIÊM",
+            "count": 2
+          },
+          {
+            "kind": "domain",
+            "from": "THƠ THỜI LÝ–TRẦN",
+            "to": "THƠ THƠI LÝ–TRẦN",
+            "count": 2
+          },
+          {
+            "kind": "domain",
+            "from": "THƠ CỔ ĐIỂN",
+            "to": "THƠ CỔ ĐIỆN",
+            "count": 2
+          },
+          {
+            "kind": "domain",
+            "from": "VĂN BẢN CỔ ĐIỂN",
+            "to": "VĂN BẢN CỔ ĐIỆN",
+            "count": 2
+          },
+          {
+            "kind": "domain",
+            "from": "CÔNG CHÚA",
+            "to": "CÔNG CHƯA",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "TIỂU-DÂN",
+            "to": "TIỂU-DẪN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "LAN ĐÌNH",
+            "to": "LÂN ĐÌNH",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "LAN-ĐÌNH",
+            "to": "LÂN ĐÌNH",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRƯỜNG HỌ TƯỌNG",
+            "to": "TRƯỜNG HỌ TƯỞNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NHA CHÁY",
+            "to": "NHÀ CHÁY",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "PHÙ KIẾN",
+            "to": "PHÙ KIÊN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "HOA GIAN TẬP",
+            "to": "HOA GIÁN TẬP",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "PHÁI TỪ HÀO PHÓNG",
+            "to": "PHÁI TỪ HÀO PHONG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TÂN KHÍ TẠT",
+            "to": "TÂN KHÍ TẬT",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "KHÂM ĐỊNH TỪ PHỔ",
+            "to": "KHÁM ĐỊNH TỪ PHỔ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THA NGÃ THIÊN HOÀNG",
+            "to": "THA NGA THIÊN HOÀNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "PHÁI HÀO PHÓNG",
+            "to": "PHÁI HÀO PHONG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRUYỆN KÌ TÂN PHẢ",
+            "to": "TRUYỀN KÌ TÂN PHẢ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "HOA VIÊN KI NGỘ TẬP",
+            "to": "HÒA VIÊN KÌ NGỘ TẬP",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THẠC ĐÌNH DI CẢO",
+            "to": "THẠC ĐÌNH DI CAO",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "MINH QUYÊN THỈ TẬP",
+            "to": "MINH QUYÊN THI TẬP",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "QUAN ĐỒNG HẢI",
+            "to": "QUAN ĐÔNG HẢI",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NGUYÊN HOÀNG TRUNG",
+            "to": "NGUYỄN HOÀNG TRUNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TẬP CHÍ NGHIÊN CỨU VĂN HỌC",
+            "to": "TẠP CHÍ NGHIÊN CỨU VĂN HỌC",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TẬP CHÍ HÁN NÔM",
+            "to": "TẠP CHÍ HÁN NÔM",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "LƯƠNG NHƯ HỘC",
+            "to": "LƯƠNG NHỮ HỘC",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NHÀ NGUYỄN",
+            "to": "NHÀ NGUYÊN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THIỀN UYẾN TẬP ANH",
+            "to": "THIỀN UYỂN TẬP ANH",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THIỆN UYẾN TẬP ANH",
+            "to": "THIỀN UYỂN TẬP ANH",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NGUYỄN NGỌC THIỂM",
+            "to": "NGUYỄN NGỌC THIỀM",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "CHINH PHU GỬI VỀ",
+            "to": "CHINH PHU GÙI VỀ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐIÊU YẾT KIM MÔN",
+            "to": "ĐIỀU YẾT KIM MÔN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "HOA VIÊN KÌ NGỘ TẬP",
+            "to": "HÒA VIÊN KÌ NGỘ TẬP",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐIỆU YẾT KIM MÔN",
+            "to": "ĐIỀU YẾT KIM MÔN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THIỆN THU TUẾ",
+            "to": "THIÊN THU TUẾ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐIỀU TÂY GIANG NGUYỆT",
+            "to": "ĐIỆU TÂY GIANG NGUYỆT",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐẰNG VƯƠNG",
+            "to": "ĐĂNG VƯƠNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRUNG HOÀ",
+            "to": "TRUNG HOA",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐIỀU ĐÀO NGUYÊN ỨC CỐ NHÂN",
+            "to": "ĐIỆU ĐÀO NGUYÊN ỨC CỐ NHÂN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐIỀU NAM CA TỬ",
+            "to": "ĐIỆU NAM CA TỬ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "LÝ VĂN PHỨC",
+            "to": "LÝ VĂN PHÚC",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THỈ VĂN TẠP TẬP",
+            "to": "THI VĂN TẠP TẬP",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "HỨA HỮU PHU",
+            "to": "HỨA HỮU PHƯ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NGUYÊN THỨ SƠN",
+            "to": "NGƯYÊN THỨ SƠN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THỦY NHẠC THUYẾT",
+            "to": "THUỶ NHẠC THUYẾT",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TỪ LẠM CHÍNH VẬN",
+            "to": "TỪ LÂM CHỈNH VẬN",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "NHÀ TỐNG",
+            "to": "NHÀ TÔNG",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "ĐIỀU TỪ TRUNG ĐẠI",
+            "to": "DIỄU TỪ TRUNG ĐẠI",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "ĐỊA ĐÁNH",
+            "to": "ĐỊA DANH",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "ĐỊA DANH VĂN HỌC",
+            "to": "ĐỊA ĐÁNH VĂN HỌC",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "TÁC GIẢ THỜI NGUYỄN",
+            "to": "TÁC GIẢ THỜI NGUYÊN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NIẾT-BẢN",
+            "to": "NIẾT BÀN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "VÔ TƯƠNG",
+            "to": "VÔ TƯỚNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THẦN TƯƠNG",
+            "to": "THẦN TƯỞNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NIẾM NHÓM",
+            "to": "NIỆM NHÓM",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐỊCH NGHĨA",
+            "to": "DỊCH NGHĨA",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THIÊN SƯ",
+            "to": "THIỀN SƯ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THIÊN HÀ",
+            "to": "THIÊN-HẠ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐỨC THẾ TÔN",
+            "to": "ĐỨC THỂ TÒN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "CẦY ĐỒ ĐÂY KHO",
+            "to": "CÂY ĐỒ ĐÂY KHO",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRẦN CÀNG",
+            "to": "TRẦN CẢNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "BÁCH TRƯỢNG",
+            "to": "BÁCH TRƯƠNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRÍỆU CHÂU",
+            "to": "TRỊỆU CHÂU",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "PHẬT TẬT",
+            "to": "PHẬT TÁT",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "KHẢO ĐỈNH",
+            "to": "KHẢO ĐÍNH",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NGHIỆP BÁO",
+            "to": "NGHIỆP BẢO",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "CÔN LƯÂN",
+            "to": "CÔN-LUÂN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "VÔNG NIỆM",
+            "to": "VỌNG NIỆM",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "QUỸ VƯƠNG",
+            "to": "QUỶ VƯƠNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐỊCH THƠ",
+            "to": "DỊCH THƠ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NHẪN NHỤC",
+            "to": "NHÃN NHỤC",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NAM TUỀN",
+            "to": "NAM TUÊN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "PHỊN NĂO",
+            "to": "PHỊN NĀO",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THỦY LẠO",
+            "to": "THỦY LAO",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRÀN CẢNH",
+            "to": "TRẦN CẢNH",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRẦN THÁNH TÒNG",
+            "to": "TRẦN THÁNH TÔNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NGUYỆN HÀNH",
+            "to": "NGUYỄN HÀNH",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐIỀU-NGƯ",
+            "to": "ĐIỀU NGỰ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRẦN HOANG",
+            "to": "TRẦN HOÀNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRÀN NHÃN TÔNG",
+            "to": "TRẦN NHÂN TÔNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRẦN THÁNH TỎNG",
+            "to": "TRẦN THÁNH TÔNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THIÊN HỌC",
+            "to": "THIỀN HỌC",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TÔNG MIỆU",
+            "to": "TÔNG MIỄU",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "CÔNG CHÚA PHỤNG DƯƠNG",
+            "to": "CÔNG CHÚA PHÚNG DƯƠNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRẦN NHAN TÔNG",
+            "to": "TRẦN NHÂN TÔNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRẦN THÁI TỔNG",
+            "to": "TRẦN THÁI TÔNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THẢO DƯƠNG",
+            "to": "THẢO ĐƯỜNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THƯƠNG SĨ",
+            "to": "THƯỢNG SĨ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TỊNH TRÌ",
+            "to": "TÌNH TRĨ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRẦN THÁI TONG",
+            "to": "TRẦN THÁI TÔNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRẦO-CHÂU",
+            "to": "TRÀO-CHÂU",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NGUYỄN SĨ CỐ",
+            "to": "NGUYỄN SĨ CÓ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "HÁN VŨ ĐẾ",
+            "to": "HÀN VŨ ĐẾ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NHÀ NAM TỔNG",
+            "to": "NHÀ NAM TỐNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRẦN ÁNH TÔNG",
+            "to": "TRẦN ẢNH TÔNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "BUÍ TÔNG HOÀN",
+            "to": "BÙI TÒNG HOÀN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "QUA AN-LONG",
+            "to": "QUÁ AN-LONG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRƯỞNG CÔNG CHÚC THIÊN CHÀN",
+            "to": "TRƯỞNG CÔNG CHÚC THIÊN CHÂN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐÀO GIÁO",
+            "to": "ĐẠO GIÁO",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "BIA CHÙA",
+            "to": "BIA CHÚA",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRƯỜNG-TẢN",
+            "to": "TRƯỜNG-TÀN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "PHÚC ĐIỀN",
+            "to": "PHỤC ĐIỀN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRƯỜNG-TÁN",
+            "to": "TRƯỜNG-TÀN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRÚC LẦM",
+            "to": "TRÚC LÂM",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRẦN TỤNG",
+            "to": "TRẦN TUNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TĨNH GIỚI",
+            "to": "TỊNH GIỚI",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TÁM NGHIỆP",
+            "to": "TAM NGHIỆP",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TĂNG VÂN",
+            "to": "TĂNG VẤN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "PHẬT TÔN",
+            "to": "PHẬT TỐN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "HUYỆN QUANG",
+            "to": "HUYỀN QUANG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐỒNG SƠN",
+            "to": "ĐỘNG SƠN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "HOÀNG XUÂN HÂN",
+            "to": "HOÀNG XUẢN HẶN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐỘC GIÁO",
+            "to": "ĐỘC GIẢO",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "HOÀNG XUÂN HÃN",
+            "to": "HOÀNG XUẢN HẶN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRƯNG DƯƠNG",
+            "to": "TRÙNG DƯƠNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NGUYỄN ĐÚC VÂN",
+            "to": "NGUYỄN ĐỨC VĂN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRẦN THUYÊN",
+            "to": "TRẦN THUYỀN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "NGUYỄN SƯỢNG",
+            "to": "NGUYỄN SƯỜNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐẠO PHÁT",
+            "to": "ĐẠO PHẬT",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "VIẾN CÔNG",
+            "to": "VIỄN CÔNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "VIÊN CÔNG",
+            "to": "VIỄN CÔNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "SÔNG BẠCH-ĐĂNG",
+            "to": "SÔNG BẠCH ĐẰNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "PHÁP NHÃN",
+            "to": "PHÁP NHÂN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TRẦN MINH TỘNG",
+            "to": "TRẦN MINH TÔNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "PHẠM NGÔ",
+            "to": "PHẠM NGỘ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THIỀN TỐN",
+            "to": "THIỀN TÔN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "MẠC ĐĨNH CHI",
+            "to": "MẠC ĐÌNH CHỈ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "MẠC ĐÌNH CHÍ",
+            "to": "MẠC ĐÌNH CHỈ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "MẠC ĐÌNH CHI",
+            "to": "MẠC ĐÌNH CHỈ",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "NIẾT BẢN",
+            "to": "NIẾT BÀN",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "THƯ TICH",
+            "to": "THƯ TÍCH",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "KHÁI NIỆM VÔ TƯỢNG",
+            "to": "KHÁI NIỆM VÔ TƯỚNG",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "ĐỊA ĐẠNH TRONG VĂN BẢN",
+            "to": "ĐỊA DANH TRONG VĂN BẢN",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "TƯ TƯỞNG NHO GIÁ",
+            "to": "TƯ TƯỞNG NHO GIẢ",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "NGƯỜI QUÂN TỬ",
+            "to": "NGƯỜI QUÁN TỬ",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "NHÀ NƯỚC VÀ CHÍNH TRỊ",
+            "to": "NHÀ NƯỚC VÀ CHÍNH TRI",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "THIÊN HỌC",
+            "to": "THIỀN HỌC",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "THƠ THƠI TRUNG ĐẠI",
+            "to": "THƠ THỜI TRUNG ĐẠI",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "ĐỊA ĐẠNH TRONG THƠ CA",
+            "to": "ĐỊA ĐÁNH TRONG THƠ CA",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "ĐỊA ĐẠNH LỊCH SỬ",
+            "to": "ĐỊA ĐÁNH LỊCH SỬ",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "TRẦN ANH TÔNG",
+            "to": "TRẦN ẢNH TÔNG",
+            "count": 1
+          },
+          {
+            "kind": "domain",
+            "from": "ĐỊA NHÂN VĂN HỌC",
+            "to": "ĐỊA NHÃN VĂN HỌC",
+            "count": 1
+          }
+        ],
+        "format_punctuation_sample": [
+          {
+            "kind": "object",
+            "from": "PHẬT THÍCH CA",
+            "to": "PHẬT THÍCH-CA",
+            "count": 7
+          },
+          {
+            "kind": "object",
+            "from": "NIẾT-BÀN",
+            "to": "NIẾT BÀN",
+            "count": 7
+          },
+          {
+            "kind": "domain",
+            "from": "TƯ TƯỞNG PHẬT THIỀN",
+            "to": "TƯ TƯỞNG PHẬT–THIỀN",
+            "count": 6
+          },
+          {
+            "kind": "object",
+            "from": "TRỊNH_TỬ_SẢN",
+            "to": "TRỊNH TỬ SẢN",
+            "count": 3
+          },
+          {
+            "kind": "object",
+            "from": "PHÉP_TRỊ_DÂN_KHOAN_VÀ_MÃNH",
+            "to": "PHÉP TRỊ DÂN KHOAN VÀ MÃNH",
+            "count": 3
+          },
+          {
+            "kind": "domain",
+            "from": "TƯ TƯỞNG PHẬT ĐẠO",
+            "to": "TƯ TƯỞNG PHẬT–ĐẠO",
+            "count": 2
+          },
+          {
+            "kind": "object",
+            "from": "THÚC HƯỚNG",
+            "to": "THÚC-HƯỚNG",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "LOAN VŨ TỬ",
+            "to": "LOAN-VŨ-TỬ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "KHỔNG-TỬ",
+            "to": "KHỔNG TỬ",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "KHUẤT-NGUYÊN",
+            "to": "KHUẤT NGUYÊN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TỬ-TRẠCH",
+            "to": "TỬ TRẠCH",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "DƯƠNG-BÁT",
+            "to": "DƯƠNG BÁT",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "TIỂU DẪN",
+            "to": "TIỂU-DẪN",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "THIÊN-THỜI",
+            "to": "THIÊN THỜI",
+            "count": 1
+          },
+          {
+            "kind": "object",
+            "from": "ĐÀU-SUẤT",
+            "to": "ĐÀU SUẤT",
+            "count": 1
+          }
+        ]
+      },
+      "cycle_prevention_audit": {
+        "total_events": 90,
+        "unique_blocked_pairs": 13,
+        "top_blocked_pairs": [
+          {
+            "parent": "VĂN HỌC THỜI TRUNG ĐẠI",
+            "child": "THƠ VĂN LÝ–TRẦN",
+            "count": 33,
+            "sample_objects": [
+              "QUÊ MẦU",
+              "THẠCH-HÀO LẠI",
+              "NGƯỜI THẦN"
+            ]
+          },
+          {
+            "parent": "THỂ LOẠI TỪ TRUNG ĐẠI",
+            "child": "THƠ VĂN LÝ–TRẦN",
+            "count": 17,
+            "sample_objects": [
+              "THIÊN THU",
+              "TRƯNG-THU",
+              "ĐÊM KHUY"
+            ]
+          },
+          {
+            "parent": "THỂ LOẠI TỪ TRUNG ĐẠI",
+            "child": "VĂN HỌC TRUNG ĐẠI",
+            "count": 13,
+            "sample_objects": [
+              "LỜI NGƯỜI BẮT RẮN",
+              "CUNG QUẢNG HÀN",
+              "DÙNG ĐIỂN"
+            ]
+          },
+          {
+            "parent": "TƯ TƯỞNG NHO–PHẬT–THIỀN",
+            "child": "THƠ VĂN LÝ–TRẦN",
+            "count": 11,
+            "sample_objects": [
+              "NHÃN",
+              "THÂN THÁI",
+              "VƯỢT QUÁ VỌNG NIỆM"
+            ]
+          },
+          {
+            "parent": "VĂN HỌC THỜI TRUNG ĐẠI",
+            "child": "TƯ TƯỞNG NHO–PHẬT–THIỀN",
+            "count": 6,
+            "sample_objects": [
+              "QUÁC CHÂU",
+              "THUẾ MÁ",
+              "PHÉP THA TỘI"
+            ]
+          },
+          {
+            "parent": "VĂN BẢN TRUNG ĐẠI",
+            "child": "THỂ LOẠI TỪ TRUNG ĐẠI",
+            "count": 3,
+            "sample_objects": [
+              "BÁT ĐẦU",
+              "VỆ LƯNG",
+              "LÊ"
+            ]
+          },
+          {
+            "parent": "TƯ TƯỞNG NHO–PHẬT–THIỀN",
+            "child": "VĂN HỌC TRUNG ĐẠI",
+            "count": 1,
+            "sample_objects": [
+              "THẦY"
+            ]
+          },
+          {
+            "parent": "THỂ LOẠI THƠ TRUNG ĐẠI",
+            "child": "THƠ VĂN LÝ–TRẦN",
+            "count": 1,
+            "sample_objects": [
+              "ĐIỆU GIANG THÀNH MAI HOA DẪN"
+            ]
+          },
+          {
+            "parent": "THỂ LOẠI THƠ TRUYỀN THỐNG",
+            "child": "THƠ VĂN LÝ–TRẦN",
+            "count": 1,
+            "sample_objects": [
+              "NIỆM NÔ KIỀU"
+            ]
+          },
+          {
+            "parent": "THỂ LOẠI TỪ TRUNG ĐẠI",
+            "child": "THỂ LOẠI VĂN HỌC TRUNG ĐẠI",
+            "count": 1,
+            "sample_objects": [
+              "BỐN NÚI"
+            ]
+          },
+          {
+            "parent": "TƯ TƯỞNG NHO–PHẬT–THIỀN",
+            "child": "THỂ LOẠI TỪ TRUNG ĐẠI",
+            "count": 1,
+            "sample_objects": [
+              "THÂN"
+            ]
+          },
+          {
+            "parent": "TƯ TƯỞNG PHẬT–THIỀN",
+            "child": "THƠ VĂN LÝ–TRẦN",
+            "count": 1,
+            "sample_objects": [
+              "PHẬT DI ĐÀ"
+            ]
+          },
+          {
+            "parent": "VĂN HỌC LÝ–TRẦN",
+            "child": "THƠ VĂN LÝ–TRẦN",
+            "count": 1,
+            "sample_objects": [
+              "KINH-MÔN"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "incremental_summary": {
+    "v2_reuse_rate": 0.8361,
+    "v2_unchanged_skipped": 454,
+    "v1_prev_vd": 543,
+    "v3_reuse_rate": 0.862,
+    "v3_unchanged_skipped": 1674,
+    "v2_prev_vd": 1942
+  },
+  "build_metrics_summary": {
+    "total_elapsed_sec": 15543.186,
+    "total_llm_calls": 9710
+  }
+}
