@@ -1,0 +1,155 @@
+{
+  "methods": {
+    "zeroshot": {
+      "index_elapsed_sec": 0.0,
+      "index_llm_calls": 0,
+      "index_total_tokens": 0,
+      "query_wall_elapsed_sec": 540.8917,
+      "query_latency_avg_sec": 38.5838,
+      "query_latency_p95_sec": 38.9745,
+      "avg_context_est_tokens": 0.0,
+      "query_llm_calls": 84,
+      "query_total_tokens": 79342
+    },
+    "naiverag": {
+      "index_elapsed_sec": 147.6378,
+      "index_llm_calls": 0,
+      "index_total_tokens": 0,
+      "query_wall_elapsed_sec": 973.2281,
+      "query_latency_avg_sec": 67.5615,
+      "query_latency_p95_sec": 88.1804,
+      "avg_context_est_tokens": 2573.1,
+      "query_llm_calls": 84,
+      "query_total_tokens": 259358
+    },
+    "lightrag": {
+      "index_elapsed_sec": 40853.2069,
+      "index_llm_calls": 1840,
+      "index_total_tokens": null,
+      "graph_stats": {
+        "num_entities": 12435,
+        "num_relations": 8267
+      },
+      "query_wall_elapsed_sec": 3398.0999,
+      "query_latency_avg_sec": 40.4534,
+      "query_latency_p95_sec": 47.9556,
+      "avg_context_est_tokens": 2233.8,
+      "query_llm_calls": 168,
+      "query_total_tokens": 332290,
+      "index_session_tokens_partial": 431325,
+      "index_session_calls_partial": 116
+    },
+    "tagrag_full": {
+      "index_elapsed_sec": 15543.186,
+      "index_llm_calls": 9710,
+      "index_total_tokens": 9454713,
+      "embedding_setup_sec": 179.051,
+      "query_wall_elapsed_sec": 934.6831,
+      "query_latency_avg_sec": 64.5199,
+      "query_latency_p95_sec": 79.7603,
+      "avg_context_est_tokens": 2938.6,
+      "query_llm_calls": 84,
+      "query_total_tokens": 253962
+    },
+    "tagrag_wo_chain": {
+      "index_elapsed_sec": 15543.186,
+      "index_llm_calls": 9710,
+      "index_total_tokens": 9454713,
+      "embedding_setup_sec": 179.051,
+      "query_wall_elapsed_sec": 642.245,
+      "query_latency_avg_sec": 44.5888,
+      "query_latency_p95_sec": 46.8053,
+      "avg_context_est_tokens": 999.2,
+      "query_llm_calls": 84,
+      "query_total_tokens": 139712
+    },
+    "tagrag_wo_fusion": {
+      "index_elapsed_sec": 15543.186,
+      "index_llm_calls": 9710,
+      "index_total_tokens": 9454713,
+      "embedding_setup_sec": 179.051,
+      "query_wall_elapsed_sec": 756.2796,
+      "query_latency_avg_sec": 52.8785,
+      "query_latency_p95_sec": 62.1361,
+      "avg_context_est_tokens": 1706.0,
+      "query_llm_calls": 84,
+      "query_total_tokens": 187457
+    },
+    "tagrag_v1": {
+      "index_elapsed_sec": 1417.113,
+      "index_llm_calls": 968,
+      "index_total_tokens": 900725,
+      "embedding_setup_sec": 179.051,
+      "query_wall_elapsed_sec": 947.6522,
+      "query_latency_avg_sec": 65.638,
+      "query_latency_p95_sec": 75.2734,
+      "avg_context_est_tokens": 3036.1,
+      "query_llm_calls": 84,
+      "query_total_tokens": 261201
+    },
+    "tagrag_v2": {
+      "index_elapsed_sec": 6018.177,
+      "index_llm_calls": 3855,
+      "index_total_tokens": 3685611,
+      "embedding_setup_sec": 179.051,
+      "query_wall_elapsed_sec": 922.2424,
+      "query_latency_avg_sec": 64.1391,
+      "query_latency_p95_sec": 75.7584,
+      "avg_context_est_tokens": 2960.1,
+      "query_llm_calls": 84,
+      "query_total_tokens": 253061
+    }
+  },
+  "incremental_summary": [
+    {
+      "round": "v1 (+VPO_01)",
+      "chunks_added": 63,
+      "chunks_total": 63,
+      "Vo": 362,
+      "Vd": 543,
+      "Ed": 579,
+      "new_domains_fused": 543,
+      "resummarized": 0,
+      "unchanged_skipped": 0,
+      "reuse_rate_pct": null,
+      "elapsed_sec": 1417.113,
+      "llm_calls": 968
+    },
+    {
+      "round": "v2 (+VPO_02)",
+      "chunks_added": 218,
+      "chunks_total": 281,
+      "Vo": 1454,
+      "Vd": 1942,
+      "Ed": 2085,
+      "new_domains_fused": 1399,
+      "resummarized": 89,
+      "unchanged_skipped": 454,
+      "reuse_rate_pct": 83.61,
+      "elapsed_sec": 4601.064,
+      "llm_calls": 2887
+    },
+    {
+      "round": "v3 (+VPO_03)",
+      "chunks_added": 465,
+      "chunks_total": 746,
+      "Vo": 3575,
+      "Vd": 4675,
+      "Ed": 5066,
+      "new_domains_fused": 2733,
+      "resummarized": 268,
+      "unchanged_skipped": 1674,
+      "reuse_rate_pct": 86.2,
+      "elapsed_sec": 9525.009,
+      "llm_calls": 5855
+    }
+  ],
+  "incremental_reuse_rates": {
+    "v2_reuse_rate": 0.8361,
+    "v2_unchanged_skipped": 454,
+    "v1_prev_vd": 543,
+    "v3_reuse_rate": 0.862,
+    "v3_unchanged_skipped": 1674,
+    "v2_prev_vd": 1942
+  }
+}

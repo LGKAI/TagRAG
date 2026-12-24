@@ -233,13 +233,17 @@ def main() -> None:
 
     lr_m = methods.get("lightrag", {})
     if lr_m.get("index_session_tokens_partial") is not None:
+        n_chunks_lr = (lightrag_stats or {}).get("num_chunks_indexed", "all")
+        prior_calls = ((lightrag_stats or {}).get("index_llm_stats") or {}).get("prior_total_calls")
+        prior_sec = ((lightrag_stats or {}).get("index_llm_stats") or {}).get("prior_elapsed_sec")
         md_lines.extend([
             "",
             (
                 f"> *Note (`lightrag`):* Index time (`{fmt_num(lr_m.get('index_elapsed_sec'), 1)}s`) and LLM calls "
-                f"(`{fmt_num(lr_m.get('index_llm_calls'), 0)}`) are cumulative across the initial 429-chunk session (v3) "
-                f"and the 114-chunk resume session (v4). Exact index token count (`{fmt_num(lr_m.get('index_session_tokens_partial'), 0)}`) "
-                f"was logged only for the resumed v4 session (`{fmt_num(lr_m.get('index_session_calls_partial'), 0)}` calls), "
+                f"(`{fmt_num(lr_m.get('index_llm_calls'), 0)}`) are cumulative across resumed sessions indexing `{n_chunks_lr}` chunks "
+                f"(prior sessions: `{fmt_num(prior_calls, 0)}` calls / `{fmt_num(prior_sec, 1)}s`; final resumed session: "
+                f"`{fmt_num(lr_m.get('index_session_calls_partial'), 0)}` calls). Exact index token count "
+                f"(`{fmt_num(lr_m.get('index_session_tokens_partial'), 0)}`) was logged only for the final resumed session, "
                 f"so total index tokens are marked `N/A`."
             ),
         ])
