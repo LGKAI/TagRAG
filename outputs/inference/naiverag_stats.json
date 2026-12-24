@@ -1,0 +1,26 @@
+{
+  "method": "naiverag",
+  "model": "Qwen/Qwen3-4B",
+  "num_chunks_indexed": 746,
+  "num_questions": 84,
+  "top_k": 6,
+  "max_context_tokens": 3200,
+  "max_tokens": 768,
+  "index_elapsed_sec": 147.6378,
+  "retrieval_total_elapsed_sec": 149.003,
+  "query_elapsed_sec": 973.2281,
+  "embedding_device": "cuda:1",
+  "latency_sec": {
+    "avg": 67.5615,
+    "median": 63.1975,
+    "p95": 88.1804
+  },
+  "avg_context_est_tokens": 2573.1,
+  "llm_stats": {
+    "total_calls": 84,
+    "failed_calls": 0,
+    "prompt_tokens": 194846,
+    "completion_tokens": 64512,
+    "total_latency_sec": 5675.143794686998
+  }
+}
