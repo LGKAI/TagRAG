@@ -1,0 +1,101 @@
+{
+  "model": "Qwen/Qwen3-4B",
+  "top_k": 3,
+  "max_context_tokens": 3200,
+  "max_tokens": 768,
+  "num_questions": 84,
+  "embedding_elapsed_sec": 179.051,
+  "embedding_device": "cuda:1",
+  "variants": {
+    "tagrag_full": {
+      "method": "tagrag_full",
+      "num_questions": 84,
+      "wall_elapsed_sec": 934.6831,
+      "latency_sec": {
+        "avg": 64.5199,
+        "median": 61.5207,
+        "p95": 79.7603
+      },
+      "avg_context_est_tokens": 2938.6,
+      "llm_stats": {
+        "total_calls": 84,
+        "failed_calls": 0,
+        "prompt_tokens": 189465,
+        "completion_tokens": 64497,
+        "total_latency_sec": 5419.649928371001
+      }
+    },
+    "tagrag_wo_chain": {
+      "method": "tagrag_wo_chain",
+      "num_questions": 84,
+      "wall_elapsed_sec": 642.245,
+      "latency_sec": {
+        "avg": 44.5888,
+        "median": 43.8346,
+        "p95": 46.8053
+      },
+      "avg_context_est_tokens": 999.2,
+      "llm_stats": {
+        "total_calls": 84,
+        "failed_calls": 0,
+        "prompt_tokens": 75200,
+        "completion_tokens": 64512,
+        "total_latency_sec": 3745.44301843
+      }
+    },
+    "tagrag_wo_fusion": {
+      "method": "tagrag_wo_fusion",
+      "num_questions": 84,
+      "wall_elapsed_sec": 756.2796,
+      "latency_sec": {
+        "avg": 52.8785,
+        "median": 52.3891,
+        "p95": 62.1361
+      },
+      "avg_context_est_tokens": 1706.0,
+      "llm_stats": {
+        "total_calls": 84,
+        "failed_calls": 0,
+        "prompt_tokens": 122945,
+        "completion_tokens": 64512,
+        "total_latency_sec": 4441.779269621
+      }
+    },
+    "tagrag_v1": {
+      "method": "tagrag_v1",
+      "num_questions": 84,
+      "wall_elapsed_sec": 947.6522,
+      "latency_sec": {
+        "avg": 65.638,
+        "median": 63.7765,
+        "p95": 75.2734
+      },
+      "avg_context_est_tokens": 3036.1,
+      "llm_stats": {
+        "total_calls": 84,
+        "failed_calls": 0,
+        "prompt_tokens": 196689,
+        "completion_tokens": 64512,
+        "total_latency_sec": 5513.57017647
+      }
+    },
+    "tagrag_v2": {
+      "method": "tagrag_v2",
+      "num_questions": 84,
+      "wall_elapsed_sec": 922.2424,
+      "latency_sec": {
+        "avg": 64.1391,
+        "median": 62.2944,
+        "p95": 75.7584
+      },
+      "avg_context_est_tokens": 2960.1,
+      "llm_stats": {
+        "total_calls": 84,
+        "failed_calls": 0,
+        "prompt_tokens": 188549,
+        "completion_tokens": 64512,
+        "total_latency_sec": 5387.669812811993
+      }
+    }
+  }
+}
