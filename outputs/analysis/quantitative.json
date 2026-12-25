@@ -1,0 +1,5652 @@
+{
+  "pairs": {
+    "tagrag_full_vs_zeroshot": {
+      "all": {
+        "qwen14b": {
+          "n": 84,
+          "wins": 40,
+          "ties": 27,
+          "losses": 17,
+          "score": 63.69
+        },
+        "aya8b": {
+          "n": 84,
+          "wins": 16,
+          "ties": 63,
+          "losses": 5,
+          "score": 56.55
+        },
+        "pooled": {
+          "n": 168,
+          "wins": 56,
+          "ties": 90,
+          "losses": 22,
+          "score": 60.12
+        }
+      },
+      "group_A": {
+        "qwen14b": {
+          "n": 60,
+          "wins": 30,
+          "ties": 18,
+          "losses": 12,
+          "score": 65.0
+        },
+        "aya8b": {
+          "n": 60,
+          "wins": 11,
+          "ties": 45,
+          "losses": 4,
+          "score": 55.83
+        },
+        "pooled": {
+          "n": 120,
+          "wins": 41,
+          "ties": 63,
+          "losses": 16,
+          "score": 60.42
+        }
+      },
+      "scope_VPO_02": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 13,
+          "ties": 6,
+          "losses": 2,
+          "score": 76.19
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 6,
+          "ties": 14,
+          "losses": 1,
+          "score": 61.9
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 19,
+          "ties": 20,
+          "losses": 3,
+          "score": 69.05
+        }
+      },
+      "latest_VPO_02": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 13,
+          "ties": 6,
+          "losses": 2,
+          "score": 76.19
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 6,
+          "ties": 14,
+          "losses": 1,
+          "score": 61.9
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 19,
+          "ties": 20,
+          "losses": 3,
+          "score": 69.05
+        }
+      },
+      "scope_VPO_03": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 11,
+          "ties": 7,
+          "losses": 3,
+          "score": 69.05
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 5,
+          "ties": 15,
+          "losses": 1,
+          "score": 59.52
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 16,
+          "ties": 22,
+          "losses": 4,
+          "score": 64.29
+        }
+      },
+      "latest_VPO_03": {
+        "qwen14b": {
+          "n": 45,
+          "wins": 21,
+          "ties": 13,
+          "losses": 11,
+          "score": 61.11
+        },
+        "aya8b": {
+          "n": 45,
+          "wins": 7,
+          "ties": 35,
+          "losses": 3,
+          "score": 54.44
+        },
+        "pooled": {
+          "n": 90,
+          "wins": 28,
+          "ties": 48,
+          "losses": 14,
+          "score": 57.78
+        }
+      },
+      "scope_CROSS": {
+        "qwen14b": {
+          "n": 24,
+          "wins": 10,
+          "ties": 6,
+          "losses": 8,
+          "score": 54.17
+        },
+        "aya8b": {
+          "n": 24,
+          "wins": 2,
+          "ties": 20,
+          "losses": 2,
+          "score": 50.0
+        },
+        "pooled": {
+          "n": 48,
+          "wins": 12,
+          "ties": 26,
+          "losses": 10,
+          "score": 52.08
+        }
+      },
+      "scope_VPO_01": {
+        "qwen14b": {
+          "n": 18,
+          "wins": 6,
+          "ties": 8,
+          "losses": 4,
+          "score": 55.56
+        },
+        "aya8b": {
+          "n": 18,
+          "wins": 3,
+          "ties": 14,
+          "losses": 1,
+          "score": 55.56
+        },
+        "pooled": {
+          "n": 36,
+          "wins": 9,
+          "ties": 22,
+          "losses": 5,
+          "score": 55.56
+        }
+      },
+      "latest_VPO_01": {
+        "qwen14b": {
+          "n": 18,
+          "wins": 6,
+          "ties": 8,
+          "losses": 4,
+          "score": 55.56
+        },
+        "aya8b": {
+          "n": 18,
+          "wins": 3,
+          "ties": 14,
+          "losses": 1,
+          "score": 55.56
+        },
+        "pooled": {
+          "n": 36,
+          "wins": 9,
+          "ties": 22,
+          "losses": 5,
+          "score": 55.56
+        }
+      },
+      "group_B": {
+        "qwen14b": {
+          "n": 24,
+          "wins": 10,
+          "ties": 9,
+          "losses": 5,
+          "score": 60.42
+        },
+        "aya8b": {
+          "n": 24,
+          "wins": 5,
+          "ties": 18,
+          "losses": 1,
+          "score": 58.33
+        },
+        "pooled": {
+          "n": 48,
+          "wins": 15,
+          "ties": 27,
+          "losses": 6,
+          "score": 59.38
+        }
+      }
+    },
+    "tagrag_full_vs_naiverag": {
+      "all": {
+        "qwen14b": {
+          "n": 84,
+          "wins": 47,
+          "ties": 22,
+          "losses": 15,
+          "score": 69.05
+        },
+        "aya8b": {
+          "n": 84,
+          "wins": 12,
+          "ties": 68,
+          "losses": 4,
+          "score": 54.76
+        },
+        "pooled": {
+          "n": 168,
+          "wins": 59,
+          "ties": 90,
+          "losses": 19,
+          "score": 61.9
+        }
+      },
+      "group_A": {
+        "qwen14b": {
+          "n": 60,
+          "wins": 34,
+          "ties": 18,
+          "losses": 8,
+          "score": 71.67
+        },
+        "aya8b": {
+          "n": 60,
+          "wins": 7,
+          "ties": 50,
+          "losses": 3,
+          "score": 53.33
+        },
+        "pooled": {
+          "n": 120,
+          "wins": 41,
+          "ties": 68,
+          "losses": 11,
+          "score": 62.5
+        }
+      },
+      "scope_VPO_02": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 13,
+          "ties": 3,
+          "losses": 5,
+          "score": 69.05
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 3,
+          "ties": 17,
+          "losses": 1,
+          "score": 54.76
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 16,
+          "ties": 20,
+          "losses": 6,
+          "score": 61.9
+        }
+      },
+      "latest_VPO_02": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 13,
+          "ties": 3,
+          "losses": 5,
+          "score": 69.05
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 3,
+          "ties": 17,
+          "losses": 1,
+          "score": 54.76
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 16,
+          "ties": 20,
+          "losses": 6,
+          "score": 61.9
+        }
+      },
+      "scope_VPO_03": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 13,
+          "ties": 4,
+          "losses": 4,
+          "score": 71.43
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 5,
+          "ties": 15,
+          "losses": 1,
+          "score": 59.52
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 18,
+          "ties": 19,
+          "losses": 5,
+          "score": 65.48
+        }
+      },
+      "latest_VPO_03": {
+        "qwen14b": {
+          "n": 45,
+          "wins": 24,
+          "ties": 13,
+          "losses": 8,
+          "score": 67.78
+        },
+        "aya8b": {
+          "n": 45,
+          "wins": 6,
+          "ties": 36,
+          "losses": 3,
+          "score": 53.33
+        },
+        "pooled": {
+          "n": 90,
+          "wins": 30,
+          "ties": 49,
+          "losses": 11,
+          "score": 60.56
+        }
+      },
+      "scope_CROSS": {
+        "qwen14b": {
+          "n": 24,
+          "wins": 11,
+          "ties": 9,
+          "losses": 4,
+          "score": 64.58
+        },
+        "aya8b": {
+          "n": 24,
+          "wins": 1,
+          "ties": 21,
+          "losses": 2,
+          "score": 47.92
+        },
+        "pooled": {
+          "n": 48,
+          "wins": 12,
+          "ties": 30,
+          "losses": 6,
+          "score": 56.25
+        }
+      },
+      "scope_VPO_01": {
+        "qwen14b": {
+          "n": 18,
+          "wins": 10,
+          "ties": 6,
+          "losses": 2,
+          "score": 72.22
+        },
+        "aya8b": {
+          "n": 18,
+          "wins": 3,
+          "ties": 15,
+          "losses": 0,
+          "score": 58.33
+        },
+        "pooled": {
+          "n": 36,
+          "wins": 13,
+          "ties": 21,
+          "losses": 2,
+          "score": 65.28
+        }
+      },
+      "latest_VPO_01": {
+        "qwen14b": {
+          "n": 18,
+          "wins": 10,
+          "ties": 6,
+          "losses": 2,
+          "score": 72.22
+        },
+        "aya8b": {
+          "n": 18,
+          "wins": 3,
+          "ties": 15,
+          "losses": 0,
+          "score": 58.33
+        },
+        "pooled": {
+          "n": 36,
+          "wins": 13,
+          "ties": 21,
+          "losses": 2,
+          "score": 65.28
+        }
+      },
+      "group_B": {
+        "qwen14b": {
+          "n": 24,
+          "wins": 13,
+          "ties": 4,
+          "losses": 7,
+          "score": 62.5
+        },
+        "aya8b": {
+          "n": 24,
+          "wins": 5,
+          "ties": 18,
+          "losses": 1,
+          "score": 58.33
+        },
+        "pooled": {
+          "n": 48,
+          "wins": 18,
+          "ties": 22,
+          "losses": 8,
+          "score": 60.42
+        }
+      }
+    },
+    "tagrag_full_vs_wo_chain": {
+      "all": {
+        "qwen14b": {
+          "n": 84,
+          "wins": 31,
+          "ties": 30,
+          "losses": 23,
+          "score": 54.76
+        },
+        "aya8b": {
+          "n": 84,
+          "wins": 4,
+          "ties": 75,
+          "losses": 5,
+          "score": 49.4
+        },
+        "pooled": {
+          "n": 168,
+          "wins": 35,
+          "ties": 105,
+          "losses": 28,
+          "score": 52.08
+        }
+      },
+      "group_A": {
+        "qwen14b": {
+          "n": 60,
+          "wins": 20,
+          "ties": 25,
+          "losses": 15,
+          "score": 54.17
+        },
+        "aya8b": {
+          "n": 60,
+          "wins": 3,
+          "ties": 53,
+          "losses": 4,
+          "score": 49.17
+        },
+        "pooled": {
+          "n": 120,
+          "wins": 23,
+          "ties": 78,
+          "losses": 19,
+          "score": 51.67
+        }
+      },
+      "scope_VPO_02": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 9,
+          "ties": 9,
+          "losses": 3,
+          "score": 64.29
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 1,
+          "ties": 19,
+          "losses": 1,
+          "score": 50.0
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 10,
+          "ties": 28,
+          "losses": 4,
+          "score": 57.14
+        }
+      },
+      "latest_VPO_02": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 9,
+          "ties": 9,
+          "losses": 3,
+          "score": 64.29
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 1,
+          "ties": 19,
+          "losses": 1,
+          "score": 50.0
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 10,
+          "ties": 28,
+          "losses": 4,
+          "score": 57.14
+        }
+      },
+      "scope_VPO_03": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 6,
+          "ties": 8,
+          "losses": 7,
+          "score": 47.62
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 0,
+          "ties": 20,
+          "losses": 1,
+          "score": 47.62
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 6,
+          "ties": 28,
+          "losses": 8,
+          "score": 47.62
+        }
+      },
+      "latest_VPO_03": {
+        "qwen14b": {
+          "n": 45,
+          "wins": 14,
+          "ties": 16,
+          "losses": 15,
+          "score": 48.89
+        },
+        "aya8b": {
+          "n": 45,
+          "wins": 0,
+          "ties": 42,
+          "losses": 3,
+          "score": 46.67
+        },
+        "pooled": {
+          "n": 90,
+          "wins": 14,
+          "ties": 58,
+          "losses": 18,
+          "score": 47.78
+        }
+      },
+      "scope_CROSS": {
+        "qwen14b": {
+          "n": 24,
+          "wins": 8,
+          "ties": 8,
+          "losses": 8,
+          "score": 50.0
+        },
+        "aya8b": {
+          "n": 24,
+          "wins": 0,
+          "ties": 22,
+          "losses": 2,
+          "score": 45.83
+        },
+        "pooled": {
+          "n": 48,
+          "wins": 8,
+          "ties": 30,
+          "losses": 10,
+          "score": 47.92
+        }
+      },
+      "scope_VPO_01": {
+        "qwen14b": {
+          "n": 18,
+          "wins": 8,
+          "ties": 5,
+          "losses": 5,
+          "score": 58.33
+        },
+        "aya8b": {
+          "n": 18,
+          "wins": 3,
+          "ties": 14,
+          "losses": 1,
+          "score": 55.56
+        },
+        "pooled": {
+          "n": 36,
+          "wins": 11,
+          "ties": 19,
+          "losses": 6,
+          "score": 56.94
+        }
+      },
+      "latest_VPO_01": {
+        "qwen14b": {
+          "n": 18,
+          "wins": 8,
+          "ties": 5,
+          "losses": 5,
+          "score": 58.33
+        },
+        "aya8b": {
+          "n": 18,
+          "wins": 3,
+          "ties": 14,
+          "losses": 1,
+          "score": 55.56
+        },
+        "pooled": {
+          "n": 36,
+          "wins": 11,
+          "ties": 19,
+          "losses": 6,
+          "score": 56.94
+        }
+      },
+      "group_B": {
+        "qwen14b": {
+          "n": 24,
+          "wins": 11,
+          "ties": 5,
+          "losses": 8,
+          "score": 56.25
+        },
+        "aya8b": {
+          "n": 24,
+          "wins": 1,
+          "ties": 22,
+          "losses": 1,
+          "score": 50.0
+        },
+        "pooled": {
+          "n": 48,
+          "wins": 12,
+          "ties": 27,
+          "losses": 9,
+          "score": 53.12
+        }
+      }
+    },
+    "tagrag_full_vs_wo_fusion": {
+      "all": {
+        "qwen14b": {
+          "n": 84,
+          "wins": 39,
+          "ties": 33,
+          "losses": 12,
+          "score": 66.07
+        },
+        "aya8b": {
+          "n": 84,
+          "wins": 15,
+          "ties": 67,
+          "losses": 2,
+          "score": 57.74
+        },
+        "pooled": {
+          "n": 168,
+          "wins": 54,
+          "ties": 100,
+          "losses": 14,
+          "score": 61.9
+        }
+      },
+      "group_A": {
+        "qwen14b": {
+          "n": 60,
+          "wins": 22,
+          "ties": 27,
+          "losses": 11,
+          "score": 59.17
+        },
+        "aya8b": {
+          "n": 60,
+          "wins": 5,
+          "ties": 53,
+          "losses": 2,
+          "score": 52.5
+        },
+        "pooled": {
+          "n": 120,
+          "wins": 27,
+          "ties": 80,
+          "losses": 13,
+          "score": 55.83
+        }
+      },
+      "scope_VPO_02": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 10,
+          "ties": 9,
+          "losses": 2,
+          "score": 69.05
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 4,
+          "ties": 16,
+          "losses": 1,
+          "score": 57.14
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 14,
+          "ties": 25,
+          "losses": 3,
+          "score": 63.1
+        }
+      },
+      "latest_VPO_02": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 10,
+          "ties": 9,
+          "losses": 2,
+          "score": 69.05
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 4,
+          "ties": 16,
+          "losses": 1,
+          "score": 57.14
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 14,
+          "ties": 25,
+          "losses": 3,
+          "score": 63.1
+        }
+      },
+      "scope_VPO_03": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 9,
+          "ties": 8,
+          "losses": 4,
+          "score": 61.9
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 2,
+          "ties": 19,
+          "losses": 0,
+          "score": 54.76
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 11,
+          "ties": 27,
+          "losses": 4,
+          "score": 58.33
+        }
+      },
+      "latest_VPO_03": {
+        "qwen14b": {
+          "n": 45,
+          "wins": 20,
+          "ties": 18,
+          "losses": 7,
+          "score": 64.44
+        },
+        "aya8b": {
+          "n": 45,
+          "wins": 4,
+          "ties": 41,
+          "losses": 0,
+          "score": 54.44
+        },
+        "pooled": {
+          "n": 90,
+          "wins": 24,
+          "ties": 59,
+          "losses": 7,
+          "score": 59.44
+        }
+      },
+      "scope_CROSS": {
+        "qwen14b": {
+          "n": 24,
+          "wins": 11,
+          "ties": 10,
+          "losses": 3,
+          "score": 66.67
+        },
+        "aya8b": {
+          "n": 24,
+          "wins": 2,
+          "ties": 22,
+          "losses": 0,
+          "score": 54.17
+        },
+        "pooled": {
+          "n": 48,
+          "wins": 13,
+          "ties": 32,
+          "losses": 3,
+          "score": 60.42
+        }
+      },
+      "scope_VPO_01": {
+        "qwen14b": {
+          "n": 18,
+          "wins": 9,
+          "ties": 6,
+          "losses": 3,
+          "score": 66.67
+        },
+        "aya8b": {
+          "n": 18,
+          "wins": 7,
+          "ties": 10,
+          "losses": 1,
+          "score": 66.67
+        },
+        "pooled": {
+          "n": 36,
+          "wins": 16,
+          "ties": 16,
+          "losses": 4,
+          "score": 66.67
+        }
+      },
+      "latest_VPO_01": {
+        "qwen14b": {
+          "n": 18,
+          "wins": 9,
+          "ties": 6,
+          "losses": 3,
+          "score": 66.67
+        },
+        "aya8b": {
+          "n": 18,
+          "wins": 7,
+          "ties": 10,
+          "losses": 1,
+          "score": 66.67
+        },
+        "pooled": {
+          "n": 36,
+          "wins": 16,
+          "ties": 16,
+          "losses": 4,
+          "score": 66.67
+        }
+      },
+      "group_B": {
+        "qwen14b": {
+          "n": 24,
+          "wins": 17,
+          "ties": 6,
+          "losses": 1,
+          "score": 83.33
+        },
+        "aya8b": {
+          "n": 24,
+          "wins": 10,
+          "ties": 14,
+          "losses": 0,
+          "score": 70.83
+        },
+        "pooled": {
+          "n": 48,
+          "wins": 27,
+          "ties": 20,
+          "losses": 1,
+          "score": 77.08
+        }
+      }
+    },
+    "tagrag_v2_vs_v1": {
+      "all": {
+        "qwen14b": {
+          "n": 84,
+          "wins": 30,
+          "ties": 39,
+          "losses": 15,
+          "score": 58.93
+        },
+        "aya8b": {
+          "n": 84,
+          "wins": 6,
+          "ties": 72,
+          "losses": 6,
+          "score": 50.0
+        },
+        "pooled": {
+          "n": 168,
+          "wins": 36,
+          "ties": 111,
+          "losses": 21,
+          "score": 54.46
+        }
+      },
+      "group_A": {
+        "qwen14b": {
+          "n": 60,
+          "wins": 18,
+          "ties": 30,
+          "losses": 12,
+          "score": 55.0
+        },
+        "aya8b": {
+          "n": 60,
+          "wins": 3,
+          "ties": 52,
+          "losses": 5,
+          "score": 48.33
+        },
+        "pooled": {
+          "n": 120,
+          "wins": 21,
+          "ties": 82,
+          "losses": 17,
+          "score": 51.67
+        }
+      },
+      "scope_VPO_02": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 5,
+          "ties": 12,
+          "losses": 4,
+          "score": 52.38
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 2,
+          "ties": 16,
+          "losses": 3,
+          "score": 47.62
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 7,
+          "ties": 28,
+          "losses": 7,
+          "score": 50.0
+        }
+      },
+      "latest_VPO_02": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 5,
+          "ties": 12,
+          "losses": 4,
+          "score": 52.38
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 2,
+          "ties": 16,
+          "losses": 3,
+          "score": 47.62
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 7,
+          "ties": 28,
+          "losses": 7,
+          "score": 50.0
+        }
+      },
+      "scope_VPO_03": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 13,
+          "ties": 5,
+          "losses": 3,
+          "score": 73.81
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 3,
+          "ties": 16,
+          "losses": 2,
+          "score": 52.38
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 16,
+          "ties": 21,
+          "losses": 5,
+          "score": 63.1
+        }
+      },
+      "latest_VPO_03": {
+        "qwen14b": {
+          "n": 45,
+          "wins": 21,
+          "ties": 17,
+          "losses": 7,
+          "score": 65.56
+        },
+        "aya8b": {
+          "n": 45,
+          "wins": 4,
+          "ties": 38,
+          "losses": 3,
+          "score": 51.11
+        },
+        "pooled": {
+          "n": 90,
+          "wins": 25,
+          "ties": 55,
+          "losses": 10,
+          "score": 58.33
+        }
+      },
+      "scope_CROSS": {
+        "qwen14b": {
+          "n": 24,
+          "wins": 8,
+          "ties": 12,
+          "losses": 4,
+          "score": 58.33
+        },
+        "aya8b": {
+          "n": 24,
+          "wins": 1,
+          "ties": 22,
+          "losses": 1,
+          "score": 50.0
+        },
+        "pooled": {
+          "n": 48,
+          "wins": 9,
+          "ties": 34,
+          "losses": 5,
+          "score": 54.17
+        }
+      },
+      "scope_VPO_01": {
+        "qwen14b": {
+          "n": 18,
+          "wins": 4,
+          "ties": 10,
+          "losses": 4,
+          "score": 50.0
+        },
+        "aya8b": {
+          "n": 18,
+          "wins": 0,
+          "ties": 18,
+          "losses": 0,
+          "score": 50.0
+        },
+        "pooled": {
+          "n": 36,
+          "wins": 4,
+          "ties": 28,
+          "losses": 4,
+          "score": 50.0
+        }
+      },
+      "latest_VPO_01": {
+        "qwen14b": {
+          "n": 18,
+          "wins": 4,
+          "ties": 10,
+          "losses": 4,
+          "score": 50.0
+        },
+        "aya8b": {
+          "n": 18,
+          "wins": 0,
+          "ties": 18,
+          "losses": 0,
+          "score": 50.0
+        },
+        "pooled": {
+          "n": 36,
+          "wins": 4,
+          "ties": 28,
+          "losses": 4,
+          "score": 50.0
+        }
+      },
+      "group_B": {
+        "qwen14b": {
+          "n": 24,
+          "wins": 12,
+          "ties": 9,
+          "losses": 3,
+          "score": 68.75
+        },
+        "aya8b": {
+          "n": 24,
+          "wins": 3,
+          "ties": 20,
+          "losses": 1,
+          "score": 54.17
+        },
+        "pooled": {
+          "n": 48,
+          "wins": 15,
+          "ties": 29,
+          "losses": 4,
+          "score": 61.46
+        }
+      }
+    },
+    "tagrag_full_vs_v2": {
+      "all": {
+        "qwen14b": {
+          "n": 84,
+          "wins": 21,
+          "ties": 34,
+          "losses": 29,
+          "score": 45.24
+        },
+        "aya8b": {
+          "n": 84,
+          "wins": 7,
+          "ties": 69,
+          "losses": 8,
+          "score": 49.4
+        },
+        "pooled": {
+          "n": 168,
+          "wins": 28,
+          "ties": 103,
+          "losses": 37,
+          "score": 47.32
+        }
+      },
+      "group_A": {
+        "qwen14b": {
+          "n": 60,
+          "wins": 14,
+          "ties": 28,
+          "losses": 18,
+          "score": 46.67
+        },
+        "aya8b": {
+          "n": 60,
+          "wins": 3,
+          "ties": 52,
+          "losses": 5,
+          "score": 48.33
+        },
+        "pooled": {
+          "n": 120,
+          "wins": 17,
+          "ties": 80,
+          "losses": 23,
+          "score": 47.5
+        }
+      },
+      "scope_VPO_02": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 7,
+          "ties": 8,
+          "losses": 6,
+          "score": 52.38
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 2,
+          "ties": 18,
+          "losses": 1,
+          "score": 52.38
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 9,
+          "ties": 26,
+          "losses": 7,
+          "score": 52.38
+        }
+      },
+      "latest_VPO_02": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 7,
+          "ties": 8,
+          "losses": 6,
+          "score": 52.38
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 2,
+          "ties": 18,
+          "losses": 1,
+          "score": 52.38
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 9,
+          "ties": 26,
+          "losses": 7,
+          "score": 52.38
+        }
+      },
+      "scope_VPO_03": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 6,
+          "ties": 10,
+          "losses": 5,
+          "score": 52.38
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 2,
+          "ties": 15,
+          "losses": 4,
+          "score": 45.24
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 8,
+          "ties": 25,
+          "losses": 9,
+          "score": 48.81
+        }
+      },
+      "latest_VPO_03": {
+        "qwen14b": {
+          "n": 45,
+          "wins": 12,
+          "ties": 16,
+          "losses": 17,
+          "score": 44.44
+        },
+        "aya8b": {
+          "n": 45,
+          "wins": 4,
+          "ties": 34,
+          "losses": 7,
+          "score": 46.67
+        },
+        "pooled": {
+          "n": 90,
+          "wins": 16,
+          "ties": 50,
+          "losses": 24,
+          "score": 45.56
+        }
+      },
+      "scope_CROSS": {
+        "qwen14b": {
+          "n": 24,
+          "wins": 6,
+          "ties": 6,
+          "losses": 12,
+          "score": 37.5
+        },
+        "aya8b": {
+          "n": 24,
+          "wins": 2,
+          "ties": 19,
+          "losses": 3,
+          "score": 47.92
+        },
+        "pooled": {
+          "n": 48,
+          "wins": 8,
+          "ties": 25,
+          "losses": 15,
+          "score": 42.71
+        }
+      },
+      "scope_VPO_01": {
+        "qwen14b": {
+          "n": 18,
+          "wins": 2,
+          "ties": 10,
+          "losses": 6,
+          "score": 38.89
+        },
+        "aya8b": {
+          "n": 18,
+          "wins": 1,
+          "ties": 17,
+          "losses": 0,
+          "score": 52.78
+        },
+        "pooled": {
+          "n": 36,
+          "wins": 3,
+          "ties": 27,
+          "losses": 6,
+          "score": 45.83
+        }
+      },
+      "latest_VPO_01": {
+        "qwen14b": {
+          "n": 18,
+          "wins": 2,
+          "ties": 10,
+          "losses": 6,
+          "score": 38.89
+        },
+        "aya8b": {
+          "n": 18,
+          "wins": 1,
+          "ties": 17,
+          "losses": 0,
+          "score": 52.78
+        },
+        "pooled": {
+          "n": 36,
+          "wins": 3,
+          "ties": 27,
+          "losses": 6,
+          "score": 45.83
+        }
+      },
+      "group_B": {
+        "qwen14b": {
+          "n": 24,
+          "wins": 7,
+          "ties": 6,
+          "losses": 11,
+          "score": 41.67
+        },
+        "aya8b": {
+          "n": 24,
+          "wins": 4,
+          "ties": 17,
+          "losses": 3,
+          "score": 52.08
+        },
+        "pooled": {
+          "n": 48,
+          "wins": 11,
+          "ties": 23,
+          "losses": 14,
+          "score": 46.88
+        }
+      }
+    },
+    "tagrag_full_vs_lightrag": {
+      "all": {
+        "qwen14b": {
+          "n": 84,
+          "wins": 51,
+          "ties": 18,
+          "losses": 15,
+          "score": 71.43
+        },
+        "aya8b": {
+          "n": 84,
+          "wins": 9,
+          "ties": 69,
+          "losses": 6,
+          "score": 51.79
+        },
+        "pooled": {
+          "n": 168,
+          "wins": 60,
+          "ties": 87,
+          "losses": 21,
+          "score": 61.61
+        }
+      },
+      "group_A": {
+        "qwen14b": {
+          "n": 60,
+          "wins": 33,
+          "ties": 15,
+          "losses": 12,
+          "score": 67.5
+        },
+        "aya8b": {
+          "n": 60,
+          "wins": 7,
+          "ties": 48,
+          "losses": 5,
+          "score": 51.67
+        },
+        "pooled": {
+          "n": 120,
+          "wins": 40,
+          "ties": 63,
+          "losses": 17,
+          "score": 59.58
+        }
+      },
+      "scope_VPO_02": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 14,
+          "ties": 5,
+          "losses": 2,
+          "score": 78.57
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 3,
+          "ties": 17,
+          "losses": 1,
+          "score": 54.76
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 17,
+          "ties": 22,
+          "losses": 3,
+          "score": 66.67
+        }
+      },
+      "latest_VPO_02": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 14,
+          "ties": 5,
+          "losses": 2,
+          "score": 78.57
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 3,
+          "ties": 17,
+          "losses": 1,
+          "score": 54.76
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 17,
+          "ties": 22,
+          "losses": 3,
+          "score": 66.67
+        }
+      },
+      "scope_VPO_03": {
+        "qwen14b": {
+          "n": 21,
+          "wins": 15,
+          "ties": 4,
+          "losses": 2,
+          "score": 80.95
+        },
+        "aya8b": {
+          "n": 21,
+          "wins": 2,
+          "ties": 17,
+          "losses": 2,
+          "score": 50.0
+        },
+        "pooled": {
+          "n": 42,
+          "wins": 17,
+          "ties": 21,
+          "losses": 4,
+          "score": 65.48
+        }
+      },
+      "latest_VPO_03": {
+        "qwen14b": {
+          "n": 45,
+          "wins": 27,
+          "ties": 11,
+          "losses": 7,
+          "score": 72.22
+        },
+        "aya8b": {
+          "n": 45,
+          "wins": 3,
+          "ties": 37,
+          "losses": 5,
+          "score": 47.78
+        },
+        "pooled": {
+          "n": 90,
+          "wins": 30,
+          "ties": 48,
+          "losses": 12,
+          "score": 60.0
+        }
+      },
+      "scope_CROSS": {
+        "qwen14b": {
+          "n": 24,
+          "wins": 12,
+          "ties": 7,
+          "losses": 5,
+          "score": 64.58
+        },
+        "aya8b": {
+          "n": 24,
+          "wins": 1,
+          "ties": 20,
+          "losses": 3,
+          "score": 45.83
+        },
+        "pooled": {
+          "n": 48,
+          "wins": 13,
+          "ties": 27,
+          "losses": 8,
+          "score": 55.21
+        }
+      },
+      "scope_VPO_01": {
+        "qwen14b": {
+          "n": 18,
+          "wins": 10,
+          "ties": 2,
+          "losses": 6,
+          "score": 61.11
+        },
+        "aya8b": {
+          "n": 18,
+          "wins": 3,
+          "ties": 15,
+          "losses": 0,
+          "score": 58.33
+        },
+        "pooled": {
+          "n": 36,
+          "wins": 13,
+          "ties": 17,
+          "losses": 6,
+          "score": 59.72
+        }
+      },
+      "latest_VPO_01": {
+        "qwen14b": {
+          "n": 18,
+          "wins": 10,
+          "ties": 2,
+          "losses": 6,
+          "score": 61.11
+        },
+        "aya8b": {
+          "n": 18,
+          "wins": 3,
+          "ties": 15,
+          "losses": 0,
+          "score": 58.33
+        },
+        "pooled": {
+          "n": 36,
+          "wins": 13,
+          "ties": 17,
+          "losses": 6,
+          "score": 59.72
+        }
+      },
+      "group_B": {
+        "qwen14b": {
+          "n": 24,
+          "wins": 18,
+          "ties": 3,
+          "losses": 3,
+          "score": 81.25
+        },
+        "aya8b": {
+          "n": 24,
+          "wins": 2,
+          "ties": 21,
+          "losses": 1,
+          "score": 52.08
+        },
+        "pooled": {
+          "n": 48,
+          "wins": 20,
+          "ties": 24,
+          "losses": 4,
+          "score": 66.67
+        }
+      }
+    }
+  },
+  "disagreements": [
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_001",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_002",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_005",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_009",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_010",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_011",
+      "qwen14b": "zeroshot",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_012",
+      "qwen14b": "zeroshot",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_013",
+      "qwen14b": "zeroshot",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_014",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_015",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_017",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_020",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_021",
+      "qwen14b": "zeroshot",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_024",
+      "qwen14b": "zeroshot",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_025",
+      "qwen14b": "zeroshot",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_028",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_030",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_032",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_033",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_034",
+      "qwen14b": "Tie",
+      "aya8b": "zeroshot"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_035",
+      "qwen14b": "zeroshot",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_037",
+      "qwen14b": "zeroshot",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_042",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_043",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_044",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_045",
+      "qwen14b": "zeroshot",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_048",
+      "qwen14b": "zeroshot",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_049",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_full"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_050",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_052",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_055",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_056",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_full"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_057",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_058",
+      "qwen14b": "tagrag_full",
+      "aya8b": "zeroshot"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_062",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_064",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_065",
+      "qwen14b": "zeroshot",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_067",
+      "qwen14b": "zeroshot",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_068",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_075",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_076",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_full"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_078",
+      "qwen14b": "Tie",
+      "aya8b": "zeroshot"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_079",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_080",
+      "qwen14b": "zeroshot",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_081",
+      "qwen14b": "zeroshot",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_082",
+      "qwen14b": "zeroshot",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_zeroshot",
+      "qid": "q_083",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_002",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_003",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_004",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_005",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_007",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_008",
+      "qwen14b": "naiverag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_009",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_010",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_013",
+      "qwen14b": "naiverag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_015",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_018",
+      "qwen14b": "naiverag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_021",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_024",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_026",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_027",
+      "qwen14b": "naiverag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_028",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_029",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_030",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_032",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_033",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_038",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_040",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_041",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_042",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_044",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_046",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_047",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_048",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_049",
+      "qwen14b": "naiverag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_050",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_052",
+      "qwen14b": "naiverag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_053",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_054",
+      "qwen14b": "Tie",
+      "aya8b": "naiverag"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_055",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_058",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_059",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_full"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_062",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_063",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_065",
+      "qwen14b": "naiverag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_067",
+      "qwen14b": "naiverag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_068",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_069",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_070",
+      "qwen14b": "naiverag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_071",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_073",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_075",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_077",
+      "qwen14b": "naiverag",
+      "aya8b": "tagrag_full"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_079",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_080",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_083",
+      "qwen14b": "naiverag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_naiverag",
+      "qid": "q_084",
+      "qwen14b": "naiverag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_002",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_003",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_004",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_007",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_008",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_009",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_wo_chain"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_011",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_018",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_wo_chain"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_019",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_020",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_021",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_023",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_024",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_025",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_028",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_030",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_032",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_033",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_035",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_036",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_037",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_039",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_040",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_042",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_044",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_045",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_047",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_049",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_053",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_055",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_057",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_058",
+      "qwen14b": "tagrag_full",
+      "aya8b": "tagrag_wo_chain"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_060",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_063",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_064",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_066",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_067",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_068",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_069",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_070",
+      "qwen14b": "tagrag_full",
+      "aya8b": "tagrag_wo_chain"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_071",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_073",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_074",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_075",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_076",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_077",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_079",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_080",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_081",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_082",
+      "qwen14b": "tagrag_wo_chain",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_chain",
+      "qid": "q_084",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_001",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_002",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_004",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_007",
+      "qwen14b": "tagrag_wo_fusion",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_011",
+      "qwen14b": "tagrag_wo_fusion",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_013",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_015",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_018",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_020",
+      "qwen14b": "tagrag_wo_fusion",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_021",
+      "qwen14b": "tagrag_wo_fusion",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_024",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_025",
+      "qwen14b": "tagrag_wo_fusion",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_026",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_028",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_032",
+      "qwen14b": "tagrag_wo_fusion",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_033",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_036",
+      "qwen14b": "tagrag_wo_fusion",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_037",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_full"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_039",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_040",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_042",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_043",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_044",
+      "qwen14b": "tagrag_wo_fusion",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_045",
+      "qwen14b": "tagrag_wo_fusion",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_046",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_wo_fusion"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_047",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_049",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_054",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_055",
+      "qwen14b": "tagrag_wo_fusion",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_057",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_061",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_full"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_062",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_068",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_075",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_076",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_077",
+      "qwen14b": "tagrag_wo_fusion",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_078",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_079",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_081",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_wo_fusion",
+      "qid": "q_082",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_001",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_002",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_003",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_004",
+      "qwen14b": "tagrag_v1",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_007",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_008",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_011",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_013",
+      "qwen14b": "tagrag_v1",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_014",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_017",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_018",
+      "qwen14b": "tagrag_v1",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_021",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_023",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "tagrag_v1"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_025",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_027",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_v2"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_029",
+      "qwen14b": "tagrag_v1",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_030",
+      "qwen14b": "tagrag_v1",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_031",
+      "qwen14b": "tagrag_v1",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_032",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_033",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_035",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_038",
+      "qwen14b": "tagrag_v1",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_039",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_v1"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_042",
+      "qwen14b": "tagrag_v1",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_043",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_044",
+      "qwen14b": "tagrag_v1",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_047",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_v2"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_048",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_v1"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_049",
+      "qwen14b": "tagrag_v1",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_054",
+      "qwen14b": "tagrag_v1",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_055",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_059",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_v1"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_060",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_061",
+      "qwen14b": "tagrag_v1",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_065",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_068",
+      "qwen14b": "tagrag_v1",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_070",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_v2"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_072",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_v1"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_073",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_074",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_075",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_077",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_079",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_080",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_081",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_082",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_083",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_v2_vs_v1",
+      "qid": "q_084",
+      "qwen14b": "tagrag_v1",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_002",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_007",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_009",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_011",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_012",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_013",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_015",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_017",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_018",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_021",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_027",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_028",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_030",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_032",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_033",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_034",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_035",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_036",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_037",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_038",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_044",
+      "qwen14b": "tagrag_full",
+      "aya8b": "tagrag_v2"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_045",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_047",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_049",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_051",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_052",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_053",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_v2"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_054",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_v2"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_056",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_full"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_057",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_060",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_063",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_064",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_065",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_067",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_068",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_069",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_071",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_074",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_076",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_v2"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_077",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_079",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_080",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_081",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_082",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_full"
+    },
+    {
+      "pair": "tagrag_full_vs_v2",
+      "qid": "q_083",
+      "qwen14b": "tagrag_v2",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_001",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_002",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_004",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_005",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_007",
+      "qwen14b": "lightrag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_008",
+      "qwen14b": "lightrag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_009",
+      "qwen14b": "Tie",
+      "aya8b": "lightrag"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_010",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_011",
+      "qwen14b": "tagrag_full",
+      "aya8b": "lightrag"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_012",
+      "qwen14b": "lightrag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_013",
+      "qwen14b": "lightrag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_014",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_015",
+      "qwen14b": "lightrag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_016",
+      "qwen14b": "lightrag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_017",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_018",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_020",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_022",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_024",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_025",
+      "qwen14b": "lightrag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_026",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_027",
+      "qwen14b": "lightrag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_028",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_029",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_032",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_036",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_039",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_040",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_041",
+      "qwen14b": "Tie",
+      "aya8b": "tagrag_full"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_046",
+      "qwen14b": "lightrag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_047",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_049",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_051",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_052",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_053",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_055",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_056",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_060",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_061",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_064",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_065",
+      "qwen14b": "lightrag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_066",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_067",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_069",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_070",
+      "qwen14b": "lightrag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_073",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_074",
+      "qwen14b": "lightrag",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_075",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_076",
+      "qwen14b": "tagrag_full",
+      "aya8b": "lightrag"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_077",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_078",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_079",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_080",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_081",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_082",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_083",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    },
+    {
+      "pair": "tagrag_full_vs_lightrag",
+      "qid": "q_084",
+      "qwen14b": "tagrag_full",
+      "aya8b": "Tie"
+    }
+  ],
+  "facts": [
+    {
+      "method": "naiverag",
+      "qid": "q_061",
+      "fact": 1,
+      "score": 0.7778,
+      "overlap": 0.7778,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_061",
+      "fact": 2,
+      "score": 0.6781,
+      "overlap": 0.6781,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_061",
+      "fact": 3,
+      "score": 0.3595,
+      "overlap": 0.3595,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_061",
+      "fact": 4,
+      "score": 0.5029,
+      "overlap": 0.5029,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_061",
+      "fact": 5,
+      "score": 0.48,
+      "overlap": 0.48,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_062",
+      "fact": 1,
+      "score": 0.7647,
+      "overlap": 0.7647,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_062",
+      "fact": 2,
+      "score": 0.9875,
+      "overlap": 0.9875,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_062",
+      "fact": 3,
+      "score": 0.4104,
+      "overlap": 0.4104,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_062",
+      "fact": 4,
+      "score": 0.6542,
+      "overlap": 0.6542,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_062",
+      "fact": 5,
+      "score": 0.835,
+      "overlap": 0.835,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_063",
+      "fact": 1,
+      "score": 0.6926,
+      "overlap": 0.6926,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_063",
+      "fact": 2,
+      "score": 0.7352,
+      "overlap": 0.7352,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_063",
+      "fact": 3,
+      "score": 0.2517,
+      "overlap": 0.3146,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_063",
+      "fact": 4,
+      "score": 0.5472,
+      "overlap": 0.5472,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_063",
+      "fact": 5,
+      "score": 0.4591,
+      "overlap": 0.4591,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_064",
+      "fact": 1,
+      "score": 0.2904,
+      "overlap": 0.2904,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_064",
+      "fact": 2,
+      "score": 0.3355,
+      "overlap": 0.3355,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_064",
+      "fact": 3,
+      "score": 0.3925,
+      "overlap": 0.3925,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_064",
+      "fact": 4,
+      "score": 0.4,
+      "overlap": 0.4,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_065",
+      "fact": 1,
+      "score": 0.3586,
+      "overlap": 0.4482,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_065",
+      "fact": 2,
+      "score": 0.4632,
+      "overlap": 0.5789,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_065",
+      "fact": 3,
+      "score": 0.52,
+      "overlap": 0.65,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_065",
+      "fact": 4,
+      "score": 0.7068,
+      "overlap": 0.7068,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_066",
+      "fact": 1,
+      "score": 0.6443,
+      "overlap": 0.5554,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_066",
+      "fact": 2,
+      "score": 0.428,
+      "overlap": 0.535,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_066",
+      "fact": 3,
+      "score": 0.8472,
+      "overlap": 0.8472,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_066",
+      "fact": 4,
+      "score": 0.55,
+      "overlap": 0.55,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_067",
+      "fact": 1,
+      "score": 0.5964,
+      "overlap": 0.5964,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_067",
+      "fact": 2,
+      "score": 0.478,
+      "overlap": 0.478,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_067",
+      "fact": 3,
+      "score": 0.8611,
+      "overlap": 0.8263,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_067",
+      "fact": 4,
+      "score": 0.4822,
+      "overlap": 0.6028,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_068",
+      "fact": 1,
+      "score": 0.8421,
+      "overlap": 0.8421,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_068",
+      "fact": 2,
+      "score": 0.7471,
+      "overlap": 0.7471,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_068",
+      "fact": 3,
+      "score": 1.0,
+      "overlap": 1.0,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_068",
+      "fact": 4,
+      "score": 0.5183,
+      "overlap": 0.6479,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_069",
+      "fact": 1,
+      "score": 0.592,
+      "overlap": 0.6567,
+      "num_ratio": 0.3333,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_069",
+      "fact": 2,
+      "score": 0.625,
+      "overlap": 0.625,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_069",
+      "fact": 3,
+      "score": 0.4937,
+      "overlap": 0.4937,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_069",
+      "fact": 4,
+      "score": 0.6397,
+      "overlap": 0.6397,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_070",
+      "fact": 1,
+      "score": 0.4863,
+      "overlap": 0.6079,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_070",
+      "fact": 2,
+      "score": 0.3695,
+      "overlap": 0.4619,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_070",
+      "fact": 3,
+      "score": 0.3695,
+      "overlap": 0.4619,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_070",
+      "fact": 4,
+      "score": 0.2938,
+      "overlap": 0.2938,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_071",
+      "fact": 1,
+      "score": 0.2443,
+      "overlap": 0.3054,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_071",
+      "fact": 2,
+      "score": 0.5165,
+      "overlap": 0.6457,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_071",
+      "fact": 3,
+      "score": 0.4107,
+      "overlap": 0.5133,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_071",
+      "fact": 4,
+      "score": 0.4071,
+      "overlap": 0.4071,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_072",
+      "fact": 1,
+      "score": 0.3674,
+      "overlap": 0.4593,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_072",
+      "fact": 2,
+      "score": 0.6209,
+      "overlap": 0.7761,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_072",
+      "fact": 3,
+      "score": 0.7895,
+      "overlap": 0.7895,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_072",
+      "fact": 4,
+      "score": 0.5095,
+      "overlap": 0.5095,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_073",
+      "fact": 1,
+      "score": 0.8467,
+      "overlap": 0.8083,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_073",
+      "fact": 2,
+      "score": 0.6567,
+      "overlap": 0.8208,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_073",
+      "fact": 3,
+      "score": 0.7945,
+      "overlap": 0.7431,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_073",
+      "fact": 4,
+      "score": 0.2977,
+      "overlap": 0.2977,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_074",
+      "fact": 1,
+      "score": 0.5127,
+      "overlap": 0.6409,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_074",
+      "fact": 2,
+      "score": 0.4112,
+      "overlap": 0.514,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_074",
+      "fact": 3,
+      "score": 0.6247,
+      "overlap": 0.7183,
+      "num_ratio": 0.25,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_074",
+      "fact": 4,
+      "score": 0.5705,
+      "overlap": 0.5705,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_075",
+      "fact": 1,
+      "score": 0.6092,
+      "overlap": 0.6365,
+      "num_ratio": 0.5,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_075",
+      "fact": 2,
+      "score": 0.73,
+      "overlap": 0.73,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_075",
+      "fact": 3,
+      "score": 0.6192,
+      "overlap": 0.6192,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_075",
+      "fact": 4,
+      "score": 0.32,
+      "overlap": 0.4,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_076",
+      "fact": 1,
+      "score": 0.4947,
+      "overlap": 0.6183,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_076",
+      "fact": 2,
+      "score": 0.53,
+      "overlap": 0.53,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_076",
+      "fact": 3,
+      "score": 0.7787,
+      "overlap": 0.7233,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_076",
+      "fact": 4,
+      "score": 0.24,
+      "overlap": 0.3,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_077",
+      "fact": 1,
+      "score": 0.2677,
+      "overlap": 0.3346,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_077",
+      "fact": 2,
+      "score": 0.2855,
+      "overlap": 0.3568,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_077",
+      "fact": 3,
+      "score": 0.47,
+      "overlap": 0.47,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_077",
+      "fact": 4,
+      "score": 0.2369,
+      "overlap": 0.2962,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_078",
+      "fact": 1,
+      "score": 0.3925,
+      "overlap": 0.3925,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_078",
+      "fact": 2,
+      "score": 0.2567,
+      "overlap": 0.3208,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_078",
+      "fact": 3,
+      "score": 0.4652,
+      "overlap": 0.4652,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_078",
+      "fact": 4,
+      "score": 0.6174,
+      "overlap": 0.5217,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_079",
+      "fact": 1,
+      "score": 0.7509,
+      "overlap": 0.8136,
+      "num_ratio": 0.5,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_079",
+      "fact": 2,
+      "score": 0.433,
+      "overlap": 0.4579,
+      "num_ratio": 0.3333,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_079",
+      "fact": 3,
+      "score": 0.4812,
+      "overlap": 0.4812,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_079",
+      "fact": 4,
+      "score": 0.4704,
+      "overlap": 0.588,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_080",
+      "fact": 1,
+      "score": 0.7027,
+      "overlap": 0.6283,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_080",
+      "fact": 2,
+      "score": 0.5695,
+      "overlap": 0.4619,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_080",
+      "fact": 3,
+      "score": 0.55,
+      "overlap": 0.55,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_080",
+      "fact": 4,
+      "score": 0.3979,
+      "overlap": 0.3979,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_081",
+      "fact": 1,
+      "score": 0.6313,
+      "overlap": 0.5391,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_081",
+      "fact": 2,
+      "score": 0.5914,
+      "overlap": 0.4893,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_081",
+      "fact": 3,
+      "score": 0.4673,
+      "overlap": 0.4591,
+      "num_ratio": 0.5,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_081",
+      "fact": 4,
+      "score": 0.6474,
+      "overlap": 0.5593,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_082",
+      "fact": 1,
+      "score": 0.35,
+      "overlap": 0.4375,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_082",
+      "fact": 2,
+      "score": 0.4673,
+      "overlap": 0.5841,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_082",
+      "fact": 3,
+      "score": 0.4076,
+      "overlap": 0.5095,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_082",
+      "fact": 4,
+      "score": 0.4976,
+      "overlap": 0.622,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_083",
+      "fact": 1,
+      "score": 0.7664,
+      "overlap": 0.708,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_083",
+      "fact": 2,
+      "score": 0.6706,
+      "overlap": 0.5882,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_083",
+      "fact": 3,
+      "score": 0.687,
+      "overlap": 0.6087,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_083",
+      "fact": 4,
+      "score": 0.6873,
+      "overlap": 0.6091,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_084",
+      "fact": 1,
+      "score": 0.62,
+      "overlap": 0.525,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_084",
+      "fact": 2,
+      "score": 0.51,
+      "overlap": 0.3875,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_084",
+      "fact": 3,
+      "score": 0.656,
+      "overlap": 0.57,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "naiverag",
+      "qid": "q_084",
+      "fact": 4,
+      "score": 0.78,
+      "overlap": 0.725,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_061",
+      "fact": 1,
+      "score": 0.7778,
+      "overlap": 0.7778,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_061",
+      "fact": 2,
+      "score": 0.6781,
+      "overlap": 0.6781,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_061",
+      "fact": 3,
+      "score": 0.319,
+      "overlap": 0.319,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_061",
+      "fact": 4,
+      "score": 0.3441,
+      "overlap": 0.3441,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_061",
+      "fact": 5,
+      "score": 0.4,
+      "overlap": 0.4,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_062",
+      "fact": 1,
+      "score": 0.6794,
+      "overlap": 0.6794,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_062",
+      "fact": 2,
+      "score": 0.6667,
+      "overlap": 0.6667,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_062",
+      "fact": 3,
+      "score": 0.5292,
+      "overlap": 0.5292,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_062",
+      "fact": 4,
+      "score": 0.4042,
+      "overlap": 0.4042,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_062",
+      "fact": 5,
+      "score": 0.5275,
+      "overlap": 0.5275,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_063",
+      "fact": 1,
+      "score": 0.4389,
+      "overlap": 0.4389,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_063",
+      "fact": 2,
+      "score": 0.3278,
+      "overlap": 0.3278,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_063",
+      "fact": 3,
+      "score": 0.1617,
+      "overlap": 0.2021,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_063",
+      "fact": 4,
+      "score": 0.6028,
+      "overlap": 0.6028,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_063",
+      "fact": 5,
+      "score": 0.3364,
+      "overlap": 0.3364,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_064",
+      "fact": 1,
+      "score": 0.4385,
+      "overlap": 0.4385,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_064",
+      "fact": 2,
+      "score": 0.3726,
+      "overlap": 0.3726,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_064",
+      "fact": 3,
+      "score": 0.2,
+      "overlap": 0.2,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_064",
+      "fact": 4,
+      "score": 0.4058,
+      "overlap": 0.4058,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_065",
+      "fact": 1,
+      "score": 0.3543,
+      "overlap": 0.4429,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_065",
+      "fact": 2,
+      "score": 0.48,
+      "overlap": 0.6,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_065",
+      "fact": 3,
+      "score": 0.548,
+      "overlap": 0.685,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_065",
+      "fact": 4,
+      "score": 0.5455,
+      "overlap": 0.5455,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_066",
+      "fact": 1,
+      "score": 0.5629,
+      "overlap": 0.4536,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_066",
+      "fact": 2,
+      "score": 0.308,
+      "overlap": 0.385,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_066",
+      "fact": 3,
+      "score": 0.8167,
+      "overlap": 0.8167,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_066",
+      "fact": 4,
+      "score": 0.5167,
+      "overlap": 0.5167,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_067",
+      "fact": 1,
+      "score": 0.5964,
+      "overlap": 0.5964,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_067",
+      "fact": 2,
+      "score": 0.37,
+      "overlap": 0.37,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_067",
+      "fact": 3,
+      "score": 0.3726,
+      "overlap": 0.4658,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_067",
+      "fact": 4,
+      "score": 0.4111,
+      "overlap": 0.5139,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_068",
+      "fact": 1,
+      "score": 0.4579,
+      "overlap": 0.4579,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_068",
+      "fact": 2,
+      "score": 0.5706,
+      "overlap": 0.5706,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_068",
+      "fact": 3,
+      "score": 0.2192,
+      "overlap": 0.2192,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_068",
+      "fact": 4,
+      "score": 0.6133,
+      "overlap": 0.7667,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_069",
+      "fact": 1,
+      "score": 0.384,
+      "overlap": 0.48,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_069",
+      "fact": 2,
+      "score": 0.6687,
+      "overlap": 0.6687,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_069",
+      "fact": 3,
+      "score": 0.3146,
+      "overlap": 0.3146,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_069",
+      "fact": 4,
+      "score": 0.6448,
+      "overlap": 0.6448,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_070",
+      "fact": 1,
+      "score": 0.5705,
+      "overlap": 0.7132,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_070",
+      "fact": 2,
+      "score": 0.3638,
+      "overlap": 0.4548,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_070",
+      "fact": 3,
+      "score": 0.2552,
+      "overlap": 0.319,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_070",
+      "fact": 4,
+      "score": 0.2125,
+      "overlap": 0.2125,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_071",
+      "fact": 1,
+      "score": 0.3386,
+      "overlap": 0.4232,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_071",
+      "fact": 2,
+      "score": 0.5461,
+      "overlap": 0.6826,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_071",
+      "fact": 3,
+      "score": 0.3573,
+      "overlap": 0.4467,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_071",
+      "fact": 4,
+      "score": 0.2714,
+      "overlap": 0.2714,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_072",
+      "fact": 1,
+      "score": 0.3719,
+      "overlap": 0.4648,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_072",
+      "fact": 2,
+      "score": 0.3426,
+      "overlap": 0.4283,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_072",
+      "fact": 3,
+      "score": 0.8947,
+      "overlap": 0.8947,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_072",
+      "fact": 4,
+      "score": 0.5095,
+      "overlap": 0.5095,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_073",
+      "fact": 1,
+      "score": 0.3422,
+      "overlap": 0.4278,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_073",
+      "fact": 2,
+      "score": 0.495,
+      "overlap": 0.6188,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_073",
+      "fact": 3,
+      "score": 0.3779,
+      "overlap": 0.4724,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_073",
+      "fact": 4,
+      "score": 0.7068,
+      "overlap": 0.7068,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_074",
+      "fact": 1,
+      "score": 0.5545,
+      "overlap": 0.6932,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_074",
+      "fact": 2,
+      "score": 0.2736,
+      "overlap": 0.342,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_074",
+      "fact": 3,
+      "score": 0.4453,
+      "overlap": 0.5567,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_074",
+      "fact": 4,
+      "score": 0.5636,
+      "overlap": 0.5636,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_075",
+      "fact": 1,
+      "score": 0.6,
+      "overlap": 0.625,
+      "num_ratio": 0.5,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_075",
+      "fact": 2,
+      "score": 0.582,
+      "overlap": 0.582,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_075",
+      "fact": 3,
+      "score": 0.6692,
+      "overlap": 0.6692,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_075",
+      "fact": 4,
+      "score": 0.3862,
+      "overlap": 0.4827,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_076",
+      "fact": 1,
+      "score": 0.4187,
+      "overlap": 0.5233,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_076",
+      "fact": 2,
+      "score": 0.594,
+      "overlap": 0.594,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_076",
+      "fact": 3,
+      "score": 0.396,
+      "overlap": 0.495,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_076",
+      "fact": 4,
+      "score": 0.228,
+      "overlap": 0.285,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_077",
+      "fact": 1,
+      "score": 0.3554,
+      "overlap": 0.4442,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_077",
+      "fact": 2,
+      "score": 0.3109,
+      "overlap": 0.3886,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_077",
+      "fact": 3,
+      "score": 0.5775,
+      "overlap": 0.5775,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_077",
+      "fact": 4,
+      "score": 0.4574,
+      "overlap": 0.4885,
+      "num_ratio": 0.3333,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_078",
+      "fact": 1,
+      "score": 0.4,
+      "overlap": 0.4,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_078",
+      "fact": 2,
+      "score": 0.2,
+      "overlap": 0.25,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_078",
+      "fact": 3,
+      "score": 0.4217,
+      "overlap": 0.4217,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_078",
+      "fact": 4,
+      "score": 0.647,
+      "overlap": 0.5587,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_079",
+      "fact": 1,
+      "score": 0.5982,
+      "overlap": 0.6227,
+      "num_ratio": 0.5,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_079",
+      "fact": 2,
+      "score": 0.5593,
+      "overlap": 0.6158,
+      "num_ratio": 0.3333,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_079",
+      "fact": 3,
+      "score": 0.7792,
+      "overlap": 0.7792,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_079",
+      "fact": 4,
+      "score": 0.5024,
+      "overlap": 0.628,
+      "num_ratio": 0.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_080",
+      "fact": 1,
+      "score": 0.756,
+      "overlap": 0.695,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_080",
+      "fact": 2,
+      "score": 0.6514,
+      "overlap": 0.5643,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_080",
+      "fact": 3,
+      "score": 0.5095,
+      "overlap": 0.5095,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_080",
+      "fact": 4,
+      "score": 0.5833,
+      "overlap": 0.5833,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": true
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_081",
+      "fact": 1,
+      "score": 0.4278,
+      "overlap": 0.2848,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_081",
+      "fact": 2,
+      "score": 0.5257,
+      "overlap": 0.4071,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_081",
+      "fact": 3,
+      "score": 0.4473,
+      "overlap": 0.4341,
+      "num_ratio": 0.5,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_081",
+      "fact": 4,
+      "score": 0.6015,
+      "overlap": 0.5019,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_082",
+      "fact": 1,
+      "score": 0.4514,
+      "overlap": 0.5143,
+      "num_ratio": 0.2,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_082",
+      "fact": 2,
+      "score": 0.52,
+      "overlap": 0.525,
+      "num_ratio": 0.5,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_082",
+      "fact": 3,
+      "score": 0.6429,
+      "overlap": 0.6786,
+      "num_ratio": 0.5,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_082",
+      "fact": 4,
+      "score": 0.624,
+      "overlap": 0.53,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_083",
+      "fact": 1,
+      "score": 0.7296,
+      "overlap": 0.662,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_083",
+      "fact": 2,
+      "score": 0.7176,
+      "overlap": 0.6471,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_083",
+      "fact": 3,
+      "score": 0.4435,
+      "overlap": 0.3043,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_083",
+      "fact": 4,
+      "score": 0.6255,
+      "overlap": 0.5318,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_084",
+      "fact": 1,
+      "score": 0.6,
+      "overlap": 0.5,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_084",
+      "fact": 2,
+      "score": 0.4729,
+      "overlap": 0.3411,
+      "num_ratio": 1.0,
+      "matched": false,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_084",
+      "fact": 3,
+      "score": 0.5968,
+      "overlap": 0.496,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": false
+    },
+    {
+      "method": "tagrag_full",
+      "qid": "q_084",
+      "fact": 4,
+      "score": 0.6262,
+      "overlap": 0.5327,
+      "num_ratio": 1.0,
+      "matched": true,
+      "context_hit": false
+    }
+  ]
+}

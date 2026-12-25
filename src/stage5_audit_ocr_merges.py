@@ -134,6 +134,8 @@ def count_term_in_corpus(term: str, docs: list[dict[str, Any]]) -> dict[str, Any
     books: set[str] = set()
 
     for d in docs:
+        if t_low not in d["text_lower"]:
+            continue
         hits = len(pattern.findall(d["text_lower"]))
         if hits > 0:
             total_hits += hits
