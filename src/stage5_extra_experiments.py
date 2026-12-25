@@ -216,7 +216,8 @@ def run_four_methods_for_scope(
             # TagRAG domain embeddings (load vdb_domains.json if present, else encode summaries)
             vdb_path = tagrag_snapshot_dir / "vdb_domains.json"
             if vdb_path.is_file():
-                dom_names, d_vecs = s2t.decode_vdb_domains(vdb_path)
+                dom_names, raw_vecs, _dim = s2t.decode_vdb_domains(vdb_path)
+                d_vecs = np.asarray(raw_vecs, dtype=np.float32)
             else:
                 dom_names = sorted(summaries.keys())
                 d_vecs = np.asarray(embedder.encode([f"{dn}: {summaries[dn]}" for dn in dom_names]), dtype=np.float32)
@@ -529,32 +530,37 @@ def main(argv: list[str] | None = None) -> None:
             v4_dir = args.artifacts_dir / "tagrag_v4_vpo04"
             ckpt_dir = args.artifacts_dir / "ckpt_v4_vpo04"
 
-            builder_v4 = s1.TagRAGGraphBuilder(cfg, client, checkpoint_dir=ckpt_dir)
-            has_v3 = (args.v3_snapshot / "graph.json").is_file() and (args.v3_snapshot / "domain_summaries.json").is_file()
-            if has_v3:
-                prev_info = load_snapshot_into_builder(builder_v4, args.v3_snapshot)
-                prev_merges_len = len(builder_v4.ocr_merges)
-                rm = builder_v4.process_round("v4_add_vpo04", vpo04_chunks, v4_dir, skip_embed=args.skip_embed)
-                rm["mode"] = "incremental_v3_to_v4"
-                rm["prev_snapshot"] = prev_info
-                prev_vd = max(1, prev_info["prev_Vd"])
-                rm["reuse_rate_pct"] = round(100.0 * rm["fusion_counts"]["unchanged_domains_skipped"] / prev_vd, 2)
-                new_merges = builder_v4.ocr_merges[prev_merges_len:]
-                rm["nguyen_du_new_merges"] = [
-                    m for m in new_merges
-                    if "nguyen du" in s1.vietnamese_ascii_skeleton(m.get("from", ""))
-                    or "nguyen du" in s1.vietnamese_ascii_skeleton(m.get("to", ""))
-                ]
-                # Fair NaiveRAG scope: combined VPO_01..03 + VPO_04 chunks
-                naive_chunks_v4 = load_jsonl(args.base_chunks) + vpo04_chunks
+            v4_ready = (v4_dir / "graph.json").is_file() and (v4_dir / "domain_summaries.json").is_file() and ("VPO_04" in build_metrics)
+            if v4_ready and (args.skip_embed or (v4_dir / "vdb_domains.json").is_file()):
+                print(f"[stage5_extra] Reusing completed VPO_04 snapshot at {v4_dir}", flush=True)
+                naive_chunks_v4 = (load_jsonl(args.base_chunks) + vpo04_chunks) if build_metrics["VPO_04"].get("mode") == "incremental_v3_to_v4" else vpo04_chunks
             else:
-                print(f"[WARN] {args.v3_snapshot} not found — building standalone VPO_04 fallback.", flush=True)
-                rm = builder_v4.process_round("vpo04_standalone", vpo04_chunks, v4_dir, skip_embed=args.skip_embed)
-                rm["mode"] = "standalone_fallback"
-                naive_chunks_v4 = vpo04_chunks
+                builder_v4 = s1.TagRAGGraphBuilder(cfg, client, checkpoint_dir=ckpt_dir)
+                has_v3 = (args.v3_snapshot / "graph.json").is_file() and (args.v3_snapshot / "domain_summaries.json").is_file()
+                if has_v3:
+                    prev_info = load_snapshot_into_builder(builder_v4, args.v3_snapshot)
+                    prev_merges_len = len(builder_v4.ocr_merges)
+                    rm = builder_v4.process_round("v4_add_vpo04", vpo04_chunks, v4_dir, skip_embed=args.skip_embed)
+                    rm["mode"] = "incremental_v3_to_v4"
+                    rm["prev_snapshot"] = prev_info
+                    prev_vd = max(1, prev_info["prev_Vd"])
+                    rm["reuse_rate_pct"] = round(100.0 * rm["fusion_counts"]["unchanged_domains_skipped"] / prev_vd, 2)
+                    new_merges = builder_v4.ocr_merges[prev_merges_len:]
+                    rm["nguyen_du_new_merges"] = [
+                        m for m in new_merges
+                        if "nguyen du" in s1.vietnamese_ascii_skeleton(m.get("from", ""))
+                        or "nguyen du" in s1.vietnamese_ascii_skeleton(m.get("to", ""))
+                    ]
+                    # Fair NaiveRAG scope: combined VPO_01..03 + VPO_04 chunks
+                    naive_chunks_v4 = load_jsonl(args.base_chunks) + vpo04_chunks
+                else:
+                    print(f"[WARN] {args.v3_snapshot} not found — building standalone VPO_04 fallback.", flush=True)
+                    rm = builder_v4.process_round("vpo04_standalone", vpo04_chunks, v4_dir, skip_embed=args.skip_embed)
+                    rm["mode"] = "standalone_fallback"
+                    naive_chunks_v4 = vpo04_chunks
 
-            build_metrics["VPO_04"] = rm
-            build_metrics_path.write_text(json.dumps(build_metrics, ensure_ascii=False, indent=2), encoding="utf-8")
+                build_metrics["VPO_04"] = rm
+                build_metrics_path.write_text(json.dumps(build_metrics, ensure_ascii=False, indent=2), encoding="utf-8")
 
             m_rows, m_stats = run_four_methods_for_scope(
                 "VPO_04", vpo04_qs, naive_chunks_v4, v4_dir, cfg, client, is_mock=args.mock, max_tokens=args.max_tokens

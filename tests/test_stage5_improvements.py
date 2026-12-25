@@ -173,6 +173,22 @@ class TestImprovementsOffline(unittest.TestCase):
             self.assertEqual(summary["judge_pairwise"]["tagrag_full_vs_naiverag"]["results"]["VPO_04"]["n"], 8)
             self.assertEqual(summary["judge_pairwise"]["tagrag_full_vs_naiverag"]["results"]["EXT_01"]["n"], 8)
 
+            # 4. Verify decode_vdb_domains 3-tuple unpacking works cleanly with real NanoVectorDB format
+            import array, base64
+            import stage2_tagrag_infer as s2t
+            vdb_file = tmp / "mini_vdb.json"
+            arr = array.array("f", [1.0, 0.0, 0.0, 1.0])
+            vdb_file.write_text(
+                json.dumps({
+                    "embedding_dim": 2,
+                    "data": [{"__id__": "D1", "domain_name": "D1"}, {"__id__": "D2", "domain_name": "D2"}],
+                    "matrix": base64.b64encode(arr.tobytes()).decode("ascii"),
+                }),
+                encoding="utf-8",
+            )
+            d_names, raw_vecs, dim = s2t.decode_vdb_domains(vdb_file)
+            self.assertEqual((d_names, dim, len(raw_vecs)), (["D1", "D2"], 2, 2))
+
 
 if __name__ == "__main__":
     unittest.main()
