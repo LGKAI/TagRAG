@@ -1,0 +1,23 @@
+{
+  "method": "tagrag_hybrid",
+  "model": "Qwen/Qwen3-4B",
+  "num_questions": 84,
+  "max_context_tokens": 3200,
+  "summary_budget": 1200,
+  "chunk_budget": 2000,
+  "max_tokens": 768,
+  "wall_elapsed_sec": 613.6441,
+  "latency_sec": {
+    "avg": 43.0727,
+    "median": 42.8156,
+    "p95": 45.6856
+  },
+  "avg_context_est_tokens": 3086.5,
+  "llm_stats": {
+    "total_calls": 84,
+    "failed_calls": 0,
+    "prompt_tokens": 307354,
+    "completion_tokens": 64174,
+    "total_latency_sec": 3618.079953856999
+  }
+}

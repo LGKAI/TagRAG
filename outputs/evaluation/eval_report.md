@@ -1,8 +1,8 @@
 # Báo Cáo Đánh Giá Toàn Diện TagRAG (Stage 4 — Vi-HanNom-RAG)
 
-- **Thời điểm tổng hợp:** `2026-12-24 20:36:09`
-- **Phương pháp có sẵn:** `lightrag`, `naiverag`, `tagrag_full`, `tagrag_v1`, `tagrag_v2`, `tagrag_wo_chain`, `tagrag_wo_fusion`, `zeroshot`
-- **Judge models:** `{'qwen14b': 'Qwen/Qwen2.5-14B-Instruct-AWQ', 'aya8b': 'Orion-zhen/aya-expanse-8b-AWQ'}`
+- **Thời điểm tổng hợp:** `2026-12-25 03:21:39`
+- **Phương pháp có sẵn:** `lightrag`, `naiverag`, `tagrag_full`, `tagrag_hybrid`, `tagrag_v1`, `tagrag_v2`, `tagrag_wo_chain`, `tagrag_wo_fusion`, `zeroshot`
+- **Judge models:** `{'aya8b': 'Orion-zhen/aya-expanse-8b-AWQ', 'qwen14b': 'Qwen/Qwen2.5-14B-Instruct-AWQ'}`
 
 ## 1. Lớp 1 — Độ đo Tự động trên Group B (24 câu Grounded Multi-fact QA, 99 Key Facts)
 
@@ -18,6 +18,7 @@
 | `tagrag_v1` | 0.1127 | 0.2003 | 0.8338 | 0.6897 | 38.38% (38/99) | 6.06% (6/99) |
 | `tagrag_v2` | 0.1196 | 0.2113 | 0.8381 | 0.7066 | 44.44% (44/99) | 8.08% (8/99) |
 | `lightrag` | 0.1219 | 0.2052 | 0.8360 | 0.7093 | 39.39% (39/99) | 7.07% (7/99) |
+| `tagrag_hybrid` | 0.1447 | 0.2485 | 0.8431 | 0.7206 | 58.59% (58/99) | 13.13% (13/99) |
 
 ## 2. Lớp 2 — Pairwise LLM-as-a-Judge Win Rate (%) (Đảo vị trí A/B, Tổng hợp mọi Judge)
 
@@ -30,6 +31,9 @@
 | `tagrag_v2` vs `tagrag_v1` | 168 | 52.38% | 57.44% | 54.46% | **54.46%** | 33.9% |
 | `tagrag_full` vs `tagrag_v2` | 168 | 46.73% | 48.51% | 47.32% | **47.32%** | 38.7% |
 | `tagrag_full` vs `lightrag` | 168 | 58.33% | 61.31% | 61.61% | **61.61%** | 48.2% |
+| `tagrag_hybrid` vs `lightrag` | 84 | 52.98% | 55.95% | 48.21% | **48.21%** | 72.6% |
+| `tagrag_hybrid` vs `naiverag` | 84 | 29.17% | 45.24% | 33.33% | **33.33%** | 71.4% |
+| `tagrag_hybrid` vs `tagrag_full` | 84 | 20.83% | 31.55% | 25.00% | **25.00%** | 71.4% |
 
 ### Phân rã Overall Win Rate (A%) theo Nhóm câu hỏi & Phạm vi Sách
 
@@ -42,6 +46,9 @@
 | `tagrag_v2` vs `tagrag_v1` | 51.7% | 61.5% | 50.0% | 50.0% | 63.1% | 50.0% | 54.2% |
 | `tagrag_full` vs `tagrag_v2` | 47.5% | 46.9% | 45.8% | 52.4% | 48.8% | 49.4% | 42.7% |
 | `tagrag_full` vs `lightrag` | 59.6% | 66.7% | 59.7% | 66.7% | 65.5% | 63.5% | 55.2% |
+| `tagrag_hybrid` vs `lightrag` | 41.7% | 64.6% | 50.0% | 69.0% | 35.7% | 60.3% | 39.6% |
+| `tagrag_hybrid` vs `naiverag` | 28.3% | 45.8% | 30.6% | 38.1% | 33.3% | 34.6% | 31.2% |
+| `tagrag_hybrid` vs `tagrag_full` | 24.2% | 27.1% | 30.6% | 28.6% | 9.5% | 29.5% | 31.2% |
 
 ### Độ đồng thuận Liên giám khảo (Inter-Judge Agreement)
 

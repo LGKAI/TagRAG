@@ -1,9 +1,10 @@
 {
-  "generated_at": "2026-12-24 20:36:09",
+  "generated_at": "2026-12-25 03:21:39",
   "available_methods": [
     "lightrag",
     "naiverag",
     "tagrag_full",
+    "tagrag_hybrid",
     "tagrag_v1",
     "tagrag_v2",
     "tagrag_wo_chain",
@@ -11,8 +12,8 @@
     "zeroshot"
   ],
   "judge_models": {
-    "qwen14b": "Qwen/Qwen2.5-14B-Instruct-AWQ",
-    "aya8b": "Orion-zhen/aya-expanse-8b-AWQ"
+    "aya8b": "Orion-zhen/aya-expanse-8b-AWQ",
+    "qwen14b": "Qwen/Qwen2.5-14B-Instruct-AWQ"
   },
   "layer1_auto_metrics": {
     "group_b_count": 24,
@@ -2522,6 +2523,319 @@
             "bge_ref_cosine": 0.6584,
             "pred_words": 514,
             "bertscore_f1": 0.8358
+          }
+        ]
+      },
+      "tagrag_hybrid": {
+        "num_questions": 24,
+        "num_key_facts": 99,
+        "rouge_l": {
+          "precision": 0.1022,
+          "recall": 0.2485,
+          "f1": 0.1447
+        },
+        "bertscore": {
+          "precision": 0.8382,
+          "recall": 0.8482,
+          "f1": 0.8431,
+          "model": "xlm-roberta-large"
+        },
+        "bge_m3_ref_cosine": 0.7206,
+        "key_fact_lexical_recall": 0.5859,
+        "key_fact_lexical_hits": 58,
+        "key_fact_lexical_avg_score": 0.5652,
+        "key_fact_semantic_recall": 0.1313,
+        "key_fact_semantic_hits": 13,
+        "key_fact_semantic_mean_max_cos": 0.6331,
+        "semantic_fact_threshold": 0.72,
+        "per_question": [
+          {
+            "qid": "q_061",
+            "scope": "VPO_01",
+            "rouge_l_f1": 0.1947,
+            "rouge_l_recall": 0.3182,
+            "key_fact_lex_hits": 5,
+            "key_fact_sem_hits": 1,
+            "num_key_facts": 5,
+            "bge_ref_cosine": 0.6176,
+            "pred_words": 449,
+            "bertscore_f1": 0.8391
+          },
+          {
+            "qid": "q_062",
+            "scope": "VPO_01",
+            "rouge_l_f1": 0.2296,
+            "rouge_l_recall": 0.3819,
+            "key_fact_lex_hits": 5,
+            "key_fact_sem_hits": 3,
+            "num_key_facts": 5,
+            "bge_ref_cosine": 0.7917,
+            "pred_words": 463,
+            "bertscore_f1": 0.8568
+          },
+          {
+            "qid": "q_063",
+            "scope": "VPO_01",
+            "rouge_l_f1": 0.0989,
+            "rouge_l_recall": 0.1644,
+            "key_fact_lex_hits": 4,
+            "key_fact_sem_hits": 0,
+            "num_key_facts": 5,
+            "bge_ref_cosine": 0.7301,
+            "pred_words": 509,
+            "bertscore_f1": 0.831
+          },
+          {
+            "qid": "q_064",
+            "scope": "VPO_01",
+            "rouge_l_f1": 0.0995,
+            "rouge_l_recall": 0.149,
+            "key_fact_lex_hits": 1,
+            "key_fact_sem_hits": 0,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.7499,
+            "pred_words": 415,
+            "bertscore_f1": 0.8327
+          },
+          {
+            "qid": "q_065",
+            "scope": "VPO_01",
+            "rouge_l_f1": 0.0749,
+            "rouge_l_recall": 0.1371,
+            "key_fact_lex_hits": 1,
+            "key_fact_sem_hits": 0,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.5467,
+            "pred_words": 524,
+            "bertscore_f1": 0.8144
+          },
+          {
+            "qid": "q_066",
+            "scope": "VPO_01",
+            "rouge_l_f1": 0.1463,
+            "rouge_l_recall": 0.2587,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": 1,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.8207,
+            "pred_words": 510,
+            "bertscore_f1": 0.8488
+          },
+          {
+            "qid": "q_067",
+            "scope": "VPO_02",
+            "rouge_l_f1": 0.1571,
+            "rouge_l_recall": 0.267,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": 1,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.7494,
+            "pred_words": 494,
+            "bertscore_f1": 0.8484
+          },
+          {
+            "qid": "q_068",
+            "scope": "VPO_02",
+            "rouge_l_f1": 0.2936,
+            "rouge_l_recall": 0.5381,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": 2,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.7889,
+            "pred_words": 525,
+            "bertscore_f1": 0.8671
+          },
+          {
+            "qid": "q_069",
+            "scope": "VPO_02",
+            "rouge_l_f1": 0.1427,
+            "rouge_l_recall": 0.2318,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": 1,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.7315,
+            "pred_words": 495,
+            "bertscore_f1": 0.8473
+          },
+          {
+            "qid": "q_070",
+            "scope": "VPO_02",
+            "rouge_l_f1": 0.0959,
+            "rouge_l_recall": 0.1786,
+            "key_fact_lex_hits": 0,
+            "key_fact_sem_hits": 0,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.6548,
+            "pred_words": 534,
+            "bertscore_f1": 0.8273
+          },
+          {
+            "qid": "q_071",
+            "scope": "VPO_02",
+            "rouge_l_f1": 0.1487,
+            "rouge_l_recall": 0.2654,
+            "key_fact_lex_hits": 1,
+            "key_fact_sem_hits": 0,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.7419,
+            "pred_words": 542,
+            "bertscore_f1": 0.8506
+          },
+          {
+            "qid": "q_072",
+            "scope": "VPO_02",
+            "rouge_l_f1": 0.1737,
+            "rouge_l_recall": 0.3046,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": 1,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.7502,
+            "pred_words": 494,
+            "bertscore_f1": 0.8529
+          },
+          {
+            "qid": "q_073",
+            "scope": "VPO_03",
+            "rouge_l_f1": 0.1269,
+            "rouge_l_recall": 0.2195,
+            "key_fact_lex_hits": 2,
+            "key_fact_sem_hits": 0,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.7033,
+            "pred_words": 504,
+            "bertscore_f1": 0.8347
+          },
+          {
+            "qid": "q_074",
+            "scope": "VPO_03",
+            "rouge_l_f1": 0.2266,
+            "rouge_l_recall": 0.3865,
+            "key_fact_lex_hits": 2,
+            "key_fact_sem_hits": 2,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.7492,
+            "pred_words": 499,
+            "bertscore_f1": 0.8541
+          },
+          {
+            "qid": "q_075",
+            "scope": "VPO_03",
+            "rouge_l_f1": 0.1551,
+            "rouge_l_recall": 0.2591,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": 0,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.7393,
+            "pred_words": 515,
+            "bertscore_f1": 0.8545
+          },
+          {
+            "qid": "q_076",
+            "scope": "VPO_03",
+            "rouge_l_f1": 0.1712,
+            "rouge_l_recall": 0.2879,
+            "key_fact_lex_hits": 2,
+            "key_fact_sem_hits": 0,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.8862,
+            "pred_words": 468,
+            "bertscore_f1": 0.8499
+          },
+          {
+            "qid": "q_077",
+            "scope": "VPO_03",
+            "rouge_l_f1": 0.1041,
+            "rouge_l_recall": 0.1864,
+            "key_fact_lex_hits": 1,
+            "key_fact_sem_hits": 1,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.7044,
+            "pred_words": 568,
+            "bertscore_f1": 0.84
+          },
+          {
+            "qid": "q_078",
+            "scope": "VPO_03",
+            "rouge_l_f1": 0.1116,
+            "rouge_l_recall": 0.1845,
+            "key_fact_lex_hits": 2,
+            "key_fact_sem_hits": 0,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.7159,
+            "pred_words": 475,
+            "bertscore_f1": 0.8338
+          },
+          {
+            "qid": "q_079",
+            "scope": "CROSS",
+            "rouge_l_f1": 0.1268,
+            "rouge_l_recall": 0.2113,
+            "key_fact_lex_hits": 2,
+            "key_fact_sem_hits": 0,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.7233,
+            "pred_words": 497,
+            "bertscore_f1": 0.8456
+          },
+          {
+            "qid": "q_080",
+            "scope": "CROSS",
+            "rouge_l_f1": 0.1333,
+            "rouge_l_recall": 0.2358,
+            "key_fact_lex_hits": 2,
+            "key_fact_sem_hits": 0,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.7255,
+            "pred_words": 538,
+            "bertscore_f1": 0.8397
+          },
+          {
+            "qid": "q_081",
+            "scope": "CROSS",
+            "rouge_l_f1": 0.121,
+            "rouge_l_recall": 0.2222,
+            "key_fact_lex_hits": 0,
+            "key_fact_sem_hits": 0,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.6727,
+            "pred_words": 529,
+            "bertscore_f1": 0.8463
+          },
+          {
+            "qid": "q_082",
+            "scope": "CROSS",
+            "rouge_l_f1": 0.1158,
+            "rouge_l_recall": 0.1864,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": 0,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.7338,
+            "pred_words": 488,
+            "bertscore_f1": 0.8418
+          },
+          {
+            "qid": "q_083",
+            "scope": "CROSS",
+            "rouge_l_f1": 0.1277,
+            "rouge_l_recall": 0.2162,
+            "key_fact_lex_hits": 4,
+            "key_fact_sem_hits": 0,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.6578,
+            "pred_words": 530,
+            "bertscore_f1": 0.8441
+          },
+          {
+            "qid": "q_084",
+            "scope": "CROSS",
+            "rouge_l_f1": 0.0968,
+            "rouge_l_recall": 0.1731,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": 0,
+            "num_key_facts": 4,
+            "bge_ref_cosine": 0.6095,
+            "pred_words": 536,
+            "bertscore_f1": 0.8344
           }
         ]
       }
@@ -9009,6 +9323,1824 @@
           "cohens_kappa": 0.0906
         }
       }
+    },
+    "tagrag_hybrid_vs_lightrag": {
+      "method_a": "tagrag_hybrid",
+      "method_b": "lightrag",
+      "judges": [
+        "qwen14b"
+      ],
+      "per_judge": {
+        "qwen14b": {
+          "all": {
+            "n": 84,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 52.98,
+                "lightrag_win_pct": 47.02,
+                "strict_a_wins": 29,
+                "strict_b_wins": 24,
+                "ties_or_split": 31,
+                "position_consistency_pct": 63.1
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 55.95,
+                "lightrag_win_pct": 44.05,
+                "strict_a_wins": 31,
+                "strict_b_wins": 21,
+                "ties_or_split": 32,
+                "position_consistency_pct": 61.9
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 48.21,
+                "lightrag_win_pct": 51.79,
+                "strict_a_wins": 29,
+                "strict_b_wins": 32,
+                "ties_or_split": 23,
+                "position_consistency_pct": 72.62
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 48.21,
+                "lightrag_win_pct": 51.79,
+                "strict_a_wins": 29,
+                "strict_b_wins": 32,
+                "ties_or_split": 23,
+                "position_consistency_pct": 72.62
+              }
+            }
+          },
+          "group_A": {
+            "n": 60,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 46.67,
+                "lightrag_win_pct": 53.33,
+                "strict_a_wins": 16,
+                "strict_b_wins": 20,
+                "ties_or_split": 24,
+                "position_consistency_pct": 60.0
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 53.33,
+                "lightrag_win_pct": 46.67,
+                "strict_a_wins": 20,
+                "strict_b_wins": 16,
+                "ties_or_split": 24,
+                "position_consistency_pct": 60.0
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 41.67,
+                "lightrag_win_pct": 58.33,
+                "strict_a_wins": 17,
+                "strict_b_wins": 27,
+                "ties_or_split": 16,
+                "position_consistency_pct": 73.33
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 41.67,
+                "lightrag_win_pct": 58.33,
+                "strict_a_wins": 17,
+                "strict_b_wins": 27,
+                "ties_or_split": 16,
+                "position_consistency_pct": 73.33
+              }
+            }
+          },
+          "group_B": {
+            "n": 24,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 68.75,
+                "lightrag_win_pct": 31.25,
+                "strict_a_wins": 13,
+                "strict_b_wins": 4,
+                "ties_or_split": 7,
+                "position_consistency_pct": 70.83
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 62.5,
+                "lightrag_win_pct": 37.5,
+                "strict_a_wins": 11,
+                "strict_b_wins": 5,
+                "ties_or_split": 8,
+                "position_consistency_pct": 66.67
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 64.58,
+                "lightrag_win_pct": 35.42,
+                "strict_a_wins": 12,
+                "strict_b_wins": 5,
+                "ties_or_split": 7,
+                "position_consistency_pct": 70.83
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 64.58,
+                "lightrag_win_pct": 35.42,
+                "strict_a_wins": 12,
+                "strict_b_wins": 5,
+                "ties_or_split": 7,
+                "position_consistency_pct": 70.83
+              }
+            }
+          },
+          "scope_VPO_01": {
+            "n": 18,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 61.11,
+                "lightrag_win_pct": 38.89,
+                "strict_a_wins": 6,
+                "strict_b_wins": 2,
+                "ties_or_split": 10,
+                "position_consistency_pct": 44.44
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 58.33,
+                "lightrag_win_pct": 41.67,
+                "strict_a_wins": 7,
+                "strict_b_wins": 4,
+                "ties_or_split": 7,
+                "position_consistency_pct": 61.11
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 50.0,
+                "lightrag_win_pct": 50.0,
+                "strict_a_wins": 6,
+                "strict_b_wins": 6,
+                "ties_or_split": 6,
+                "position_consistency_pct": 66.67
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 50.0,
+                "lightrag_win_pct": 50.0,
+                "strict_a_wins": 6,
+                "strict_b_wins": 6,
+                "ties_or_split": 6,
+                "position_consistency_pct": 66.67
+              }
+            }
+          },
+          "scope_VPO_02": {
+            "n": 21,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 73.81,
+                "lightrag_win_pct": 26.19,
+                "strict_a_wins": 13,
+                "strict_b_wins": 3,
+                "ties_or_split": 5,
+                "position_consistency_pct": 76.19
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 69.05,
+                "lightrag_win_pct": 30.95,
+                "strict_a_wins": 10,
+                "strict_b_wins": 2,
+                "ties_or_split": 9,
+                "position_consistency_pct": 57.14
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 69.05,
+                "lightrag_win_pct": 30.95,
+                "strict_a_wins": 12,
+                "strict_b_wins": 4,
+                "ties_or_split": 5,
+                "position_consistency_pct": 76.19
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 69.05,
+                "lightrag_win_pct": 30.95,
+                "strict_a_wins": 12,
+                "strict_b_wins": 4,
+                "ties_or_split": 5,
+                "position_consistency_pct": 76.19
+              }
+            }
+          },
+          "scope_VPO_03": {
+            "n": 21,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 40.48,
+                "lightrag_win_pct": 59.52,
+                "strict_a_wins": 5,
+                "strict_b_wins": 9,
+                "ties_or_split": 7,
+                "position_consistency_pct": 66.67
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 52.38,
+                "lightrag_win_pct": 47.62,
+                "strict_a_wins": 6,
+                "strict_b_wins": 5,
+                "ties_or_split": 10,
+                "position_consistency_pct": 52.38
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 35.71,
+                "lightrag_win_pct": 64.29,
+                "strict_a_wins": 6,
+                "strict_b_wins": 12,
+                "ties_or_split": 3,
+                "position_consistency_pct": 85.71
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 35.71,
+                "lightrag_win_pct": 64.29,
+                "strict_a_wins": 6,
+                "strict_b_wins": 12,
+                "ties_or_split": 3,
+                "position_consistency_pct": 85.71
+              }
+            }
+          },
+          "scope_VPO_01_02": {
+            "n": 39,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 67.95,
+                "lightrag_win_pct": 32.05,
+                "strict_a_wins": 19,
+                "strict_b_wins": 5,
+                "ties_or_split": 15,
+                "position_consistency_pct": 61.54
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 64.1,
+                "lightrag_win_pct": 35.9,
+                "strict_a_wins": 17,
+                "strict_b_wins": 6,
+                "ties_or_split": 16,
+                "position_consistency_pct": 58.97
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 60.26,
+                "lightrag_win_pct": 39.74,
+                "strict_a_wins": 18,
+                "strict_b_wins": 10,
+                "ties_or_split": 11,
+                "position_consistency_pct": 71.79
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 60.26,
+                "lightrag_win_pct": 39.74,
+                "strict_a_wins": 18,
+                "strict_b_wins": 10,
+                "ties_or_split": 11,
+                "position_consistency_pct": 71.79
+              }
+            }
+          },
+          "scope_CROSS": {
+            "n": 24,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 39.58,
+                "lightrag_win_pct": 60.42,
+                "strict_a_wins": 5,
+                "strict_b_wins": 10,
+                "ties_or_split": 9,
+                "position_consistency_pct": 62.5
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 45.83,
+                "lightrag_win_pct": 54.17,
+                "strict_a_wins": 8,
+                "strict_b_wins": 10,
+                "ties_or_split": 6,
+                "position_consistency_pct": 75.0
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 39.58,
+                "lightrag_win_pct": 60.42,
+                "strict_a_wins": 5,
+                "strict_b_wins": 10,
+                "ties_or_split": 9,
+                "position_consistency_pct": 62.5
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 39.58,
+                "lightrag_win_pct": 60.42,
+                "strict_a_wins": 5,
+                "strict_b_wins": 10,
+                "ties_or_split": 9,
+                "position_consistency_pct": 62.5
+              }
+            }
+          }
+        }
+      },
+      "combined_across_judges": {
+        "all": {
+          "n": 84,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 52.98,
+              "lightrag_win_pct": 47.02,
+              "strict_a_wins": 29,
+              "strict_b_wins": 24,
+              "ties_or_split": 31,
+              "position_consistency_pct": 63.1
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 55.95,
+              "lightrag_win_pct": 44.05,
+              "strict_a_wins": 31,
+              "strict_b_wins": 21,
+              "ties_or_split": 32,
+              "position_consistency_pct": 61.9
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 48.21,
+              "lightrag_win_pct": 51.79,
+              "strict_a_wins": 29,
+              "strict_b_wins": 32,
+              "ties_or_split": 23,
+              "position_consistency_pct": 72.62
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 48.21,
+              "lightrag_win_pct": 51.79,
+              "strict_a_wins": 29,
+              "strict_b_wins": 32,
+              "ties_or_split": 23,
+              "position_consistency_pct": 72.62
+            }
+          }
+        },
+        "group_A": {
+          "n": 60,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 46.67,
+              "lightrag_win_pct": 53.33,
+              "strict_a_wins": 16,
+              "strict_b_wins": 20,
+              "ties_or_split": 24,
+              "position_consistency_pct": 60.0
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 53.33,
+              "lightrag_win_pct": 46.67,
+              "strict_a_wins": 20,
+              "strict_b_wins": 16,
+              "ties_or_split": 24,
+              "position_consistency_pct": 60.0
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 41.67,
+              "lightrag_win_pct": 58.33,
+              "strict_a_wins": 17,
+              "strict_b_wins": 27,
+              "ties_or_split": 16,
+              "position_consistency_pct": 73.33
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 41.67,
+              "lightrag_win_pct": 58.33,
+              "strict_a_wins": 17,
+              "strict_b_wins": 27,
+              "ties_or_split": 16,
+              "position_consistency_pct": 73.33
+            }
+          }
+        },
+        "group_B": {
+          "n": 24,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 68.75,
+              "lightrag_win_pct": 31.25,
+              "strict_a_wins": 13,
+              "strict_b_wins": 4,
+              "ties_or_split": 7,
+              "position_consistency_pct": 70.83
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 62.5,
+              "lightrag_win_pct": 37.5,
+              "strict_a_wins": 11,
+              "strict_b_wins": 5,
+              "ties_or_split": 8,
+              "position_consistency_pct": 66.67
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 64.58,
+              "lightrag_win_pct": 35.42,
+              "strict_a_wins": 12,
+              "strict_b_wins": 5,
+              "ties_or_split": 7,
+              "position_consistency_pct": 70.83
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 64.58,
+              "lightrag_win_pct": 35.42,
+              "strict_a_wins": 12,
+              "strict_b_wins": 5,
+              "ties_or_split": 7,
+              "position_consistency_pct": 70.83
+            }
+          }
+        },
+        "scope_VPO_01": {
+          "n": 18,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 61.11,
+              "lightrag_win_pct": 38.89,
+              "strict_a_wins": 6,
+              "strict_b_wins": 2,
+              "ties_or_split": 10,
+              "position_consistency_pct": 44.44
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 58.33,
+              "lightrag_win_pct": 41.67,
+              "strict_a_wins": 7,
+              "strict_b_wins": 4,
+              "ties_or_split": 7,
+              "position_consistency_pct": 61.11
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 50.0,
+              "lightrag_win_pct": 50.0,
+              "strict_a_wins": 6,
+              "strict_b_wins": 6,
+              "ties_or_split": 6,
+              "position_consistency_pct": 66.67
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 50.0,
+              "lightrag_win_pct": 50.0,
+              "strict_a_wins": 6,
+              "strict_b_wins": 6,
+              "ties_or_split": 6,
+              "position_consistency_pct": 66.67
+            }
+          }
+        },
+        "scope_VPO_02": {
+          "n": 21,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 73.81,
+              "lightrag_win_pct": 26.19,
+              "strict_a_wins": 13,
+              "strict_b_wins": 3,
+              "ties_or_split": 5,
+              "position_consistency_pct": 76.19
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 69.05,
+              "lightrag_win_pct": 30.95,
+              "strict_a_wins": 10,
+              "strict_b_wins": 2,
+              "ties_or_split": 9,
+              "position_consistency_pct": 57.14
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 69.05,
+              "lightrag_win_pct": 30.95,
+              "strict_a_wins": 12,
+              "strict_b_wins": 4,
+              "ties_or_split": 5,
+              "position_consistency_pct": 76.19
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 69.05,
+              "lightrag_win_pct": 30.95,
+              "strict_a_wins": 12,
+              "strict_b_wins": 4,
+              "ties_or_split": 5,
+              "position_consistency_pct": 76.19
+            }
+          }
+        },
+        "scope_VPO_03": {
+          "n": 21,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 40.48,
+              "lightrag_win_pct": 59.52,
+              "strict_a_wins": 5,
+              "strict_b_wins": 9,
+              "ties_or_split": 7,
+              "position_consistency_pct": 66.67
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 52.38,
+              "lightrag_win_pct": 47.62,
+              "strict_a_wins": 6,
+              "strict_b_wins": 5,
+              "ties_or_split": 10,
+              "position_consistency_pct": 52.38
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 35.71,
+              "lightrag_win_pct": 64.29,
+              "strict_a_wins": 6,
+              "strict_b_wins": 12,
+              "ties_or_split": 3,
+              "position_consistency_pct": 85.71
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 35.71,
+              "lightrag_win_pct": 64.29,
+              "strict_a_wins": 6,
+              "strict_b_wins": 12,
+              "ties_or_split": 3,
+              "position_consistency_pct": 85.71
+            }
+          }
+        },
+        "scope_VPO_01_02": {
+          "n": 39,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 67.95,
+              "lightrag_win_pct": 32.05,
+              "strict_a_wins": 19,
+              "strict_b_wins": 5,
+              "ties_or_split": 15,
+              "position_consistency_pct": 61.54
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 64.1,
+              "lightrag_win_pct": 35.9,
+              "strict_a_wins": 17,
+              "strict_b_wins": 6,
+              "ties_or_split": 16,
+              "position_consistency_pct": 58.97
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 60.26,
+              "lightrag_win_pct": 39.74,
+              "strict_a_wins": 18,
+              "strict_b_wins": 10,
+              "ties_or_split": 11,
+              "position_consistency_pct": 71.79
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 60.26,
+              "lightrag_win_pct": 39.74,
+              "strict_a_wins": 18,
+              "strict_b_wins": 10,
+              "ties_or_split": 11,
+              "position_consistency_pct": 71.79
+            }
+          }
+        },
+        "scope_CROSS": {
+          "n": 24,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 39.58,
+              "lightrag_win_pct": 60.42,
+              "strict_a_wins": 5,
+              "strict_b_wins": 10,
+              "ties_or_split": 9,
+              "position_consistency_pct": 62.5
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 45.83,
+              "lightrag_win_pct": 54.17,
+              "strict_a_wins": 8,
+              "strict_b_wins": 10,
+              "ties_or_split": 6,
+              "position_consistency_pct": 75.0
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 39.58,
+              "lightrag_win_pct": 60.42,
+              "strict_a_wins": 5,
+              "strict_b_wins": 10,
+              "ties_or_split": 9,
+              "position_consistency_pct": 62.5
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 39.58,
+              "lightrag_win_pct": 60.42,
+              "strict_a_wins": 5,
+              "strict_b_wins": 10,
+              "ties_or_split": 9,
+              "position_consistency_pct": 62.5
+            }
+          }
+        }
+      },
+      "inter_judge_agreement": {}
+    },
+    "tagrag_hybrid_vs_naiverag": {
+      "method_a": "tagrag_hybrid",
+      "method_b": "naiverag",
+      "judges": [
+        "qwen14b"
+      ],
+      "per_judge": {
+        "qwen14b": {
+          "all": {
+            "n": 84,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 29.17,
+                "naiverag_win_pct": 70.83,
+                "strict_a_wins": 14,
+                "strict_b_wins": 49,
+                "ties_or_split": 21,
+                "position_consistency_pct": 75.0
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 45.24,
+                "naiverag_win_pct": 54.76,
+                "strict_a_wins": 21,
+                "strict_b_wins": 29,
+                "ties_or_split": 34,
+                "position_consistency_pct": 59.52
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 33.33,
+                "naiverag_win_pct": 66.67,
+                "strict_a_wins": 16,
+                "strict_b_wins": 44,
+                "ties_or_split": 24,
+                "position_consistency_pct": 71.43
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 33.33,
+                "naiverag_win_pct": 66.67,
+                "strict_a_wins": 16,
+                "strict_b_wins": 44,
+                "ties_or_split": 24,
+                "position_consistency_pct": 71.43
+              }
+            }
+          },
+          "group_A": {
+            "n": 60,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 21.67,
+                "naiverag_win_pct": 78.33,
+                "strict_a_wins": 7,
+                "strict_b_wins": 41,
+                "ties_or_split": 12,
+                "position_consistency_pct": 80.0
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 42.5,
+                "naiverag_win_pct": 57.5,
+                "strict_a_wins": 13,
+                "strict_b_wins": 22,
+                "ties_or_split": 25,
+                "position_consistency_pct": 58.33
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 28.33,
+                "naiverag_win_pct": 71.67,
+                "strict_a_wins": 9,
+                "strict_b_wins": 35,
+                "ties_or_split": 16,
+                "position_consistency_pct": 73.33
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 28.33,
+                "naiverag_win_pct": 71.67,
+                "strict_a_wins": 9,
+                "strict_b_wins": 35,
+                "ties_or_split": 16,
+                "position_consistency_pct": 73.33
+              }
+            }
+          },
+          "group_B": {
+            "n": 24,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 47.92,
+                "naiverag_win_pct": 52.08,
+                "strict_a_wins": 7,
+                "strict_b_wins": 8,
+                "ties_or_split": 9,
+                "position_consistency_pct": 62.5
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 52.08,
+                "naiverag_win_pct": 47.92,
+                "strict_a_wins": 8,
+                "strict_b_wins": 7,
+                "ties_or_split": 9,
+                "position_consistency_pct": 62.5
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 45.83,
+                "naiverag_win_pct": 54.17,
+                "strict_a_wins": 7,
+                "strict_b_wins": 9,
+                "ties_or_split": 8,
+                "position_consistency_pct": 66.67
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 45.83,
+                "naiverag_win_pct": 54.17,
+                "strict_a_wins": 7,
+                "strict_b_wins": 9,
+                "ties_or_split": 8,
+                "position_consistency_pct": 66.67
+              }
+            }
+          },
+          "scope_VPO_01": {
+            "n": 18,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 22.22,
+                "naiverag_win_pct": 77.78,
+                "strict_a_wins": 1,
+                "strict_b_wins": 11,
+                "ties_or_split": 6,
+                "position_consistency_pct": 66.67
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 52.78,
+                "naiverag_win_pct": 47.22,
+                "strict_a_wins": 6,
+                "strict_b_wins": 5,
+                "ties_or_split": 7,
+                "position_consistency_pct": 61.11
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 30.56,
+                "naiverag_win_pct": 69.44,
+                "strict_a_wins": 2,
+                "strict_b_wins": 9,
+                "ties_or_split": 7,
+                "position_consistency_pct": 61.11
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 30.56,
+                "naiverag_win_pct": 69.44,
+                "strict_a_wins": 2,
+                "strict_b_wins": 9,
+                "ties_or_split": 7,
+                "position_consistency_pct": 61.11
+              }
+            }
+          },
+          "scope_VPO_02": {
+            "n": 21,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 35.71,
+                "naiverag_win_pct": 64.29,
+                "strict_a_wins": 4,
+                "strict_b_wins": 10,
+                "ties_or_split": 7,
+                "position_consistency_pct": 66.67
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 42.86,
+                "naiverag_win_pct": 57.14,
+                "strict_a_wins": 4,
+                "strict_b_wins": 7,
+                "ties_or_split": 10,
+                "position_consistency_pct": 52.38
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 38.1,
+                "naiverag_win_pct": 61.9,
+                "strict_a_wins": 5,
+                "strict_b_wins": 10,
+                "ties_or_split": 6,
+                "position_consistency_pct": 71.43
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 38.1,
+                "naiverag_win_pct": 61.9,
+                "strict_a_wins": 5,
+                "strict_b_wins": 10,
+                "ties_or_split": 6,
+                "position_consistency_pct": 71.43
+              }
+            }
+          },
+          "scope_VPO_03": {
+            "n": 21,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 30.95,
+                "naiverag_win_pct": 69.05,
+                "strict_a_wins": 5,
+                "strict_b_wins": 13,
+                "ties_or_split": 3,
+                "position_consistency_pct": 85.71
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 50.0,
+                "naiverag_win_pct": 50.0,
+                "strict_a_wins": 5,
+                "strict_b_wins": 5,
+                "ties_or_split": 11,
+                "position_consistency_pct": 47.62
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 33.33,
+                "naiverag_win_pct": 66.67,
+                "strict_a_wins": 4,
+                "strict_b_wins": 11,
+                "ties_or_split": 6,
+                "position_consistency_pct": 71.43
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 33.33,
+                "naiverag_win_pct": 66.67,
+                "strict_a_wins": 4,
+                "strict_b_wins": 11,
+                "ties_or_split": 6,
+                "position_consistency_pct": 71.43
+              }
+            }
+          },
+          "scope_VPO_01_02": {
+            "n": 39,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 29.49,
+                "naiverag_win_pct": 70.51,
+                "strict_a_wins": 5,
+                "strict_b_wins": 21,
+                "ties_or_split": 13,
+                "position_consistency_pct": 66.67
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 47.44,
+                "naiverag_win_pct": 52.56,
+                "strict_a_wins": 10,
+                "strict_b_wins": 12,
+                "ties_or_split": 17,
+                "position_consistency_pct": 56.41
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 34.62,
+                "naiverag_win_pct": 65.38,
+                "strict_a_wins": 7,
+                "strict_b_wins": 19,
+                "ties_or_split": 13,
+                "position_consistency_pct": 66.67
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 34.62,
+                "naiverag_win_pct": 65.38,
+                "strict_a_wins": 7,
+                "strict_b_wins": 19,
+                "ties_or_split": 13,
+                "position_consistency_pct": 66.67
+              }
+            }
+          },
+          "scope_CROSS": {
+            "n": 24,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 27.08,
+                "naiverag_win_pct": 72.92,
+                "strict_a_wins": 4,
+                "strict_b_wins": 15,
+                "ties_or_split": 5,
+                "position_consistency_pct": 79.17
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 37.5,
+                "naiverag_win_pct": 62.5,
+                "strict_a_wins": 6,
+                "strict_b_wins": 12,
+                "ties_or_split": 6,
+                "position_consistency_pct": 75.0
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 31.25,
+                "naiverag_win_pct": 68.75,
+                "strict_a_wins": 5,
+                "strict_b_wins": 14,
+                "ties_or_split": 5,
+                "position_consistency_pct": 79.17
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 31.25,
+                "naiverag_win_pct": 68.75,
+                "strict_a_wins": 5,
+                "strict_b_wins": 14,
+                "ties_or_split": 5,
+                "position_consistency_pct": 79.17
+              }
+            }
+          }
+        }
+      },
+      "combined_across_judges": {
+        "all": {
+          "n": 84,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 29.17,
+              "naiverag_win_pct": 70.83,
+              "strict_a_wins": 14,
+              "strict_b_wins": 49,
+              "ties_or_split": 21,
+              "position_consistency_pct": 75.0
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 45.24,
+              "naiverag_win_pct": 54.76,
+              "strict_a_wins": 21,
+              "strict_b_wins": 29,
+              "ties_or_split": 34,
+              "position_consistency_pct": 59.52
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 33.33,
+              "naiverag_win_pct": 66.67,
+              "strict_a_wins": 16,
+              "strict_b_wins": 44,
+              "ties_or_split": 24,
+              "position_consistency_pct": 71.43
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 33.33,
+              "naiverag_win_pct": 66.67,
+              "strict_a_wins": 16,
+              "strict_b_wins": 44,
+              "ties_or_split": 24,
+              "position_consistency_pct": 71.43
+            }
+          }
+        },
+        "group_A": {
+          "n": 60,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 21.67,
+              "naiverag_win_pct": 78.33,
+              "strict_a_wins": 7,
+              "strict_b_wins": 41,
+              "ties_or_split": 12,
+              "position_consistency_pct": 80.0
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 42.5,
+              "naiverag_win_pct": 57.5,
+              "strict_a_wins": 13,
+              "strict_b_wins": 22,
+              "ties_or_split": 25,
+              "position_consistency_pct": 58.33
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 28.33,
+              "naiverag_win_pct": 71.67,
+              "strict_a_wins": 9,
+              "strict_b_wins": 35,
+              "ties_or_split": 16,
+              "position_consistency_pct": 73.33
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 28.33,
+              "naiverag_win_pct": 71.67,
+              "strict_a_wins": 9,
+              "strict_b_wins": 35,
+              "ties_or_split": 16,
+              "position_consistency_pct": 73.33
+            }
+          }
+        },
+        "group_B": {
+          "n": 24,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 47.92,
+              "naiverag_win_pct": 52.08,
+              "strict_a_wins": 7,
+              "strict_b_wins": 8,
+              "ties_or_split": 9,
+              "position_consistency_pct": 62.5
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 52.08,
+              "naiverag_win_pct": 47.92,
+              "strict_a_wins": 8,
+              "strict_b_wins": 7,
+              "ties_or_split": 9,
+              "position_consistency_pct": 62.5
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 45.83,
+              "naiverag_win_pct": 54.17,
+              "strict_a_wins": 7,
+              "strict_b_wins": 9,
+              "ties_or_split": 8,
+              "position_consistency_pct": 66.67
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 45.83,
+              "naiverag_win_pct": 54.17,
+              "strict_a_wins": 7,
+              "strict_b_wins": 9,
+              "ties_or_split": 8,
+              "position_consistency_pct": 66.67
+            }
+          }
+        },
+        "scope_VPO_01": {
+          "n": 18,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 22.22,
+              "naiverag_win_pct": 77.78,
+              "strict_a_wins": 1,
+              "strict_b_wins": 11,
+              "ties_or_split": 6,
+              "position_consistency_pct": 66.67
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 52.78,
+              "naiverag_win_pct": 47.22,
+              "strict_a_wins": 6,
+              "strict_b_wins": 5,
+              "ties_or_split": 7,
+              "position_consistency_pct": 61.11
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 30.56,
+              "naiverag_win_pct": 69.44,
+              "strict_a_wins": 2,
+              "strict_b_wins": 9,
+              "ties_or_split": 7,
+              "position_consistency_pct": 61.11
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 30.56,
+              "naiverag_win_pct": 69.44,
+              "strict_a_wins": 2,
+              "strict_b_wins": 9,
+              "ties_or_split": 7,
+              "position_consistency_pct": 61.11
+            }
+          }
+        },
+        "scope_VPO_02": {
+          "n": 21,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 35.71,
+              "naiverag_win_pct": 64.29,
+              "strict_a_wins": 4,
+              "strict_b_wins": 10,
+              "ties_or_split": 7,
+              "position_consistency_pct": 66.67
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 42.86,
+              "naiverag_win_pct": 57.14,
+              "strict_a_wins": 4,
+              "strict_b_wins": 7,
+              "ties_or_split": 10,
+              "position_consistency_pct": 52.38
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 38.1,
+              "naiverag_win_pct": 61.9,
+              "strict_a_wins": 5,
+              "strict_b_wins": 10,
+              "ties_or_split": 6,
+              "position_consistency_pct": 71.43
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 38.1,
+              "naiverag_win_pct": 61.9,
+              "strict_a_wins": 5,
+              "strict_b_wins": 10,
+              "ties_or_split": 6,
+              "position_consistency_pct": 71.43
+            }
+          }
+        },
+        "scope_VPO_03": {
+          "n": 21,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 30.95,
+              "naiverag_win_pct": 69.05,
+              "strict_a_wins": 5,
+              "strict_b_wins": 13,
+              "ties_or_split": 3,
+              "position_consistency_pct": 85.71
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 50.0,
+              "naiverag_win_pct": 50.0,
+              "strict_a_wins": 5,
+              "strict_b_wins": 5,
+              "ties_or_split": 11,
+              "position_consistency_pct": 47.62
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 33.33,
+              "naiverag_win_pct": 66.67,
+              "strict_a_wins": 4,
+              "strict_b_wins": 11,
+              "ties_or_split": 6,
+              "position_consistency_pct": 71.43
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 33.33,
+              "naiverag_win_pct": 66.67,
+              "strict_a_wins": 4,
+              "strict_b_wins": 11,
+              "ties_or_split": 6,
+              "position_consistency_pct": 71.43
+            }
+          }
+        },
+        "scope_VPO_01_02": {
+          "n": 39,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 29.49,
+              "naiverag_win_pct": 70.51,
+              "strict_a_wins": 5,
+              "strict_b_wins": 21,
+              "ties_or_split": 13,
+              "position_consistency_pct": 66.67
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 47.44,
+              "naiverag_win_pct": 52.56,
+              "strict_a_wins": 10,
+              "strict_b_wins": 12,
+              "ties_or_split": 17,
+              "position_consistency_pct": 56.41
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 34.62,
+              "naiverag_win_pct": 65.38,
+              "strict_a_wins": 7,
+              "strict_b_wins": 19,
+              "ties_or_split": 13,
+              "position_consistency_pct": 66.67
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 34.62,
+              "naiverag_win_pct": 65.38,
+              "strict_a_wins": 7,
+              "strict_b_wins": 19,
+              "ties_or_split": 13,
+              "position_consistency_pct": 66.67
+            }
+          }
+        },
+        "scope_CROSS": {
+          "n": 24,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 27.08,
+              "naiverag_win_pct": 72.92,
+              "strict_a_wins": 4,
+              "strict_b_wins": 15,
+              "ties_or_split": 5,
+              "position_consistency_pct": 79.17
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 37.5,
+              "naiverag_win_pct": 62.5,
+              "strict_a_wins": 6,
+              "strict_b_wins": 12,
+              "ties_or_split": 6,
+              "position_consistency_pct": 75.0
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 31.25,
+              "naiverag_win_pct": 68.75,
+              "strict_a_wins": 5,
+              "strict_b_wins": 14,
+              "ties_or_split": 5,
+              "position_consistency_pct": 79.17
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 31.25,
+              "naiverag_win_pct": 68.75,
+              "strict_a_wins": 5,
+              "strict_b_wins": 14,
+              "ties_or_split": 5,
+              "position_consistency_pct": 79.17
+            }
+          }
+        }
+      },
+      "inter_judge_agreement": {}
+    },
+    "tagrag_hybrid_vs_tagrag_full": {
+      "method_a": "tagrag_hybrid",
+      "method_b": "tagrag_full",
+      "judges": [
+        "qwen14b"
+      ],
+      "per_judge": {
+        "qwen14b": {
+          "all": {
+            "n": 84,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 20.83,
+                "tagrag_full_win_pct": 79.17,
+                "strict_a_wins": 7,
+                "strict_b_wins": 56,
+                "ties_or_split": 21,
+                "position_consistency_pct": 75.0
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 31.55,
+                "tagrag_full_win_pct": 68.45,
+                "strict_a_wins": 11,
+                "strict_b_wins": 42,
+                "ties_or_split": 31,
+                "position_consistency_pct": 63.1
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 25.0,
+                "tagrag_full_win_pct": 75.0,
+                "strict_a_wins": 9,
+                "strict_b_wins": 51,
+                "ties_or_split": 24,
+                "position_consistency_pct": 71.43
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 25.0,
+                "tagrag_full_win_pct": 75.0,
+                "strict_a_wins": 9,
+                "strict_b_wins": 51,
+                "ties_or_split": 24,
+                "position_consistency_pct": 71.43
+              }
+            }
+          },
+          "group_A": {
+            "n": 60,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 17.5,
+                "tagrag_full_win_pct": 82.5,
+                "strict_a_wins": 3,
+                "strict_b_wins": 42,
+                "ties_or_split": 15,
+                "position_consistency_pct": 75.0
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 28.33,
+                "tagrag_full_win_pct": 71.67,
+                "strict_a_wins": 7,
+                "strict_b_wins": 33,
+                "ties_or_split": 20,
+                "position_consistency_pct": 66.67
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 24.17,
+                "tagrag_full_win_pct": 75.83,
+                "strict_a_wins": 6,
+                "strict_b_wins": 37,
+                "ties_or_split": 17,
+                "position_consistency_pct": 71.67
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 24.17,
+                "tagrag_full_win_pct": 75.83,
+                "strict_a_wins": 6,
+                "strict_b_wins": 37,
+                "ties_or_split": 17,
+                "position_consistency_pct": 71.67
+              }
+            }
+          },
+          "group_B": {
+            "n": 24,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 29.17,
+                "tagrag_full_win_pct": 70.83,
+                "strict_a_wins": 4,
+                "strict_b_wins": 14,
+                "ties_or_split": 6,
+                "position_consistency_pct": 75.0
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 39.58,
+                "tagrag_full_win_pct": 60.42,
+                "strict_a_wins": 4,
+                "strict_b_wins": 9,
+                "ties_or_split": 11,
+                "position_consistency_pct": 54.17
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 27.08,
+                "tagrag_full_win_pct": 72.92,
+                "strict_a_wins": 3,
+                "strict_b_wins": 14,
+                "ties_or_split": 7,
+                "position_consistency_pct": 70.83
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 27.08,
+                "tagrag_full_win_pct": 72.92,
+                "strict_a_wins": 3,
+                "strict_b_wins": 14,
+                "ties_or_split": 7,
+                "position_consistency_pct": 70.83
+              }
+            }
+          },
+          "scope_VPO_01": {
+            "n": 18,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 25.0,
+                "tagrag_full_win_pct": 75.0,
+                "strict_a_wins": 3,
+                "strict_b_wins": 12,
+                "ties_or_split": 3,
+                "position_consistency_pct": 83.33
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 33.33,
+                "tagrag_full_win_pct": 66.67,
+                "strict_a_wins": 4,
+                "strict_b_wins": 10,
+                "ties_or_split": 4,
+                "position_consistency_pct": 77.78
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 30.56,
+                "tagrag_full_win_pct": 69.44,
+                "strict_a_wins": 2,
+                "strict_b_wins": 9,
+                "ties_or_split": 7,
+                "position_consistency_pct": 61.11
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 30.56,
+                "tagrag_full_win_pct": 69.44,
+                "strict_a_wins": 2,
+                "strict_b_wins": 9,
+                "ties_or_split": 7,
+                "position_consistency_pct": 61.11
+              }
+            }
+          },
+          "scope_VPO_02": {
+            "n": 21,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 35.71,
+                "tagrag_full_win_pct": 64.29,
+                "strict_a_wins": 4,
+                "strict_b_wins": 10,
+                "ties_or_split": 7,
+                "position_consistency_pct": 66.67
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 33.33,
+                "tagrag_full_win_pct": 66.67,
+                "strict_a_wins": 3,
+                "strict_b_wins": 10,
+                "ties_or_split": 8,
+                "position_consistency_pct": 61.9
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 28.57,
+                "tagrag_full_win_pct": 71.43,
+                "strict_a_wins": 4,
+                "strict_b_wins": 13,
+                "ties_or_split": 4,
+                "position_consistency_pct": 80.95
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 28.57,
+                "tagrag_full_win_pct": 71.43,
+                "strict_a_wins": 4,
+                "strict_b_wins": 13,
+                "ties_or_split": 4,
+                "position_consistency_pct": 80.95
+              }
+            }
+          },
+          "scope_VPO_03": {
+            "n": 21,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 9.52,
+                "tagrag_full_win_pct": 90.48,
+                "strict_a_wins": 0,
+                "strict_b_wins": 17,
+                "ties_or_split": 4,
+                "position_consistency_pct": 80.95
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 23.81,
+                "tagrag_full_win_pct": 76.19,
+                "strict_a_wins": 1,
+                "strict_b_wins": 12,
+                "ties_or_split": 8,
+                "position_consistency_pct": 61.9
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 9.52,
+                "tagrag_full_win_pct": 90.48,
+                "strict_a_wins": 0,
+                "strict_b_wins": 17,
+                "ties_or_split": 4,
+                "position_consistency_pct": 80.95
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 9.52,
+                "tagrag_full_win_pct": 90.48,
+                "strict_a_wins": 0,
+                "strict_b_wins": 17,
+                "ties_or_split": 4,
+                "position_consistency_pct": 80.95
+              }
+            }
+          },
+          "scope_VPO_01_02": {
+            "n": 39,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 30.77,
+                "tagrag_full_win_pct": 69.23,
+                "strict_a_wins": 7,
+                "strict_b_wins": 22,
+                "ties_or_split": 10,
+                "position_consistency_pct": 74.36
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 33.33,
+                "tagrag_full_win_pct": 66.67,
+                "strict_a_wins": 7,
+                "strict_b_wins": 20,
+                "ties_or_split": 12,
+                "position_consistency_pct": 69.23
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 29.49,
+                "tagrag_full_win_pct": 70.51,
+                "strict_a_wins": 6,
+                "strict_b_wins": 22,
+                "ties_or_split": 11,
+                "position_consistency_pct": 71.79
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 29.49,
+                "tagrag_full_win_pct": 70.51,
+                "strict_a_wins": 6,
+                "strict_b_wins": 22,
+                "ties_or_split": 11,
+                "position_consistency_pct": 71.79
+              }
+            }
+          },
+          "scope_CROSS": {
+            "n": 24,
+            "criteria": {
+              "Comprehensiveness": {
+                "tagrag_hybrid_win_pct": 14.58,
+                "tagrag_full_win_pct": 85.42,
+                "strict_a_wins": 0,
+                "strict_b_wins": 17,
+                "ties_or_split": 7,
+                "position_consistency_pct": 70.83
+              },
+              "Diversity": {
+                "tagrag_hybrid_win_pct": 35.42,
+                "tagrag_full_win_pct": 64.58,
+                "strict_a_wins": 3,
+                "strict_b_wins": 10,
+                "ties_or_split": 11,
+                "position_consistency_pct": 54.17
+              },
+              "Empowerment": {
+                "tagrag_hybrid_win_pct": 31.25,
+                "tagrag_full_win_pct": 68.75,
+                "strict_a_wins": 3,
+                "strict_b_wins": 12,
+                "ties_or_split": 9,
+                "position_consistency_pct": 62.5
+              },
+              "Overall Winner": {
+                "tagrag_hybrid_win_pct": 31.25,
+                "tagrag_full_win_pct": 68.75,
+                "strict_a_wins": 3,
+                "strict_b_wins": 12,
+                "ties_or_split": 9,
+                "position_consistency_pct": 62.5
+              }
+            }
+          }
+        }
+      },
+      "combined_across_judges": {
+        "all": {
+          "n": 84,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 20.83,
+              "tagrag_full_win_pct": 79.17,
+              "strict_a_wins": 7,
+              "strict_b_wins": 56,
+              "ties_or_split": 21,
+              "position_consistency_pct": 75.0
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 31.55,
+              "tagrag_full_win_pct": 68.45,
+              "strict_a_wins": 11,
+              "strict_b_wins": 42,
+              "ties_or_split": 31,
+              "position_consistency_pct": 63.1
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 25.0,
+              "tagrag_full_win_pct": 75.0,
+              "strict_a_wins": 9,
+              "strict_b_wins": 51,
+              "ties_or_split": 24,
+              "position_consistency_pct": 71.43
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 25.0,
+              "tagrag_full_win_pct": 75.0,
+              "strict_a_wins": 9,
+              "strict_b_wins": 51,
+              "ties_or_split": 24,
+              "position_consistency_pct": 71.43
+            }
+          }
+        },
+        "group_A": {
+          "n": 60,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 17.5,
+              "tagrag_full_win_pct": 82.5,
+              "strict_a_wins": 3,
+              "strict_b_wins": 42,
+              "ties_or_split": 15,
+              "position_consistency_pct": 75.0
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 28.33,
+              "tagrag_full_win_pct": 71.67,
+              "strict_a_wins": 7,
+              "strict_b_wins": 33,
+              "ties_or_split": 20,
+              "position_consistency_pct": 66.67
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 24.17,
+              "tagrag_full_win_pct": 75.83,
+              "strict_a_wins": 6,
+              "strict_b_wins": 37,
+              "ties_or_split": 17,
+              "position_consistency_pct": 71.67
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 24.17,
+              "tagrag_full_win_pct": 75.83,
+              "strict_a_wins": 6,
+              "strict_b_wins": 37,
+              "ties_or_split": 17,
+              "position_consistency_pct": 71.67
+            }
+          }
+        },
+        "group_B": {
+          "n": 24,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 29.17,
+              "tagrag_full_win_pct": 70.83,
+              "strict_a_wins": 4,
+              "strict_b_wins": 14,
+              "ties_or_split": 6,
+              "position_consistency_pct": 75.0
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 39.58,
+              "tagrag_full_win_pct": 60.42,
+              "strict_a_wins": 4,
+              "strict_b_wins": 9,
+              "ties_or_split": 11,
+              "position_consistency_pct": 54.17
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 27.08,
+              "tagrag_full_win_pct": 72.92,
+              "strict_a_wins": 3,
+              "strict_b_wins": 14,
+              "ties_or_split": 7,
+              "position_consistency_pct": 70.83
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 27.08,
+              "tagrag_full_win_pct": 72.92,
+              "strict_a_wins": 3,
+              "strict_b_wins": 14,
+              "ties_or_split": 7,
+              "position_consistency_pct": 70.83
+            }
+          }
+        },
+        "scope_VPO_01": {
+          "n": 18,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 25.0,
+              "tagrag_full_win_pct": 75.0,
+              "strict_a_wins": 3,
+              "strict_b_wins": 12,
+              "ties_or_split": 3,
+              "position_consistency_pct": 83.33
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 33.33,
+              "tagrag_full_win_pct": 66.67,
+              "strict_a_wins": 4,
+              "strict_b_wins": 10,
+              "ties_or_split": 4,
+              "position_consistency_pct": 77.78
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 30.56,
+              "tagrag_full_win_pct": 69.44,
+              "strict_a_wins": 2,
+              "strict_b_wins": 9,
+              "ties_or_split": 7,
+              "position_consistency_pct": 61.11
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 30.56,
+              "tagrag_full_win_pct": 69.44,
+              "strict_a_wins": 2,
+              "strict_b_wins": 9,
+              "ties_or_split": 7,
+              "position_consistency_pct": 61.11
+            }
+          }
+        },
+        "scope_VPO_02": {
+          "n": 21,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 35.71,
+              "tagrag_full_win_pct": 64.29,
+              "strict_a_wins": 4,
+              "strict_b_wins": 10,
+              "ties_or_split": 7,
+              "position_consistency_pct": 66.67
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 33.33,
+              "tagrag_full_win_pct": 66.67,
+              "strict_a_wins": 3,
+              "strict_b_wins": 10,
+              "ties_or_split": 8,
+              "position_consistency_pct": 61.9
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 28.57,
+              "tagrag_full_win_pct": 71.43,
+              "strict_a_wins": 4,
+              "strict_b_wins": 13,
+              "ties_or_split": 4,
+              "position_consistency_pct": 80.95
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 28.57,
+              "tagrag_full_win_pct": 71.43,
+              "strict_a_wins": 4,
+              "strict_b_wins": 13,
+              "ties_or_split": 4,
+              "position_consistency_pct": 80.95
+            }
+          }
+        },
+        "scope_VPO_03": {
+          "n": 21,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 9.52,
+              "tagrag_full_win_pct": 90.48,
+              "strict_a_wins": 0,
+              "strict_b_wins": 17,
+              "ties_or_split": 4,
+              "position_consistency_pct": 80.95
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 23.81,
+              "tagrag_full_win_pct": 76.19,
+              "strict_a_wins": 1,
+              "strict_b_wins": 12,
+              "ties_or_split": 8,
+              "position_consistency_pct": 61.9
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 9.52,
+              "tagrag_full_win_pct": 90.48,
+              "strict_a_wins": 0,
+              "strict_b_wins": 17,
+              "ties_or_split": 4,
+              "position_consistency_pct": 80.95
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 9.52,
+              "tagrag_full_win_pct": 90.48,
+              "strict_a_wins": 0,
+              "strict_b_wins": 17,
+              "ties_or_split": 4,
+              "position_consistency_pct": 80.95
+            }
+          }
+        },
+        "scope_VPO_01_02": {
+          "n": 39,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 30.77,
+              "tagrag_full_win_pct": 69.23,
+              "strict_a_wins": 7,
+              "strict_b_wins": 22,
+              "ties_or_split": 10,
+              "position_consistency_pct": 74.36
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 33.33,
+              "tagrag_full_win_pct": 66.67,
+              "strict_a_wins": 7,
+              "strict_b_wins": 20,
+              "ties_or_split": 12,
+              "position_consistency_pct": 69.23
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 29.49,
+              "tagrag_full_win_pct": 70.51,
+              "strict_a_wins": 6,
+              "strict_b_wins": 22,
+              "ties_or_split": 11,
+              "position_consistency_pct": 71.79
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 29.49,
+              "tagrag_full_win_pct": 70.51,
+              "strict_a_wins": 6,
+              "strict_b_wins": 22,
+              "ties_or_split": 11,
+              "position_consistency_pct": 71.79
+            }
+          }
+        },
+        "scope_CROSS": {
+          "n": 24,
+          "criteria": {
+            "Comprehensiveness": {
+              "tagrag_hybrid_win_pct": 14.58,
+              "tagrag_full_win_pct": 85.42,
+              "strict_a_wins": 0,
+              "strict_b_wins": 17,
+              "ties_or_split": 7,
+              "position_consistency_pct": 70.83
+            },
+            "Diversity": {
+              "tagrag_hybrid_win_pct": 35.42,
+              "tagrag_full_win_pct": 64.58,
+              "strict_a_wins": 3,
+              "strict_b_wins": 10,
+              "ties_or_split": 11,
+              "position_consistency_pct": 54.17
+            },
+            "Empowerment": {
+              "tagrag_hybrid_win_pct": 31.25,
+              "tagrag_full_win_pct": 68.75,
+              "strict_a_wins": 3,
+              "strict_b_wins": 12,
+              "ties_or_split": 9,
+              "position_consistency_pct": 62.5
+            },
+            "Overall Winner": {
+              "tagrag_hybrid_win_pct": 31.25,
+              "tagrag_full_win_pct": 68.75,
+              "strict_a_wins": 3,
+              "strict_b_wins": 12,
+              "ties_or_split": 9,
+              "position_consistency_pct": 62.5
+            }
+          }
+        }
+      },
+      "inter_judge_agreement": {}
     }
   },
   "global_inter_judge_agreement": {
@@ -9292,6 +11424,11 @@
       }
     ],
     "group_b_top_method_by_lexical_kfr": [
+      [
+        "tagrag_hybrid",
+        0.5859,
+        0.1447
+      ],
       [
         "naiverag",
         0.5455,
