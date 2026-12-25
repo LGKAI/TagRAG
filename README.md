@@ -75,13 +75,15 @@ Project1_TagRAG/
 │   ├── stage4_build_efficiency_table.py           # Stage 4: Tổng hợp bảng so sánh Performance–Efficiency
 │   ├── stage5_analyze_results.py                  # Stage 5: Tổng hợp định lượng, kiểm tra checksum & vẽ biểu đồ (300 DPI)
 │   ├── stage5_audit_ocr_merges.py                 # Stage 5: Kiểm toán Context-Gated + Frequency-Guided OCR Merge
-│   └── stage5_tagrag_hybrid.py                    # Stage 5: TagRAG-Hybrid (Summary + NaiveRAG Source Spans)
+│   ├── stage5_tagrag_hybrid.py                    # Stage 5: TagRAG-Hybrid (Summary + NaiveRAG Source Spans)
+│   └── stage5_extra_experiments.py                # Stage 5: Mở rộng VPO_04 (tăng dần v3->v4) & EXT_01 (đa miền AI/NLP)
 ├── notebooks/
 │   ├── stage1_kaggle_tagrag_build.ipynb           # Kaggle T4 x2: Build đồ thị TagRAG tăng dần v1 -> v3 & phân tích DAG
 │   ├── stage2_kaggle_baselines_and_infer.ipynb    # Kaggle T4 x2: TagRAG Inference, Ablation & NaiveRAG Baseline
 │   ├── stage3_kaggle_lightrag_baseline.ipynb      # Kaggle T4 x2: Chạy LightRAG baseline (hỗ trợ resume)
 │   ├── stage4_kaggle_evaluation.ipynb             # Kaggle T4 x2: Đánh giá Lớp 1 + 2 Open-Weights Judges + Tổng hợp
-│   └── stage5_kaggle_tagrag_hybrid.ipynb          # Kaggle T4 x2: Suy luận & chấm điểm TagRAG-Hybrid
+│   ├── stage5_kaggle_tagrag_hybrid.ipynb          # Kaggle T4 x2: Suy luận & chấm điểm TagRAG-Hybrid trên CV04
+│   └── stage5_kaggle_extra_experiments.ipynb      # Kaggle T4 x2: Kiểm chứng VPO_04 (v3->v4) & EXT_01 (đa miền)
 ├── outputs/
 │   ├── graph/                                     # Đồ thị, thống kê xây dựng và sơ đồ DAG
 │   ├── inference/                                 # Câu trả lời và thống kê các phương pháp (đã có zeroshot)
