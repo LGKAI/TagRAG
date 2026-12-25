@@ -190,7 +190,9 @@ def validate_stage4_inputs(questions, methods):
 def clean_markdown(text: str) -> str:
     """Strip Markdown syntax while preserving Vietnamese text and numbers."""
     text = unicodedata.normalize("NFC", text or "")
-    text = re.sub(r"```.*?```", " ", text, flags=re.DOTALL)
+    # Unwrap fenced markdown/text blocks instead of erasing wrapped prose
+    text = re.sub(r"```[a-zA-Z0-9_-]*\s*", " ", text)
+    text = text.replace("```", " ")
     text = re.sub(r"^#{1,6}\s*", "", text, flags=re.MULTILINE)
     text = re.sub(r"[*_`~>|]", " ", text)
     text = re.sub(r"\s+", " ", text).strip()

@@ -320,13 +320,14 @@ def evaluate_extra_outputs(
     device: str = "cuda:0",
     judge_client: Any | None = None,
     judge_tag: str = "qwen14b",
+    reuse_cached_auto: bool = False,
 ) -> dict[str, Any]:
     """Compute Layer 1 metrics (per-scope & overall) and optional swapped Layer 2 Judge."""
     out_dir.mkdir(parents=True, exist_ok=True)
     scopes = ["VPO_04", "EXT_01"]
 
     auto_cache_path = out_dir / "extra_eval_auto.json"
-    if judge_client is not None and auto_cache_path.is_file():
+    if (judge_client is not None or reuse_cached_auto) and auto_cache_path.is_file():
         cached = json.loads(auto_cache_path.read_text(encoding="utf-8"))
         auto_all = cached["overall"]
         auto_by_scope = cached["by_scope"]
@@ -384,10 +385,10 @@ def evaluate_extra_outputs(
             losses_both = 0
             consistent = 0
             for v in sub:
-                res_o = v.get("criteria", {}).get("Overall Winner", {})
-                w_fwd = res_o.get("forward_winner_method")
-                w_bwd = res_o.get("backward_winner_method")
-                if w_fwd == w_bwd:
+                res_o = v.get("combined", {}).get("Overall Winner", {})
+                w_fwd = res_o.get("forward_winner")
+                w_bwd = res_o.get("backward_winner")
+                if res_o.get("consistent") is True or (w_fwd and w_fwd == w_bwd):
                     consistent += 1
                 if w_fwd == m_a and w_bwd == m_a:
                     pts += 1.0
@@ -490,7 +491,7 @@ def evaluate_extra_outputs(
 
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description="Stage 5 Extra Experiments (VPO_04 incremental v3->v4 & EXT_01 cross-domain).")
-    p.add_argument("--stage", choices=["build_and_infer", "eval_auto", "judge", "all_offline"], default="build_and_infer")
+    p.add_argument("--stage", choices=["build_and_infer", "eval_auto", "judge", "aggregate", "all_offline"], default="build_and_infer")
     p.add_argument("--config", type=Path, default=Path("config.json"))
     p.add_argument("--extra-dir", type=Path, default=Path("data/extra"))
     p.add_argument("--base-chunks", type=Path, default=Path("data/processed/corpus_chunks.jsonl"))
@@ -599,7 +600,7 @@ def main(argv: list[str] | None = None) -> None:
         print("[stage5_extra] Build & inference complete.", flush=True)
 
     # Collect saved method rows for evaluation
-    if args.stage in ("eval_auto", "judge", "all_offline"):
+    if args.stage in ("eval_auto", "judge", "aggregate", "all_offline"):
         all_methods: dict[str, dict[str, dict[str, Any]]] = {m: {} for m in ("zeroshot", "naiverag", "tagrag_full", "tagrag_hybrid")}
         for prefix in ("vpo04", "ext01"):
             for m in all_methods:
@@ -623,10 +624,11 @@ def main(argv: list[str] | None = None) -> None:
             active_qs,
             all_methods,
             args.outputs_dir,
-            skip_gpu_metrics=(args.mock or args.stage == "all_offline"),
+            skip_gpu_metrics=(args.mock or args.stage in ("all_offline", "aggregate")),
             device=args.device,
             judge_client=j_client,
             judge_tag=args.judge_tag,
+            reuse_cached_auto=(args.stage == "aggregate"),
         )
         print(f"[stage5_extra] Saved evaluation summary & report to {args.outputs_dir}", flush=True)
 

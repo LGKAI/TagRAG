@@ -1,0 +1,20 @@
+{
+  "VPO_04": {
+    "scope": "VPO_04",
+    "num_questions": 8,
+    "num_naive_chunks": 837,
+    "zeroshot_wall_sec": 33.827,
+    "naiverag_wall_sec": 39.851,
+    "tagrag_full_wall_sec": 66.8879,
+    "tagrag_hybrid_wall_sec": 76.169
+  },
+  "EXT_01": {
+    "scope": "EXT_01",
+    "num_questions": 8,
+    "num_naive_chunks": 59,
+    "zeroshot_wall_sec": 33.721,
+    "naiverag_wall_sec": 38.905,
+    "tagrag_full_wall_sec": 61.957,
+    "tagrag_hybrid_wall_sec": 73.76
+  }
+}

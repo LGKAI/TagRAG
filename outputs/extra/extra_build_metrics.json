@@ -1,0 +1,84 @@
+{
+  "VPO_04": {
+    "round": "v4_add_vpo04",
+    "num_chunks_in_round": 91,
+    "elapsed_sec": 2508.776,
+    "llm_stats": {
+      "total_calls": 1384,
+      "failed_calls": 0,
+      "prompt_tokens": 1045916,
+      "completion_tokens": 351150,
+      "total_latency_sec": 17870.292736162002
+    },
+    "graph_counts": {
+      "Vo": 4010,
+      "Eo": 4830,
+      "Vd": 5209,
+      "Ed": 5652,
+      "Eod": 4010,
+      "max_dag_depth": 3,
+      "is_valid_dag": true
+    },
+    "improvements": {
+      "ocr_merges_total": 500,
+      "cycles_prevented_total": 107
+    },
+    "fusion_counts": {
+      "new_domains_fused": 534,
+      "existing_domains_resummarized": 162,
+      "unchanged_domains_skipped": 4513
+    },
+    "parse_quality": {
+      "parse_success_chunks": 91,
+      "parse_error_chunks": 0
+    },
+    "artifacts_dir": "artifacts/extra/tagrag_v4_vpo04",
+    "mode": "incremental_v3_to_v4",
+    "prev_snapshot": {
+      "restored_from": "artifacts/tagrag_v3",
+      "prev_Vo": 3575,
+      "prev_Vd": 4675,
+      "prev_Ed": 5066,
+      "prev_ocr_merges": 387
+    },
+    "reuse_rate_pct": 96.53,
+    "nguyen_du_new_merges": []
+  },
+  "EXT_01": {
+    "round": "ext01_standalone",
+    "num_chunks_in_round": 59,
+    "elapsed_sec": 1454.53,
+    "llm_stats": {
+      "total_calls": 982,
+      "failed_calls": 0,
+      "prompt_tokens": 670113,
+      "completion_tokens": 236778,
+      "total_latency_sec": 11724.583547843999
+    },
+    "graph_counts": {
+      "Vo": 377,
+      "Eo": 373,
+      "Vd": 546,
+      "Ed": 619,
+      "Eod": 377,
+      "max_dag_depth": 4,
+      "is_valid_dag": true
+    },
+    "improvements": {
+      "ocr_merges_total": 14,
+      "cycles_prevented_total": 2
+    },
+    "fusion_counts": {
+      "new_domains_fused": 546,
+      "existing_domains_resummarized": 0,
+      "unchanged_domains_skipped": 0
+    },
+    "parse_quality": {
+      "parse_success_chunks": 59,
+      "parse_error_chunks": 0
+    },
+    "artifacts_dir": "artifacts/extra/tagrag_ext01",
+    "mode": "cross_domain_standalone",
+    "root_domain": "TRÍ TUỆ NHÂN TẠO VÀ XỬ LÝ NGÔN NGỮ TỰ NHIÊN"
+  }
+}

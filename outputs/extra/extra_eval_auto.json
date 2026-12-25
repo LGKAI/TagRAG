@@ -1,0 +1,1020 @@
+{
+  "overall": {
+    "group_b_count": 8,
+    "total_key_facts": 28,
+    "rouge_tokenizer": "vietnamese_unicode_word_nfc (clean_markdown + lower + [0-9a-zà-ỹ]+)",
+    "bertscore_model": null,
+    "bge_model": null,
+    "methods": {
+      "zeroshot": {
+        "num_questions": 8,
+        "num_key_facts": 28,
+        "rouge_l": {
+          "precision": 0.0833,
+          "recall": 0.3697,
+          "f1": 0.1328
+        },
+        "bertscore": {
+          "precision": 0.8266,
+          "recall": 0.8638,
+          "f1": 0.8447,
+          "model": "xlm-roberta-large"
+        },
+        "bge_m3_ref_cosine": 0.7554,
+        "key_fact_lexical_recall": 0.8214,
+        "key_fact_lexical_hits": 23,
+        "key_fact_lexical_avg_score": 0.6479,
+        "key_fact_semantic_recall": 0.25,
+        "key_fact_semantic_hits": 7,
+        "key_fact_semantic_mean_max_cos": 0.6435,
+        "semantic_fact_threshold": 0.72,
+        "per_question": [
+          {
+            "qid": "qx_005",
+            "scope": "VPO_04",
+            "rouge_l_f1": 0.1089,
+            "rouge_l_recall": 0.3173,
+            "key_fact_lex_hits": 4,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 4,
+            "bge_ref_cosine": null,
+            "pred_words": 502
+          },
+          {
+            "qid": "qx_006",
+            "scope": "VPO_04",
+            "rouge_l_f1": 0.0527,
+            "rouge_l_recall": 0.1296,
+            "key_fact_lex_hits": 2,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 4,
+            "bge_ref_cosine": null,
+            "pred_words": 423
+          },
+          {
+            "qid": "qx_007",
+            "scope": "VPO_04",
+            "rouge_l_f1": 0.0924,
+            "rouge_l_recall": 0.2826,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 4,
+            "bge_ref_cosine": null,
+            "pred_words": 471
+          },
+          {
+            "qid": "qx_008",
+            "scope": "VPO_04",
+            "rouge_l_f1": 0.1106,
+            "rouge_l_recall": 0.3205,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 4,
+            "bge_ref_cosine": null,
+            "pred_words": 374
+          },
+          {
+            "qid": "qx_013",
+            "scope": "EXT_01",
+            "rouge_l_f1": 0.3052,
+            "rouge_l_recall": 0.5135,
+            "key_fact_lex_hits": 2,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 3,
+            "bge_ref_cosine": null,
+            "pred_words": 175
+          },
+          {
+            "qid": "qx_014",
+            "scope": "EXT_01",
+            "rouge_l_f1": 0.1384,
+            "rouge_l_recall": 0.4783,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 3,
+            "bge_ref_cosine": null,
+            "pred_words": 544
+          },
+          {
+            "qid": "qx_015",
+            "scope": "EXT_01",
+            "rouge_l_f1": 0.122,
+            "rouge_l_recall": 0.4648,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 3,
+            "bge_ref_cosine": null,
+            "pred_words": 470
+          },
+          {
+            "qid": "qx_016",
+            "scope": "EXT_01",
+            "rouge_l_f1": 0.1321,
+            "rouge_l_recall": 0.4512,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 3,
+            "bge_ref_cosine": null,
+            "pred_words": 478
+          }
+        ]
+      },
+      "naiverag": {
+        "num_questions": 8,
+        "num_key_facts": 28,
+        "rouge_l": {
+          "precision": 0.0755,
+          "recall": 0.4634,
+          "f1": 0.1293
+        },
+        "bertscore": {
+          "precision": 0.8322,
+          "recall": 0.8763,
+          "f1": 0.8536,
+          "model": "xlm-roberta-large"
+        },
+        "bge_m3_ref_cosine": 0.7914,
+        "key_fact_lexical_recall": 0.8929,
+        "key_fact_lexical_hits": 25,
+        "key_fact_lexical_avg_score": 0.7526,
+        "key_fact_semantic_recall": 0.4643,
+        "key_fact_semantic_hits": 13,
+        "key_fact_semantic_mean_max_cos": 0.684,
+        "semantic_fact_threshold": 0.72,
+        "per_question": [
+          {
+            "qid": "qx_005",
+            "scope": "VPO_04",
+            "rouge_l_f1": 0.1327,
+            "rouge_l_recall": 0.375,
+            "key_fact_lex_hits": 4,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 4,
+            "bge_ref_cosine": null,
+            "pred_words": 484
+          },
+          {
+            "qid": "qx_006",
+            "scope": "VPO_04",
+            "rouge_l_f1": 0.1104,
+            "rouge_l_recall": 0.3056,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 4,
+            "bge_ref_cosine": null,
+            "pred_words": 490
+          },
+          {
+            "qid": "qx_007",
+            "scope": "VPO_04",
+            "rouge_l_f1": 0.092,
+            "rouge_l_recall": 0.2935,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 4,
+            "bge_ref_cosine": null,
+            "pred_words": 495
+          },
+          {
+            "qid": "qx_008",
+            "scope": "VPO_04",
+            "rouge_l_f1": 0.0857,
+            "rouge_l_recall": 0.3333,
+            "key_fact_lex_hits": 4,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 4,
+            "bge_ref_cosine": null,
+            "pred_words": 529
+          },
+          {
+            "qid": "qx_013",
+            "scope": "EXT_01",
+            "rouge_l_f1": 0.2097,
+            "rouge_l_recall": 0.7568,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 3,
+            "bge_ref_cosine": null,
+            "pred_words": 460
+          },
+          {
+            "qid": "qx_014",
+            "scope": "EXT_01",
+            "rouge_l_f1": 0.1169,
+            "rouge_l_recall": 0.4022,
+            "key_fact_lex_hits": 2,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 3,
+            "bge_ref_cosine": null,
+            "pred_words": 541
+          },
+          {
+            "qid": "qx_015",
+            "scope": "EXT_01",
+            "rouge_l_f1": 0.155,
+            "rouge_l_recall": 0.7042,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 3,
+            "bge_ref_cosine": null,
+            "pred_words": 574
+          },
+          {
+            "qid": "qx_016",
+            "scope": "EXT_01",
+            "rouge_l_f1": 0.1323,
+            "rouge_l_recall": 0.5366,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 3,
+            "bge_ref_cosine": null,
+            "pred_words": 583
+          }
+        ]
+      },
+      "tagrag_full": {
+        "num_questions": 8,
+        "num_key_facts": 28,
+        "rouge_l": {
+          "precision": 0.0725,
+          "recall": 0.4431,
+          "f1": 0.1243
+        },
+        "bertscore": {
+          "precision": 0.8285,
+          "recall": 0.8673,
+          "f1": 0.8474,
+          "model": "xlm-roberta-large"
+        },
+        "bge_m3_ref_cosine": 0.7706,
+        "key_fact_lexical_recall": 0.9643,
+        "key_fact_lexical_hits": 27,
+        "key_fact_lexical_avg_score": 0.7235,
+        "key_fact_semantic_recall": 0.3214,
+        "key_fact_semantic_hits": 9,
+        "key_fact_semantic_mean_max_cos": 0.6758,
+        "semantic_fact_threshold": 0.72,
+        "per_question": [
+          {
+            "qid": "qx_005",
+            "scope": "VPO_04",
+            "rouge_l_f1": 0.1056,
+            "rouge_l_recall": 0.3269,
+            "key_fact_lex_hits": 4,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 4,
+            "bge_ref_cosine": null,
+            "pred_words": 540
+          },
+          {
+            "qid": "qx_006",
+            "scope": "VPO_04",
+            "rouge_l_f1": 0.096,
+            "rouge_l_recall": 0.2778,
+            "key_fact_lex_hits": 4,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 4,
+            "bge_ref_cosine": null,
+            "pred_words": 517
+          },
+          {
+            "qid": "qx_007",
+            "scope": "VPO_04",
+            "rouge_l_f1": 0.0792,
+            "rouge_l_recall": 0.2609,
+            "key_fact_lex_hits": 4,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 4,
+            "bge_ref_cosine": null,
+            "pred_words": 514
+          },
+          {
+            "qid": "qx_008",
+            "scope": "VPO_04",
+            "rouge_l_f1": 0.1042,
+            "rouge_l_recall": 0.3846,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 4,
+            "bge_ref_cosine": null,
+            "pred_words": 498
+          },
+          {
+            "qid": "qx_013",
+            "scope": "EXT_01",
+            "rouge_l_f1": 0.1949,
+            "rouge_l_recall": 0.7297,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 3,
+            "bge_ref_cosine": null,
+            "pred_words": 480
+          },
+          {
+            "qid": "qx_014",
+            "scope": "EXT_01",
+            "rouge_l_f1": 0.15,
+            "rouge_l_recall": 0.4891,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 3,
+            "bge_ref_cosine": null,
+            "pred_words": 508
+          },
+          {
+            "qid": "qx_015",
+            "scope": "EXT_01",
+            "rouge_l_f1": 0.1318,
+            "rouge_l_recall": 0.5634,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 3,
+            "bge_ref_cosine": null,
+            "pred_words": 536
+          },
+          {
+            "qid": "qx_016",
+            "scope": "EXT_01",
+            "rouge_l_f1": 0.1327,
+            "rouge_l_recall": 0.5122,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 3,
+            "bge_ref_cosine": null,
+            "pred_words": 551
+          }
+        ]
+      },
+      "tagrag_hybrid": {
+        "num_questions": 8,
+        "num_key_facts": 28,
+        "rouge_l": {
+          "precision": 0.0955,
+          "recall": 0.4396,
+          "f1": 0.1541
+        },
+        "bertscore": null,
+        "bge_m3_ref_cosine": null,
+        "key_fact_lexical_recall": 0.9643,
+        "key_fact_lexical_hits": 27,
+        "key_fact_lexical_avg_score": 0.7563,
+        "key_fact_semantic_recall": null,
+        "key_fact_semantic_hits": null,
+        "key_fact_semantic_mean_max_cos": null,
+        "semantic_fact_threshold": 0.72,
+        "per_question": [
+          {
+            "qid": "qx_005",
+            "scope": "VPO_04",
+            "rouge_l_f1": 0.1368,
+            "rouge_l_recall": 0.3269,
+            "key_fact_lex_hits": 4,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 4,
+            "bge_ref_cosine": null,
+            "pred_words": 393
+          },
+          {
+            "qid": "qx_006",
+            "scope": "VPO_04",
+            "rouge_l_f1": 0.1174,
+            "rouge_l_recall": 0.25,
+            "key_fact_lex_hits": 4,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 4,
+            "bge_ref_cosine": null,
+            "pred_words": 352
+          },
+          {
+            "qid": "qx_007",
+            "scope": "VPO_04",
+            "rouge_l_f1": 0.1293,
+            "rouge_l_recall": 0.3261,
+            "key_fact_lex_hits": 4,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 4,
+            "bge_ref_cosine": null,
+            "pred_words": 372
+          },
+          {
+            "qid": "qx_008",
+            "scope": "VPO_04",
+            "rouge_l_f1": 0.1101,
+            "rouge_l_recall": 0.3718,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 4,
+            "bge_ref_cosine": null,
+            "pred_words": 449
+          },
+          {
+            "qid": "qx_013",
+            "scope": "EXT_01",
+            "rouge_l_f1": 0.2976,
+            "rouge_l_recall": 0.5811,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 3,
+            "bge_ref_cosine": null,
+            "pred_words": 215
+          },
+          {
+            "qid": "qx_014",
+            "scope": "EXT_01",
+            "rouge_l_f1": 0.1631,
+            "rouge_l_recall": 0.5435,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 3,
+            "bge_ref_cosine": null,
+            "pred_words": 521
+          },
+          {
+            "qid": "qx_015",
+            "scope": "EXT_01",
+            "rouge_l_f1": 0.138,
+            "rouge_l_recall": 0.6056,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 3,
+            "bge_ref_cosine": null,
+            "pred_words": 552
+          },
+          {
+            "qid": "qx_016",
+            "scope": "EXT_01",
+            "rouge_l_f1": 0.1407,
+            "rouge_l_recall": 0.5122,
+            "key_fact_lex_hits": 3,
+            "key_fact_sem_hits": null,
+            "num_key_facts": 3,
+            "bge_ref_cosine": null,
+            "pred_words": 515
+          }
+        ]
+      }
+    }
+  },
+  "by_scope": {
+    "VPO_04": {
+      "group_b_count": 4,
+      "total_key_facts": 16,
+      "rouge_tokenizer": "vietnamese_unicode_word_nfc (clean_markdown + lower + [0-9a-zà-ỹ]+)",
+      "bertscore_model": null,
+      "bge_model": null,
+      "methods": {
+        "zeroshot": {
+          "num_questions": 4,
+          "num_key_facts": 16,
+          "rouge_l": {
+            "precision": 0.0552,
+            "recall": 0.2625,
+            "f1": 0.0912
+          },
+          "bertscore": {
+            "precision": 0.8201,
+            "recall": 0.8435,
+            "f1": 0.8316,
+            "model": "xlm-roberta-large"
+          },
+          "bge_m3_ref_cosine": 0.7079,
+          "key_fact_lexical_recall": 0.75,
+          "key_fact_lexical_hits": 12,
+          "key_fact_lexical_avg_score": 0.5736,
+          "key_fact_semantic_recall": 0.125,
+          "key_fact_semantic_hits": 2,
+          "key_fact_semantic_mean_max_cos": 0.606,
+          "semantic_fact_threshold": 0.72,
+          "per_question": [
+            {
+              "qid": "qx_005",
+              "scope": "VPO_04",
+              "rouge_l_f1": 0.1089,
+              "rouge_l_recall": 0.3173,
+              "key_fact_lex_hits": 4,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 4,
+              "bge_ref_cosine": null,
+              "pred_words": 502
+            },
+            {
+              "qid": "qx_006",
+              "scope": "VPO_04",
+              "rouge_l_f1": 0.0527,
+              "rouge_l_recall": 0.1296,
+              "key_fact_lex_hits": 2,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 4,
+              "bge_ref_cosine": null,
+              "pred_words": 423
+            },
+            {
+              "qid": "qx_007",
+              "scope": "VPO_04",
+              "rouge_l_f1": 0.0924,
+              "rouge_l_recall": 0.2826,
+              "key_fact_lex_hits": 3,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 4,
+              "bge_ref_cosine": null,
+              "pred_words": 471
+            },
+            {
+              "qid": "qx_008",
+              "scope": "VPO_04",
+              "rouge_l_f1": 0.1106,
+              "rouge_l_recall": 0.3205,
+              "key_fact_lex_hits": 3,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 4,
+              "bge_ref_cosine": null,
+              "pred_words": 374
+            }
+          ]
+        },
+        "naiverag": {
+          "num_questions": 4,
+          "num_key_facts": 16,
+          "rouge_l": {
+            "precision": 0.0629,
+            "recall": 0.3268,
+            "f1": 0.1052
+          },
+          "bertscore": {
+            "precision": 0.826,
+            "recall": 0.859,
+            "f1": 0.8422,
+            "model": "xlm-roberta-large"
+          },
+          "bge_m3_ref_cosine": 0.7526,
+          "key_fact_lexical_recall": 0.875,
+          "key_fact_lexical_hits": 14,
+          "key_fact_lexical_avg_score": 0.6857,
+          "key_fact_semantic_recall": 0.375,
+          "key_fact_semantic_hits": 6,
+          "key_fact_semantic_mean_max_cos": 0.6526,
+          "semantic_fact_threshold": 0.72,
+          "per_question": [
+            {
+              "qid": "qx_005",
+              "scope": "VPO_04",
+              "rouge_l_f1": 0.1327,
+              "rouge_l_recall": 0.375,
+              "key_fact_lex_hits": 4,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 4,
+              "bge_ref_cosine": null,
+              "pred_words": 484
+            },
+            {
+              "qid": "qx_006",
+              "scope": "VPO_04",
+              "rouge_l_f1": 0.1104,
+              "rouge_l_recall": 0.3056,
+              "key_fact_lex_hits": 3,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 4,
+              "bge_ref_cosine": null,
+              "pred_words": 490
+            },
+            {
+              "qid": "qx_007",
+              "scope": "VPO_04",
+              "rouge_l_f1": 0.092,
+              "rouge_l_recall": 0.2935,
+              "key_fact_lex_hits": 3,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 4,
+              "bge_ref_cosine": null,
+              "pred_words": 495
+            },
+            {
+              "qid": "qx_008",
+              "scope": "VPO_04",
+              "rouge_l_f1": 0.0857,
+              "rouge_l_recall": 0.3333,
+              "key_fact_lex_hits": 4,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 4,
+              "bge_ref_cosine": null,
+              "pred_words": 529
+            }
+          ]
+        },
+        "tagrag_full": {
+          "num_questions": 4,
+          "num_key_facts": 16,
+          "rouge_l": {
+            "precision": 0.057,
+            "recall": 0.3125,
+            "f1": 0.0962
+          },
+          "bertscore": {
+            "precision": 0.8195,
+            "recall": 0.8499,
+            "f1": 0.8344,
+            "model": "xlm-roberta-large"
+          },
+          "bge_m3_ref_cosine": 0.7262,
+          "key_fact_lexical_recall": 0.9375,
+          "key_fact_lexical_hits": 15,
+          "key_fact_lexical_avg_score": 0.6631,
+          "key_fact_semantic_recall": 0.1875,
+          "key_fact_semantic_hits": 3,
+          "key_fact_semantic_mean_max_cos": 0.6386,
+          "semantic_fact_threshold": 0.72,
+          "per_question": [
+            {
+              "qid": "qx_005",
+              "scope": "VPO_04",
+              "rouge_l_f1": 0.1056,
+              "rouge_l_recall": 0.3269,
+              "key_fact_lex_hits": 4,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 4,
+              "bge_ref_cosine": null,
+              "pred_words": 540
+            },
+            {
+              "qid": "qx_006",
+              "scope": "VPO_04",
+              "rouge_l_f1": 0.096,
+              "rouge_l_recall": 0.2778,
+              "key_fact_lex_hits": 4,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 4,
+              "bge_ref_cosine": null,
+              "pred_words": 517
+            },
+            {
+              "qid": "qx_007",
+              "scope": "VPO_04",
+              "rouge_l_f1": 0.0792,
+              "rouge_l_recall": 0.2609,
+              "key_fact_lex_hits": 4,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 4,
+              "bge_ref_cosine": null,
+              "pred_words": 514
+            },
+            {
+              "qid": "qx_008",
+              "scope": "VPO_04",
+              "rouge_l_f1": 0.1042,
+              "rouge_l_recall": 0.3846,
+              "key_fact_lex_hits": 3,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 4,
+              "bge_ref_cosine": null,
+              "pred_words": 498
+            }
+          ]
+        },
+        "tagrag_hybrid": {
+          "num_questions": 4,
+          "num_key_facts": 16,
+          "rouge_l": {
+            "precision": 0.0771,
+            "recall": 0.3187,
+            "f1": 0.1234
+          },
+          "bertscore": null,
+          "bge_m3_ref_cosine": null,
+          "key_fact_lexical_recall": 0.9375,
+          "key_fact_lexical_hits": 15,
+          "key_fact_lexical_avg_score": 0.6632,
+          "key_fact_semantic_recall": null,
+          "key_fact_semantic_hits": null,
+          "key_fact_semantic_mean_max_cos": null,
+          "semantic_fact_threshold": 0.72,
+          "per_question": [
+            {
+              "qid": "qx_005",
+              "scope": "VPO_04",
+              "rouge_l_f1": 0.1368,
+              "rouge_l_recall": 0.3269,
+              "key_fact_lex_hits": 4,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 4,
+              "bge_ref_cosine": null,
+              "pred_words": 393
+            },
+            {
+              "qid": "qx_006",
+              "scope": "VPO_04",
+              "rouge_l_f1": 0.1174,
+              "rouge_l_recall": 0.25,
+              "key_fact_lex_hits": 4,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 4,
+              "bge_ref_cosine": null,
+              "pred_words": 352
+            },
+            {
+              "qid": "qx_007",
+              "scope": "VPO_04",
+              "rouge_l_f1": 0.1293,
+              "rouge_l_recall": 0.3261,
+              "key_fact_lex_hits": 4,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 4,
+              "bge_ref_cosine": null,
+              "pred_words": 372
+            },
+            {
+              "qid": "qx_008",
+              "scope": "VPO_04",
+              "rouge_l_f1": 0.1101,
+              "rouge_l_recall": 0.3718,
+              "key_fact_lex_hits": 3,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 4,
+              "bge_ref_cosine": null,
+              "pred_words": 449
+            }
+          ]
+        }
+      }
+    },
+    "EXT_01": {
+      "group_b_count": 4,
+      "total_key_facts": 12,
+      "rouge_tokenizer": "vietnamese_unicode_word_nfc (clean_markdown + lower + [0-9a-zà-ỹ]+)",
+      "bertscore_model": null,
+      "bge_model": null,
+      "methods": {
+        "zeroshot": {
+          "num_questions": 4,
+          "num_key_facts": 12,
+          "rouge_l": {
+            "precision": 0.1114,
+            "recall": 0.4769,
+            "f1": 0.1744
+          },
+          "bertscore": {
+            "precision": 0.8331,
+            "recall": 0.8842,
+            "f1": 0.8579,
+            "model": "xlm-roberta-large"
+          },
+          "bge_m3_ref_cosine": 0.803,
+          "key_fact_lexical_recall": 0.9167,
+          "key_fact_lexical_hits": 11,
+          "key_fact_lexical_avg_score": 0.7469,
+          "key_fact_semantic_recall": 0.4167,
+          "key_fact_semantic_hits": 5,
+          "key_fact_semantic_mean_max_cos": 0.6935,
+          "semantic_fact_threshold": 0.72,
+          "per_question": [
+            {
+              "qid": "qx_013",
+              "scope": "EXT_01",
+              "rouge_l_f1": 0.3052,
+              "rouge_l_recall": 0.5135,
+              "key_fact_lex_hits": 2,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 3,
+              "bge_ref_cosine": null,
+              "pred_words": 175
+            },
+            {
+              "qid": "qx_014",
+              "scope": "EXT_01",
+              "rouge_l_f1": 0.1384,
+              "rouge_l_recall": 0.4783,
+              "key_fact_lex_hits": 3,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 3,
+              "bge_ref_cosine": null,
+              "pred_words": 544
+            },
+            {
+              "qid": "qx_015",
+              "scope": "EXT_01",
+              "rouge_l_f1": 0.122,
+              "rouge_l_recall": 0.4648,
+              "key_fact_lex_hits": 3,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 3,
+              "bge_ref_cosine": null,
+              "pred_words": 470
+            },
+            {
+              "qid": "qx_016",
+              "scope": "EXT_01",
+              "rouge_l_f1": 0.1321,
+              "rouge_l_recall": 0.4512,
+              "key_fact_lex_hits": 3,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 3,
+              "bge_ref_cosine": null,
+              "pred_words": 478
+            }
+          ]
+        },
+        "naiverag": {
+          "num_questions": 4,
+          "num_key_facts": 12,
+          "rouge_l": {
+            "precision": 0.0882,
+            "recall": 0.5999,
+            "f1": 0.1535
+          },
+          "bertscore": {
+            "precision": 0.8385,
+            "recall": 0.8935,
+            "f1": 0.865,
+            "model": "xlm-roberta-large"
+          },
+          "bge_m3_ref_cosine": 0.8303,
+          "key_fact_lexical_recall": 0.9167,
+          "key_fact_lexical_hits": 11,
+          "key_fact_lexical_avg_score": 0.8419,
+          "key_fact_semantic_recall": 0.5833,
+          "key_fact_semantic_hits": 7,
+          "key_fact_semantic_mean_max_cos": 0.7258,
+          "semantic_fact_threshold": 0.72,
+          "per_question": [
+            {
+              "qid": "qx_013",
+              "scope": "EXT_01",
+              "rouge_l_f1": 0.2097,
+              "rouge_l_recall": 0.7568,
+              "key_fact_lex_hits": 3,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 3,
+              "bge_ref_cosine": null,
+              "pred_words": 460
+            },
+            {
+              "qid": "qx_014",
+              "scope": "EXT_01",
+              "rouge_l_f1": 0.1169,
+              "rouge_l_recall": 0.4022,
+              "key_fact_lex_hits": 2,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 3,
+              "bge_ref_cosine": null,
+              "pred_words": 541
+            },
+            {
+              "qid": "qx_015",
+              "scope": "EXT_01",
+              "rouge_l_f1": 0.155,
+              "rouge_l_recall": 0.7042,
+              "key_fact_lex_hits": 3,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 3,
+              "bge_ref_cosine": null,
+              "pred_words": 574
+            },
+            {
+              "qid": "qx_016",
+              "scope": "EXT_01",
+              "rouge_l_f1": 0.1323,
+              "rouge_l_recall": 0.5366,
+              "key_fact_lex_hits": 3,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 3,
+              "bge_ref_cosine": null,
+              "pred_words": 583
+            }
+          ]
+        },
+        "tagrag_full": {
+          "num_questions": 4,
+          "num_key_facts": 12,
+          "rouge_l": {
+            "precision": 0.088,
+            "recall": 0.5736,
+            "f1": 0.1524
+          },
+          "bertscore": {
+            "precision": 0.8376,
+            "recall": 0.8846,
+            "f1": 0.8604,
+            "model": "xlm-roberta-large"
+          },
+          "bge_m3_ref_cosine": 0.815,
+          "key_fact_lexical_recall": 1.0,
+          "key_fact_lexical_hits": 12,
+          "key_fact_lexical_avg_score": 0.8042,
+          "key_fact_semantic_recall": 0.5,
+          "key_fact_semantic_hits": 6,
+          "key_fact_semantic_mean_max_cos": 0.7255,
+          "semantic_fact_threshold": 0.72,
+          "per_question": [
+            {
+              "qid": "qx_013",
+              "scope": "EXT_01",
+              "rouge_l_f1": 0.1949,
+              "rouge_l_recall": 0.7297,
+              "key_fact_lex_hits": 3,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 3,
+              "bge_ref_cosine": null,
+              "pred_words": 480
+            },
+            {
+              "qid": "qx_014",
+              "scope": "EXT_01",
+              "rouge_l_f1": 0.15,
+              "rouge_l_recall": 0.4891,
+              "key_fact_lex_hits": 3,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 3,
+              "bge_ref_cosine": null,
+              "pred_words": 508
+            },
+            {
+              "qid": "qx_015",
+              "scope": "EXT_01",
+              "rouge_l_f1": 0.1318,
+              "rouge_l_recall": 0.5634,
+              "key_fact_lex_hits": 3,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 3,
+              "bge_ref_cosine": null,
+              "pred_words": 536
+            },
+            {
+              "qid": "qx_016",
+              "scope": "EXT_01",
+              "rouge_l_f1": 0.1327,
+              "rouge_l_recall": 0.5122,
+              "key_fact_lex_hits": 3,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 3,
+              "bge_ref_cosine": null,
+              "pred_words": 551
+            }
+          ]
+        },
+        "tagrag_hybrid": {
+          "num_questions": 4,
+          "num_key_facts": 12,
+          "rouge_l": {
+            "precision": 0.1139,
+            "recall": 0.5606,
+            "f1": 0.1849
+          },
+          "bertscore": null,
+          "bge_m3_ref_cosine": null,
+          "key_fact_lexical_recall": 1.0,
+          "key_fact_lexical_hits": 12,
+          "key_fact_lexical_avg_score": 0.8805,
+          "key_fact_semantic_recall": null,
+          "key_fact_semantic_hits": null,
+          "key_fact_semantic_mean_max_cos": null,
+          "semantic_fact_threshold": 0.72,
+          "per_question": [
+            {
+              "qid": "qx_013",
+              "scope": "EXT_01",
+              "rouge_l_f1": 0.2976,
+              "rouge_l_recall": 0.5811,
+              "key_fact_lex_hits": 3,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 3,
+              "bge_ref_cosine": null,
+              "pred_words": 215
+            },
+            {
+              "qid": "qx_014",
+              "scope": "EXT_01",
+              "rouge_l_f1": 0.1631,
+              "rouge_l_recall": 0.5435,
+              "key_fact_lex_hits": 3,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 3,
+              "bge_ref_cosine": null,
+              "pred_words": 521
+            },
+            {
+              "qid": "qx_015",
+              "scope": "EXT_01",
+              "rouge_l_f1": 0.138,
+              "rouge_l_recall": 0.6056,
+              "key_fact_lex_hits": 3,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 3,
+              "bge_ref_cosine": null,
+              "pred_words": 552
+            },
+            {
+              "qid": "qx_016",
+              "scope": "EXT_01",
+              "rouge_l_f1": 0.1407,
+              "rouge_l_recall": 0.5122,
+              "key_fact_lex_hits": 3,
+              "key_fact_sem_hits": null,
+              "num_key_facts": 3,
+              "bge_ref_cosine": null,
+              "pred_words": 515
+            }
+          ]
+        }
+      }
+    }
+  }
+}
