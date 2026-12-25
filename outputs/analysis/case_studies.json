@@ -1,0 +1,81 @@
+{
+  "corpus_version": "cv04_aligned",
+  "case_studies": [
+    {
+      "qid": "q_036",
+      "scope": "CROSS",
+      "group": "A",
+      "theme": "unanimous_tagrag_cross_book_synthesis",
+      "judge_qwen_full_vs_naive": "tagrag_full",
+      "judge_aya_full_vs_naive": "tagrag_full",
+      "finding": "NaiveRAG collapsed to a single VPO_02 document (VPO_02_doc_008), while TagRAG Full synthesized cross-book Tam giao dong nguyen themes across VPO_01..03."
+    },
+    {
+      "qid": "q_061",
+      "scope": "VPO_01",
+      "group": "B",
+      "theme": "summary_detail_loss_and_hybrid_recovery",
+      "metrics": {
+        "tagrag_full": {"rouge_l_f1": 0.1075, "lex_hits": "2/5"},
+        "naiverag": {"rouge_l_f1": 0.1394, "lex_hits": "4/5"},
+        "tagrag_hybrid": {"rouge_l_f1": 0.1947, "lex_hits": "5/5"}
+      },
+      "finding": "Domain summary abstracted classical metaphors; TagRAG-Hybrid combined summary framing with VPO_01_doc_001/002 spans to reach 5/5 lexical recall."
+    },
+    {
+      "qid": "q_074",
+      "scope": "VPO_03",
+      "group": "B",
+      "theme": "ocr_domain_label_drift_and_unanimous_naive_win",
+      "judge_qwen_full_vs_naive": "naiverag",
+      "judge_aya_full_vs_naive": "naiverag",
+      "metrics": {
+        "tagrag_full": {"rouge_l_f1": 0.1440, "lex_hits": "1/4"},
+        "naiverag": {"rouge_l_f1": 0.1436, "lex_hits": "1/4"},
+        "tagrag_hybrid": {"rouge_l_f1": 0.2266, "bertscore_f1": 0.8541, "lex_hits": "2/4", "sem_hits": "2/4"}
+      },
+      "finding": "TagRAG Full retrieved an OCR-corrupted L2 tag (THUONG SI NGU LUC -> THUONG with hoi tone) with generic summary; Hybrid boosted ROUGE-L to 0.2266."
+    },
+    {
+      "qid": "q_082",
+      "scope": "CROSS",
+      "group": "B",
+      "theme": "naive_single_book_trap_vs_tagrag_cross_grounding",
+      "metrics": {
+        "naiverag": {"rouge_l_f1": 0.1019, "lex_hits": "0/4"},
+        "tagrag_full": {"rouge_l_f1": 0.1099, "lex_hits": "3/4"},
+        "tagrag_hybrid": {"rouge_l_f1": 0.1158, "lex_hits": "3/4"}
+      },
+      "finding": "NaiveRAG pulled only VPO_02 chunks (0/4 lexical hits), while TagRAG Full and Hybrid connected VPO_02 and VPO_03 envoy missions (3/4)."
+    },
+    {
+      "qid": "q_080",
+      "scope": "CROSS",
+      "group": "B",
+      "theme": "cv04_alignment_entity_fidelity",
+      "judge_qwen_full_vs_naive": "tagrag_full",
+      "metrics": {
+        "tagrag_full": {"rouge_l_f1": 0.1282, "bertscore_f1": 0.8533, "lex_hits": "4/4"},
+        "naiverag": {"rouge_l_f1": 0.1203, "lex_hits": "3/4"}
+      },
+      "finding": "On the CV04 aligned corpus, TagRAG Full recovers 4/4 key facts and wins under Qwen2.5-14B."
+    },
+    {
+      "qid": "q_007",
+      "scope": "VPO_01",
+      "group": "A",
+      "theme": "ocr_merge_inversion_and_v4_validation",
+      "ocr_audit_summary": {
+        "total_merge_events": 387,
+        "diacritic_rules": 178,
+        "rules_blocked": 7,
+        "direction_corrected_rules": 55,
+        "v3_to_v4_reuse_pct": 96.53,
+        "v4_nguyen_du_new_collisions": 0,
+        "vpo04_hybrid_vs_full_qwen_pct": 62.5,
+        "vpo04_hybrid_vs_naive_qwen_pct": 56.25
+      },
+      "finding": "Context-gated OCR auditing blocks distinct-entity collisions and fixes 55 inverted rules; on clean VPO_04 prose, Hybrid outperforms both Full (62.5%) and NaiveRAG (56.25%)."
+    }
+  ]
+}

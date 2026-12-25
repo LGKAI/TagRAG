@@ -376,7 +376,7 @@ def render_md(summary: dict[str, Any]) -> str:
     lines = [
         "# Kiểm Toán Định Lượng OCR-Aware Merging & Đánh Giá Context-Gated Gate",
         "",
-        "## 1. Tổng quan toàn bộ 158 quy tắc dấu thanh (243/287 sự kiện gộp)",
+        f"## 1. Tổng quan toàn bộ {summary['diacritic_rules_audited']} quy tắc dấu thanh ({summary['diacritic_events_audited']}/{summary['total_ocr_merge_events_all']} sự kiện gộp)",
         "",
         "| Chỉ số | Quy tắc duy nhất (Rules) | Sự kiện gộp (Events) |",
         "|---|---:|---:|",

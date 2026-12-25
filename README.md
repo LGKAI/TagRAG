@@ -2,8 +2,10 @@
 
 Đồ án Xử lý ngôn ngữ tự nhiên
 
-- [Tổng quan đồ án, dữ liệu CV04 & hệ thống 8+1 phương pháp](docs/OVERVIEW.md)
+- [Báo cáo khoa học ACL 4 trang (PDF)](report/report.pdf) ([LaTeX](report/report.tex))
+- [Tổng quan đồ án, dữ liệu CV04 & hệ thống 9 phương pháp](docs/OVERVIEW.md)
 - [Lộ trình thực nghiệm Stage 0–5 & Hướng dẫn chạy Kaggle](docs/TEAM_WORKFLOW.md)
+- [Phân tích định lượng](outputs/analysis/quantitative.md) · [6 Case Studies đối chiếu nguồn](outputs/analysis/results_analysis.md) · [Mở rộng VPO_04 & EXT_01](outputs/extra/extra_eval_report.md)
 
 Nghiên cứu, thực nghiệm và cài đặt lại (reproduce) mô hình **TagRAG** dựa trên bài báo khoa học:
 
@@ -85,12 +87,13 @@ Project1_TagRAG/
 │   ├── stage5_kaggle_tagrag_hybrid.ipynb          # Kaggle T4 x2: Suy luận & chấm điểm TagRAG-Hybrid trên CV04
 │   └── stage5_kaggle_extra_experiments.ipynb      # Kaggle T4 x2: Kiểm chứng VPO_04 (v3->v4) & EXT_01 (đa miền)
 ├── outputs/
-│   ├── graph/                                     # Đồ thị, thống kê xây dựng và sơ đồ DAG
-│   ├── inference/                                 # Câu trả lời và thống kê các phương pháp (đã có zeroshot)
-│   ├── efficiency/                                # Bảng thời gian và chi phí
-│   ├── analysis/                                  # Bảng, biểu đồ (300 DPI), case studies & kiểm toán OCR Merge
-│   └── evaluation/                                # Báo cáo, điểm tự động và phiếu chấm của 2 giám khảo
-├── report/                                        # Khung báo cáo ACL Short Paper 4 trang (acl.sty, report.tex, references.bib)
+│   ├── graph/                                     # Đồ thị v1–v3, thống kê xây dựng và sơ đồ DAG
+│   ├── inference/                                 # Câu trả lời và thống kê 9 phương pháp trên CV04 (84 QA)
+│   ├── efficiency/                                # Bảng so sánh thời gian và chi phí (TagRAG vs LightRAG)
+│   ├── analysis/                                  # Bảng, biểu đồ (300 DPI), 6 case studies & kiểm toán OCR Merge
+│   ├── evaluation/                                # Báo cáo, điểm tự động Lớp 1 và 17 phiếu chấm LLM-as-a-Judge
+│   └── extra/                                     # Kết quả mở rộng VPO_04 (v3->v4, 96.53% reuse) & EXT_01 (AI/NLP)
+├── report/                                        # Báo cáo ACL Short Paper 4 trang (acl.sty, report.tex, references.bib, report.pdf)
 ├── docs/                                          # Bài báo gốc, hướng dẫn đề tài LM, OVERVIEW.md & TEAM_WORKFLOW.md
 ├── tests/
 │   ├── test_stage0_corpus_and_eval.py             # Stage 0: Kiểm chứng ngữ liệu CV04 (129 docs, 746 chunks) & 99 key_facts
@@ -110,9 +113,12 @@ Project1_TagRAG/
   - `src/stage0_preprocess_corpus.py` tích hợp **544 tác phẩm / 9.557 dòng song song 4 cột** đã hiệu đính bản in (`04_dong_hang/VPO_0X_parallel.tsv`) cùng hệ thống tiểu dẫn, tiểu sử, lý luận và khảo chứng học thuật thành **129 docs / 746 chunks** (`448.992` từ sạch, `~714.074` tokens; TB `660.1` từ/chunk).
   - Bộ đánh giá `data/eval/eval_questions.jsonl` gồm **84 câu hỏi** (60 Group A + 24 Group B, 99 `key_facts`), với **99/99 (100%) key facts** có chứng cứ trực tiếp trong ngữ liệu và toàn bộ `source_doc_ids` đã ánh xạ chính xác.
   - Tập mở rộng `data/extra/` (`VPO_04` *Truyền kỳ mạn lục* + `EXT_01` *Vi-AI-NLP* + 16 câu hỏi) và kết quả `outputs/inference/zeroshot.jsonl` đã sẵn sàng.
-- **Stage 1 → Stage 5 — Thực nghiệm trên Kaggle GPU `T4 × 2` (`Qwen/Qwen3-4B` + `BAAI/bge-m3`):**
-  - Toàn bộ 5 notebook trong `notebooks/` tự động `git clone https://github.com/LGKAI/TagRAG.git` trực tiếp trên Kaggle (không cần tạo dataset code thủ công).
-  - Xem lộ trình đầy đủ Stage 0 → Stage 5, sơ đồ phụ thuộc song song và hướng dẫn setup Kaggle tại [docs/TEAM_WORKFLOW.md](docs/TEAM_WORKFLOW.md).
+- **Stage 1 → Stage 5 — Kết quả Thực nghiệm Hoàn thiện (Kaggle GPU `T4 × 2`, `Qwen/Qwen3-4B` + `BAAI/bge-m3`):**
+  - **Đồ thị tăng dần CV04 (`v1 → v3`):** `4.32h` (`9,710` calls, `0` lỗi), `Vo=3,575`, `Vd=4,675`, `Ed=5,066` (DAG chuẩn bậc 3, tái sử dụng miền **86.20%** ở `v3`, semantic inheritance cosine `0.8101` vs `0.6368` ngẫu nhiên) — nhanh gấp **2.63×** `LightRAG` (`11.35h`).
+  - **Đánh giá CV04 (`84` câu hỏi, `9` phương pháp):** `TagRAG Full` thắng cả `NaiveRAG` (**61.90%**) và `LightRAG` (**61.61%**) trên điểm gộp 2 giám khảo (`Qwen2.5-14B` + `Aya-8B`); **`TagRAG-Hybrid`** dẫn đầu toàn bộ độ đo Lớp 1 (`58/99` KFR từ khóa, `13/99` ngữ nghĩa, `0.1447` ROUGE-L, `0.8431` BERTScore, `73/99` ngữ cảnh trong trần `3,200` tokens).
+  - **Kiểm toán OCR Merge:** Bộ lọc `Context-Gated + Frequency-Guided` chặn **7/178** quy tắc gộp nhầm thực thể (như `NGUYỄN DỮ → NGUYỄN DU`) và đảo đúng chiều **55/171** quy tắc (`109` sự kiện; **100%** trên tập kiểm chứng).
+  - **Mở rộng Stage 5 (`VPO_04` `v3 → v4` & `EXT_01` AI/NLP):** Cập nhật `v3 → v4` (+91 chunks *Truyền kỳ mạn lục*) đạt **96.53% tái sử dụng miền** (`0.70h`, `0` va chạm `Nguyễn Dữ/Du`); trên văn bản sạch `VPO_04`, `TagRAG-Hybrid` thắng cả `Full` (**62.5%**) và `NaiveRAG` (**56.3%**) dưới `Qwen2.5-14B`. Trên miền mới `EXT_01` (`0.40h`), `Full` và `Hybrid` cùng đạt **12/12 (100%)** KFR từ khóa.
+  - Xem lộ trình đầy đủ Stage 0 → Stage 5 tại [docs/TEAM_WORKFLOW.md](docs/TEAM_WORKFLOW.md) và báo cáo đầy đủ tại [report/report.pdf](report/report.pdf).
 
 ## 4. Kiểm tra cục bộ (Local CPU)
 
@@ -121,7 +127,7 @@ git clone https://github.com/LGKAI/TagRAG.git
 cd TagRAG
 pip install -r requirements.txt
 
-# Chạy toàn bộ 21 unit test kiểm chứng đầy đủ Stage 0 -> Stage 5
+# Chạy toàn bộ 24 unit test kiểm chứng đầy đủ Stage 0 -> Stage 5
 python -B -m unittest discover -s tests -v
 ```
 

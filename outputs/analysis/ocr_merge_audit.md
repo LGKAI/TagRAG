@@ -1,6 +1,6 @@
 # Kiểm Toán Định Lượng OCR-Aware Merging & Đánh Giá Context-Gated Gate
 
-## 1. Tổng quan toàn bộ 158 quy tắc dấu thanh (243/287 sự kiện gộp)
+## 1. Tổng quan toàn bộ 178 quy tắc dấu thanh (336/387 sự kiện gộp)
 
 | Chỉ số | Quy tắc duy nhất (Rules) | Sự kiện gộp (Events) |
 |---|---:|---:|

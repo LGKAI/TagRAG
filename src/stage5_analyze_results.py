@@ -148,8 +148,7 @@ def plot(pairs, auto, costs):
     plt.close(fig)
     fig, axes = plt.subplots(1, 3, figsize=(10.2, 4.4), sharey=True, layout="constrained")
     plot_order = [
-        ("tagrag_hybrid_v2", "Hybrid v2", "#6531A6"),
-        ("tagrag_hybrid", "Hybrid v1", "#C26D27"),
+        ("tagrag_hybrid", "Hybrid", "#C26D27"),
         ("tagrag_full", "Full", teal),
         ("naiverag", "NaiveRAG", navy),
         ("lightrag", "LightRAG", navy),
