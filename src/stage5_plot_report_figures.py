@@ -31,65 +31,68 @@ plt.rcParams.update({
 
 
 def make_pipeline_diagram() -> None:
-    """Figure 1: True 1:1 print scale (6.30 x 1.56 in) with large 7.8-8.6pt fonts."""
+    """Figure 1: True 1:1 print scale (6.30 x 1.56 in) with crisp shafts and proportional arrowheads."""
     fig, ax = plt.subplots(figsize=(6.30, 1.56), dpi=300)
     ax.set_xlim(0, 6.30)
     ax.set_ylim(0, 1.56)
     ax.axis("off")
 
+    pad = 0.025
+
     def box(x, y, w, h, title, body, fc, ec, title_color=NAVY, lw=1.15):
         rect = FancyBboxPatch(
             (x, y), w, h,
-            boxstyle="round,pad=0.03,rounding_size=0.06",
+            boxstyle=f"round,pad={pad},rounding_size=0.055",
             facecolor=fc, edgecolor=ec, linewidth=lw,
         )
         ax.add_patch(rect)
         ax.text(
-            x + w / 2, y + h - 0.06, title,
-            ha="center", va="top", fontsize=8.4, fontweight="bold",
+            x + w / 2, y + h - 0.045, title,
+            ha="center", va="top", fontsize=8.3, fontweight="bold",
             color=title_color, family="serif",
         )
         ax.text(
-            x + w / 2, y + (h - 0.19) / 2, body,
-            ha="center", va="center", fontsize=7.8, color="#111827",
-            family="serif", linespacing=1.16,
+            x + w / 2, y + (h - 0.18) / 2, body,
+            ha="center", va="center", fontsize=7.6, color="#111827",
+            family="serif", linespacing=1.15,
         )
 
     def arrow(x1, y1, x2, y2, color=SLATE):
         arr = FancyArrowPatch(
             (x1, y1), (x2, y2),
-            arrowstyle="-|>,head_length=4.0,head_width=2.6",
-            color=color, linewidth=1.2,
+            arrowstyle="-|>,head_length=3.4,head_width=1.8",
+            color=color, linewidth=1.35,
+            shrinkA=0, shrinkB=0,
         )
         ax.add_patch(arr)
 
-    # Box 1: Midterm CV04 + Extra
+    # Box 1: Midterm CV04 + Extra (x: 0.05..1.33, visual: 0.025..1.355)
     box(
-        0.05, 0.27, 1.32, 1.22,
+        0.05, 0.28, 1.28, 1.21,
         "1. Midterm CV04",
         "544 works, 9,557 rows\n+ Dedupl. philology\n-> 746 chunks\n+ VPO_04 (91)\n+ EXT_01 (59)",
         NAVY_BG, NAVY, NAVY,
     )
 
-    # Box 2a: TagRAG DAG
+    # Box 2a: TagRAG DAG (x: 1.65..3.00, visual: 1.625..3.025)
     box(
-        1.56, 0.77, 1.44, 0.72,
+        1.65, 0.82, 1.35, 0.67,
         "2. TagRAG DAG",
         "Qwen3-4B: Vo, Vd, Ed\nCycle block (90)\nv1->v4: 96.5% reuse",
         TEAL_BG, TEAL, TEAL,
     )
 
-    # Box 2b: Offline OCR Audit
+    # Box 2b: Offline OCR Audit (visual top: 0.635 -> clean 0.16 in vertical gap to 2a!)
     box(
-        1.56, 0.27, 1.44, 0.39,
+        1.65, 0.28, 1.35, 0.33,
         "OCR Merge Audit",
         "Blocks 7/178; fixes 55",
         ORANGE_BG, ORANGE, ORANGE, lw=1.05,
     )
 
-    # Box 3a: Domain Path
+    # Box 3a: Domain Path (x: 3.32..4.67, visual: 3.295..4.695)
     box(
-        3.20, 0.92, 1.46, 0.57,
+        3.32, 0.94, 1.35, 0.55,
         "3a. Domain (<=1.2k)",
         "Top-3 summaries +\nDAG ancestor chain",
         TEAL_BG, TEAL, TEAL,
@@ -97,34 +100,34 @@ def make_pipeline_diagram() -> None:
 
     # Box 3b: Dense Span Path
     box(
-        3.20, 0.27, 1.46, 0.55,
+        3.32, 0.28, 1.35, 0.55,
         "3b. Spans (<=2.0k)",
         "Top-3 BGE-M3 chunks\n(73/99 ctx recall)",
         ORANGE_BG, ORANGE, ORANGE,
     )
 
-    # Box 4: Gen & Eval
+    # Box 4: Gen & Eval (x: 4.99..6.25, visual: 4.965..6.275)
     box(
-        4.86, 0.27, 1.39, 1.22,
+        4.99, 0.28, 1.26, 1.21,
         "4. Gen & Eval",
         "Hybrid (<=3.2k tok)\nQwen3-4B (<=768)\nL1: R-L, BERT, KFR\nL2: Swapped Judges\n(Qwen14B, Aya8B)",
         NAVY_BG, NAVY, NAVY,
     )
 
-    # Arrows
-    arrow(1.40, 1.12, 1.53, 1.12, NAVY)
-    arrow(2.28, 0.74, 2.28, 0.69, ORANGE)
-    arrow(3.03, 1.18, 3.17, 1.18, TEAL)
-    arrow(4.69, 1.19, 4.83, 1.02, TEAL)
-    arrow(4.69, 0.54, 4.83, 0.72, ORANGE)
+    # Generous, clearly visible arrow shafts (~0.25 in horizontal, 0.15 in vertical)
+    arrow(1.36, 1.15, 1.62, 1.15, NAVY)
+    arrow(2.325, 0.79, 2.325, 0.64, ORANGE)
+    arrow(3.03, 1.21, 3.29, 1.21, TEAL)
+    arrow(4.70, 1.21, 4.96, 1.03, TEAL)
+    arrow(4.70, 0.56, 4.96, 0.74, ORANGE)
 
-    # Clean bottom channel for dense chunks
-    cy = 0.13
-    ax.plot([0.71, 0.71, 3.93], [0.24, cy, cy], color=ORANGE, linewidth=1.2)
-    arrow(3.93, cy, 3.93, 0.24, ORANGE)
+    # Clean bottom channel for dense chunks with clearly visible vertical riser
+    cy = 0.12
+    ax.plot([0.69, 0.69, 3.995], [0.255, cy, cy], color=ORANGE, linewidth=1.35)
+    arrow(3.995, cy, 3.995, 0.25, ORANGE)
     ax.text(
-        2.32, 0.005, "Direct BGE-M3 dense chunk path (zero graph rebuild)",
-        ha="center", va="bottom", fontsize=7.6, style="italic",
+        2.34, 0.005, "Direct BGE-M3 dense chunk path (zero graph rebuild)",
+        ha="center", va="bottom", fontsize=7.5, style="italic",
         color=ORANGE, family="serif",
     )
 
