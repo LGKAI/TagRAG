@@ -1,0 +1,127 @@
+{
+  "CV04": {
+    "zeroshot": {
+      "legacy": 39,
+      "masked": 33,
+      "strict": 9,
+      "total": 99,
+      "strict_recall": 0.09091
+    },
+    "naiverag": {
+      "legacy": 54,
+      "masked": 51,
+      "strict": 14,
+      "total": 99,
+      "strict_recall": 0.14141
+    },
+    "tagrag_full": {
+      "legacy": 42,
+      "masked": 38,
+      "strict": 13,
+      "total": 99,
+      "strict_recall": 0.13131
+    },
+    "tagrag_wo_chain": {
+      "legacy": 49,
+      "masked": 46,
+      "strict": 13,
+      "total": 99,
+      "strict_recall": 0.13131
+    },
+    "tagrag_wo_fusion": {
+      "legacy": 45,
+      "masked": 40,
+      "strict": 11,
+      "total": 99,
+      "strict_recall": 0.11111
+    },
+    "tagrag_v1": {
+      "legacy": 38,
+      "masked": 34,
+      "strict": 11,
+      "total": 99,
+      "strict_recall": 0.11111
+    },
+    "tagrag_v2": {
+      "legacy": 44,
+      "masked": 39,
+      "strict": 14,
+      "total": 99,
+      "strict_recall": 0.14141
+    },
+    "lightrag": {
+      "legacy": 39,
+      "masked": 35,
+      "strict": 10,
+      "total": 99,
+      "strict_recall": 0.10101
+    },
+    "tagrag_hybrid": {
+      "legacy": 58,
+      "masked": 52,
+      "strict": 19,
+      "total": 99,
+      "strict_recall": 0.19192
+    }
+  },
+  "VPO_04": {
+    "zeroshot": {
+      "legacy": 12,
+      "masked": 12,
+      "strict": 6,
+      "total": 16,
+      "strict_recall": 0.375
+    },
+    "naiverag": {
+      "legacy": 14,
+      "masked": 14,
+      "strict": 9,
+      "total": 16,
+      "strict_recall": 0.5625
+    },
+    "tagrag_full": {
+      "legacy": 15,
+      "masked": 15,
+      "strict": 9,
+      "total": 16,
+      "strict_recall": 0.5625
+    },
+    "tagrag_hybrid": {
+      "legacy": 15,
+      "masked": 15,
+      "strict": 9,
+      "total": 16,
+      "strict_recall": 0.5625
+    }
+  },
+  "EXT_01": {
+    "zeroshot": {
+      "legacy": 11,
+      "masked": 11,
+      "strict": 8,
+      "total": 12,
+      "strict_recall": 0.66667
+    },
+    "naiverag": {
+      "legacy": 11,
+      "masked": 11,
+      "strict": 10,
+      "total": 12,
+      "strict_recall": 0.83333
+    },
+    "tagrag_full": {
+      "legacy": 12,
+      "masked": 12,
+      "strict": 10,
+      "total": 12,
+      "strict_recall": 0.83333
+    },
+    "tagrag_hybrid": {
+      "legacy": 12,
+      "masked": 12,
+      "strict": 12,
+      "total": 12,
+      "strict_recall": 1.0
+    }
+  }
+}

@@ -43,7 +43,7 @@ Evaluating TagRAG on Bilingual Sino-Vietnamese Classical Literature}
 \maketitle
 
 \begin{abstract}
-A hierarchical summary can connect classical authors across centuries yet omit the date of a diplomatic mission. We test whether pairing verbatim passages with TagRAG summaries preserves verifiable evidence without rebuilding the graph. Upgrading our midterm Sino-Vietnamese bilingual classical poetry and prose corpus CV04 (544 scan-audited works, 9,557 parallel rows, 12,199 edits), we build a 746-chunk benchmark of 84 questions plus two extensions (VPO~04, EXT~01). Across 99 facts under Qwen3-4B, TagRAG-Hybrid lifts context hits from 34 to 73 and lexical hits from 42 to 58 (vs.\ 54 NaiveRAG), leading ROUGE-L (.1447) and BERTScore (.8431). Yet a source-blind Qwen2.5-14B judge prefers Full on CV04 (25.0\%) while favoring Hybrid on clean VPO~04 prose (62.5\%). We dissect retrieval loss, judge bias, book-code matches, and strict audits (24-question AI + 6-question human check, $\kappa=0.755$).
+Hierarchical summaries can connect authors across centuries while omitting the date of a diplomatic mission. We test whether adding source passages to TagRAG summaries preserves such evidence. We build 84 Vietnamese questions from CV04, our bilingual corpus of 544 classical works, and compare nine systems using Qwen3-4B. Across 99 reference facts, TagRAG-Hybrid raises lexical matches from 34 to 73 in retrieved contexts and from 42 to 58 in answers. Requiring specified names and dates reduces answer matches to 19 for Hybrid, 14 for NaiveRAG and 13 for TagRAG Full. On six questions reviewed by one reader, the stricter check reduces false positives from 33 to 9 but misses two of four complete cases. A judge without source access favors Full on CV04 and Hybrid on an extension of 20 prose works.
 \end{abstract}
 
 \begin{figure*}[t]
@@ -56,14 +56,14 @@ A hierarchical summary can connect classical authors across centuries yet omit t
 \section{Introduction}
 In Sino-Vietnamese anthologies, a poem, its author's biography, and philological notes often reside in separate volumes. A reader tracing diplomatic poetry needs cross-volume synthesis plus exact dates, names, and attributions. Hierarchical graph retrieval finds conceptual links despite low lexical overlap, yet compressing texts into summaries risks erasing verbatim evidence.
 
-Upgrading our \textbf{midterm NLP Sino-Vietnamese bilingual poetry and prose corpus (CV04)} \citep{corpus}—544 works and 9,557 scan-audited four-column parallel lines—we localize TagRAG \citep{tao} to Vietnamese, benchmark nine systems under one fixed 4B generator, and test a zero-rebuild \emph{TagRAG-Hybrid} path restoring source passages at inference time. We measure evidence before and after generation, audit LLM judges via swapped-order ballots and human/AI fact reviews, and evaluate incremental v3$\rightarrow$v4 indexing (VPO~04) plus cross-domain transfer to Vietnamese AI/NLP prose (EXT~01).
+We adapt TagRAG \citep{tao} to CV04 \citep{corpus}, our midterm corpus of classical poetry and prose. We compare nine systems with one generator and propose \emph{TagRAG-Hybrid}, which adds passages at inference time without rebuilding the graph. We track evidence from retrieval to generation, compare automatic scores with blind reviews, and test incremental indexing on VPO~04 and transfer to Vietnamese AI/NLP prose on EXT~01.
 
 \section{Problem Description}
-Given a Vietnamese question and a corpus of classical Sino-Vietnamese works, biographies, and notes, a system retrieves context ($\le$3,200 est.\ tokens) for a fixed generator (768-token cap) to produce a Vietnamese answer linking relevant texts while preserving verifiable details and caveats. Fine-tuning and raw scan transcription lie outside our scope.
+Given a Vietnamese question, a system retrieves context with a target budget of 3,200 tokens. A fixed generator has up to 768 tokens to connect relevant texts and preserve names, dates and qualifications in its Vietnamese answer.
 
 \textbf{Example (question 82, abridged).}
 \emph{Which writers in volumes 2 and 3 welcomed foreign envoys or served as envoys themselves, and on what occasions?}
-A complete answer distinguishes both roles across books: Ngo Chan Luu composed a farewell lyric for Song envoy Ly Giac in 987 (VPO~02), whereas Mac Dinh Chi travelled to the Yuan court as an envoy in 1308 (VPO~03). Naming writers alone leaves the query incomplete, while dense lookup stalls in one book.
+A complete answer distinguishes the two roles. Ngo Chan Luu composed a farewell lyric for Song envoy Ly Giac in 987 (VPO~02). Mac Dinh Chi travelled to the Yuan court as an envoy in 1308 (VPO~03).
 
 \section{Related Work}
 Dense RAG \citep{lewis} retrieves local passages accurately but lacks global cross-book structure. LightRAG \citep{guo} builds entity--relation graphs at high LLM indexing cost. TagRAG \citep{tao} replaces community detection with a directed acyclic graph (DAG) of object tags and domain tag chains fused into reusable summaries. We retain its hierarchy, localize prompts and merging for Vietnamese, and add a passage path to test what summaries omit.
@@ -99,29 +99,33 @@ EXT~01 (AI) & 59 & 546 & --- & 0.40\\
 
 \textbf{Systems.} All runs share Qwen3-4B \citep{qwen} (thinking off, 768-tok cap) via \href{https://github.com/vllm-project/vllm}{vLLM} on two Kaggle T4 GPUs. On CV04 we compare nine systems: Zero-shot, NaiveRAG (top-6 chunks), \href{https://github.com/HKUDS/LightRAG}{LightRAG} \citep{guo} (hybrid), TagRAG v1/v2/Full, two Full ablations (No chain, No fusion), and Hybrid (756 outputs, 0 errors). Extensions compare Zero-shot, NaiveRAG, Full, and Hybrid.
 
-\textbf{Automatic and pairwise evaluation.} On Group~B we compute ROUGE-L \citep{lin}, XLM-R-large BERTScore \citep{bert}, BGE-M3 cosine, lexical recall ($\ge$45\% overlap, $\ge$50\% numeric tokens, 0.85 stripped credit), and semantic recall (cosine $\ge$0.72); neither verifies entailment. Qwen2.5-14B \citep{judge} and Aya Expanse 8B \citep{aya} judge comprehensiveness, diversity, empowerment, and overall preference without sources at temperature~0 in both orders (1 point win, 0.5 split, 0 loss; 168 ballots/pair on Stage~4). Only Qwen2.5 judges Hybrid and extensions.
+\textbf{Automatic metrics.} On Group~B we measure ROUGE-L \citep{lin}, XLM-R-large BERTScore \citep{bert}, BGE-M3 cosine, and key-fact recall (KFR). Lexical KFR requires 45\% word overlap and half the numeric tokens, with 0.85 credit for accent-stripped word matches. Semantic KFR uses a cosine threshold of 0.72.
 
-\textbf{Fact review.} An OpenAI assistant in Codex rated anonymized NaiveRAG, Full, and Hybrid answers on all 24 Group~B questions (99 facts) as complete, incomplete, or incorrect, plus overall winner or tie. Independently, one team member rated six stratified questions (25 facts $\times$ 3 systems = 75 labels) across all books and cross-book queries using an offline blind HTML form with source lookup.
+\textbf{Strict KFR.} An AI assistant annotated 324 name mentions and 58 years across 127 reference facts. Our CPU script removes source codes and page markers before lexical scoring. It also requires all marked names, preserving accents except for listed variants, and links each year to a marked subject within 48 words in the same clause. This proximity rule can still confuse events involving the same person.
+
+\textbf{Pairwise review.} Qwen2.5-14B \citep{judge} and Aya Expanse 8B \citep{aya} rate comprehensiveness, diversity, empowerment and overall preference without sources at temperature~0. Each judge sees both orders (win 1, split 0.5, loss 0). Only Qwen2.5 judges Hybrid and the extensions.
+
+\textbf{Fact review.} An OpenAI assistant in Codex rated anonymized NaiveRAG, Full and Hybrid answers on all 24 Group~B questions as complete, incomplete or incorrect per fact, then chose a winner or tie. One team member independently reviewed six stratified questions with source access (25 facts across three systems, 75 labels).
 
 \begin{table}[t]
 \centering
-\small
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\small\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
 \toprule
-System & R-L & BERT & Cos. & Lex. & Sem.\\
+System & R-L & BERT & Cos. & Lex. & Sem. & Strict\\
 \midrule
-Zero-shot & .1136 & .8323 & .6972 & 39 & 4\\
-NaiveRAG & .1321 & .8404 & .7180 & 54 & 8\\
-LightRAG & .1219 & .8360 & .7093 & 39 & 7\\\midrule
-TagRAG v1 & .1127 & .8338 & .6897 & 38 & 6\\
-TagRAG v2 & .1196 & .8381 & .7066 & 44 & 8\\
-Full (v3) & .1220 & .8389 & .7060 & 42 & 11\\
-No chain & .1221 & .8380 & .7165 & 49 & 9\\
-No fusion & .1214 & .8365 & .7029 & 45 & \textbf{13}\\\midrule
-\textbf{Hybrid} & \textbf{.1447} & \textbf{.8431} & \textbf{.7206} & \textbf{58} & \textbf{13}\\
+Zero-shot & .1136 & .8323 & .6972 & 39 & 4 & 9\\
+NaiveRAG & .1321 & .8404 & .7180 & 54 & 8 & 14\\
+LightRAG & .1219 & .8360 & .7093 & 39 & 7 & 10\\\midrule
+TagRAG v1 & .1127 & .8338 & .6897 & 38 & 6 & 11\\
+TagRAG v2 & .1196 & .8381 & .7066 & 44 & 8 & 14\\
+Full (v3) & .1220 & .8389 & .7060 & 42 & 11 & 13\\
+No chain & .1221 & .8380 & .7165 & 49 & 9 & 13\\
+No fusion & .1214 & .8365 & .7029 & 45 & \textbf{13} & 11\\\midrule
+\textbf{Hybrid} & \textbf{.1447} & \textbf{.8431} & \textbf{.7206} & \textbf{58} & \textbf{13} & \textbf{19}\\
 \bottomrule
 \end{tabular*}
-\caption{CV04 multi-fact metrics (24 Qs, 99 facts): ROUGE-L, BERTScore, cosine, and lexical/semantic hits. Bold marks maxima.}
+\caption{CV04 Group~B. Mean ROUGE-L, BERTScore and cosine, followed by lexical, semantic and strict KFR hits out of 99 facts. Bold marks the best scores.}
 \label{tab:metrics}
 \end{table}
 
@@ -134,11 +138,11 @@ No fusion & .1214 & .8365 & .7029 & 45 & \textbf{13}\\\midrule
 
 \section{Results and Analysis}
 \subsection{Where does evidence disappear?}
-Full trails NaiveRAG by 12 lexical hits (Table~\ref{tab:metrics}: 36 shared, 18 NaiveRAG-only, 6 Full-only), while beating NaiveRAG semantically (11 vs.\ 8) and LightRAG across all metrics (42/11 vs.\ 39/7). Of 18 NaiveRAG-only hits, 17 already match its passages (Figure~\ref{fig:coverage}), locating evidence loss pre-generation. Dropping chain adds 7 hits (49) and dropping fusion adds 3 (45; 13 semantic), confirming ancestor summaries crowd out details under the 768-token cap.
+Full matches 42 facts lexically, including 36 shared with NaiveRAG (Table~\ref{tab:metrics}). Of the 18 facts that only NaiveRAG matches in this pair, 17 already appear as lexical matches in its passages (Figure~\ref{fig:coverage}). Removing the chain adds seven hits to Full and removing fusion adds three. Full leads NaiveRAG on semantic matches (11 vs.\ 8).
 
-Hybrid raises context hits from 34 to 73 and answer hits from 42 to 58, leading all Group~B metrics. On question 61 (\emph{Ta Truyen}), Full drops concrete metaphors (2/5), whereas Hybrid restores the fire analogy and banditry account to match 5/5 lexically (ROUGE-L .1947). On question 80, clean CV04 alignment lets Full hit 4/4 facts (BERTScore .8533) and beat NaiveRAG under Qwen2.5.
+Hybrid raises context hits from 34 to 73 and answer hits from 42 to 58. On question 61, passages restore the fire analogy and banditry account in \emph{Ta Truyen}, raising lexical hits from 2/5 to 5/5. A paired bootstrap over questions (10,000 draws, seed 42) puts Hybrid 16.2 percentage points above Full (95\% CI [6.1, 26.0]) and 4.0 above NaiveRAG [$-8.1$, 14.3] on lexical KFR.
 
-\textbf{Uncertainty and misleading matches.} Paired bootstrap over questions (10,000 draws, seed 42) gives Hybrid $+16.2$ pp over Full (95\% CI [6.1, 26.0]) and $+4.0$ pp over NaiveRAG [$-8.1$, 14.3]; only the former excludes zero. On question 82, Full and Hybrid match 3/4 facts despite omitting 1308 because book code \texttt{VPO\_03} supplies \texttt{03} to pass the numeric check. Masking book codes lowers hits to 38 (Full), 51 (NaiveRAG), and 52 (Hybrid), keeping Hybrid's lead over Full while exposing numeric-rule fragility.
+\textbf{Do matching words identify the right facts?} On question 82, Full and Hybrid both omit Mac Dinh Chi and 1308. The digits \texttt{03} in \texttt{VPO\_03} still satisfy half the numeric requirement. Cleaning reduces Hybrid's 58 hits to 52, NaiveRAG's 54 to 51 and Full's 42 to 38. Checking names and years leaves 19, 14 and 13, respectively.
 
 \begin{figure}[t]
 \centering
@@ -147,10 +151,10 @@ Hybrid raises context hits from 34 to 73 and answer hits from 42 to 58, leading 
 \label{fig:pref}
 \end{figure}
 
-\subsection{Do the two evaluations agree?}
-On question 36 (\emph{Tam Giao Dong Nguyen}), NaiveRAG stalls in one document (\texttt{VPO\_02\_doc\_008}) and both judges prefer Full. Across 84 questions, Full scores 60.1\% vs.\ Zero-shot, 61.9\% vs.\ NaiveRAG (59 wins, 90 splits, 19 losses; 35.1\% strict wins), 61.6\% vs.\ LightRAG, 61.9\% vs.\ no fusion, and 52.1\% vs.\ no chain, while Full vs.\ v2 dips to 47.3\% as VPO~03 notes dilute summaries.
+\subsection{Do judges reward the same evidence?}
+Across 84 questions, Full scores 60.1\% against Zero-shot, 61.9\% against NaiveRAG (59 wins, 90 splits, 19 losses), 61.6\% against LightRAG, 61.9\% against no fusion, 52.1\% against no chain and 47.3\% against v2. On question 36, NaiveRAG draws on only one document and both judges prefer Full.
 
-Order reversal exposes acute bias: Aya picks position~2 in 1,063/1,176 calls (90.4\%), omits explanations 1,172 times, and splits 483/588 ballots, vs.\ 39.5\% pos-2 and 203 splits for Qwen2.5 (agreement 42.2\%, Cohen's $\kappa=0.113$ \citep{kappa}). Even Qwen2.5 scores Hybrid at 25.0\% vs.\ Full on CV04 (Figure~\ref{fig:pref}), 33.3\% vs.\ NaiveRAG, and 48.2\% vs.\ LightRAG (64.6\% Group~B, 69.0\% clean VPO~02, but 9.5\% vs.\ Full on noisy VPO~03).
+Aya selects the second position in 1,063/1,176 calls (90.4\%) and splits 483/588 ballots after order reversal. Qwen2.5 selects it in 39.5\% of calls and splits 203 ballots. The judges agree on 42.2\% of ballots (Cohen's $\kappa=0.113$ \citep{kappa}). Qwen2.5 scores Hybrid at 25.0\% against Full (Figure~\ref{fig:pref}), 33.3\% against NaiveRAG and 48.2\% against LightRAG.
 
 \begin{table}[t]
 \centering
@@ -170,41 +174,61 @@ Total & 24 & 3 & 7 & 14\\
 \label{tab:matched}
 \end{table}
 
-\textbf{Matched comparison.} On Group~B alone, Hybrid scores 27.1\% vs.\ Full; even on 14 questions where Hybrid matches more facts, Qwen2.5 prefers Full 6 times incl.\ question 61 (Table~\ref{tab:matched}), rewarding fluent prose over raw excerpts.
+\textbf{Matched comparison.} Hybrid scores 27.1\% against Full on Group~B. Of the 14 questions where Hybrid has more lexical hits, Qwen2.5 prefers Full in both orders on six, including question 61 (Table~\ref{tab:matched}).
 
-\textbf{Human and AI evaluation.} Strict reference auditing flips that ranking. On 24 questions, the Codex AI preferred Hybrid 8 times, NaiveRAG 5, and Full 2 (9 ties), marking 8/99 facts complete for Hybrid, 3 NaiveRAG, and 0 Full, while cutting contradictions by a third (20/99 incorrect for Hybrid/NaiveRAG vs.\ 30/99 Full). On question 74, an OCR tone typo corrupts Full's L2 tag for \emph{Thuong Si Ngu Luc}; Hybrid gives all 49 poems and three print years (ROUGE-L .2266), yet omitting the editor's role still leaves the fact incomplete.
+\textbf{Human and AI review.} With reference facts, the AI preferred Hybrid on eight questions, NaiveRAG on five and Full on two, with nine ties. It marked 8/99 facts complete for Hybrid, 3 for NaiveRAG and 0 for Full. The respective counts of incorrect facts were 20, 20 and 30. On question 74, Hybrid reports 49 poems and three print years but omits the editor's role, leaving the fact incomplete.
 
-On six human-rated questions (75 labels), human--AI agreement reached 65/75 (86.7\%, $\kappa=0.755$). In 9/10 disagreements, the human marked an answer incorrect where the AI marked it incomplete, showing stricter sensitivity to historical contradictions. Overall choices agreed on 5/6 questions (83.3\%, $\kappa=0.739$; tie vs.\ Hybrid on q68). This one-reader check is exploratory.
-
-\subsection{Scaling, transfer, and OCR errors}
-TagRAG indexed CV04 in 4.32\,h vs.\ 11.35\,h for LightRAG (2.63$\times$ faster) and ran 84 queries in 935\,s (614\,s Hybrid) vs.\ 3,398\,s for LightRAG. Appending VPO~04 (\texttt{v3$\rightarrow$v4}, Table~\ref{tab:index}) took 0.70\,h with 96.5\% reuse (4,513/4,675 skipped) and zero author collisions. On clean VPO~04 prose, Hybrid leads ROUGE-L (.1234 vs.\ .0962 Full; Table~\ref{tab:extra}), ties at 15/16 hits, and under Qwen2.5 \textbf{beats Full (62.5\%) and NaiveRAG (56.3\%)}—confirming Hybrid's 9.5\% on VPO~03 stems from footnote clutter hurting fluency rather than retrieval failure. On EXT~01 (0.40\,h), Full and Hybrid hit 12/12 facts (Hybrid ROUGE-L .1849; 43.8\% vs.\ Full; one ballot shifts 8-Q sets by 12.5 pts).
+The reader and AI agreed on 65/75 labels ($\kappa=0.755$) and 5/6 choices. In nine cases the reader chose incorrect and the AI chose incomplete.
 
 \begin{table}[t]
 \centering
-\small
-\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\small\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrr@{}}
 \toprule
-& \multicolumn{2}{c}{VPO~04} & \multicolumn{2}{c}{EXT~01}\\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
-System & R-L & Lex. & R-L & Lex.\\
+KFR rule & FP & FN & Precision & Recall & F1\\
 \midrule
-Zero-shot & .0912 & 12 & .1744 & 11\\
-NaiveRAG & .1052 & 14 & .1535 & 11\\
-Full & .0962 & \textbf{15} & .1524 & \textbf{12}\\
-Hybrid & \textbf{.1234} & \textbf{15} & \textbf{.1849} & \textbf{12}\\
+Lexical & 33 & 0 & 10.8\% & 100\% & .195\\
+Cleaned & 28 & 0 & 12.5\% & 100\% & .222\\
+Strict & 9 & 2 & 18.2\% & 50\% & .267\\
 \bottomrule
 \end{tabular*}
-\caption{Stage~5 extensions (4 multi-fact Qs each: 16 facts VPO~04, 12 EXT~01; shared metrics).}
+\caption{KFR against 75 human labels. Only the four complete cases count as positives. FP and FN denote false positives and false negatives.}
+\label{tab:reader}
+\end{table}
+
+\textbf{Checking KFR against the reader.} Removing metadata eliminates five false positives. Requiring names and dates eliminates another 19 but misses two of the four complete cases (Table~\ref{tab:reader}). Both misses occur on question 68, where the reader accepted \emph{Liễu chỉ} for \emph{Liễu chi}. The small number of positives and reliance on one reader limit generalization.
+
+\textbf{Controlled substitutions.} We replaced the final word of one marked name at a time with XYZ or shifted one year to an unused value. Lexical KFR still accepted 324/324 name edits and 45/58 year edits. Strict KFR rejected all edits and accepted all 127 original facts. These synthetic checks test only the behavior of the rules.
+
+\subsection{Scaling, transfer, and OCR errors}
+TagRAG indexed CV04 in 4.32\,h versus 11.35\,h for LightRAG. The 84 queries took 935\,s for Full, 614\,s for Hybrid and 3,398\,s for LightRAG. Adding VPO~04 took 0.70\,h and reused 4,513/4,675 domains (Table~\ref{tab:index}). Full and Hybrid both match 15/16 facts lexically and 9/16 under strict scoring (Table~\ref{tab:extra}). Hybrid scores 62.5\% against Full on VPO~04 and 43.8\% on EXT~01. Both systems match 12/12 lexical facts on EXT~01, but only Hybrid retains all 12 strict hits. Each extension has just eight questions.
+
+\begin{table}[t]
+\centering
+\small\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\columnwidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+& \multicolumn{3}{c}{VPO~04} & \multicolumn{3}{c}{EXT~01}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+System & R-L & Lex. & Strict & R-L & Lex. & Strict\\
+\midrule
+Zero-shot & .0912 & 12 & 6 & .1744 & 11 & 8\\
+NaiveRAG & .1052 & 14 & \textbf{9} & .1535 & 11 & 10\\
+Full & .0962 & \textbf{15} & \textbf{9} & .1524 & \textbf{12} & 10\\
+Hybrid & \textbf{.1234} & \textbf{15} & \textbf{9} & \textbf{.1849} & \textbf{12} & \textbf{12}\\
+\bottomrule
+\end{tabular*}
+\caption{ROUGE-L and KFR hits on four multi-fact questions per extension (16 and 12 facts, respectively).}
 \label{tab:extra}
 \end{table}
 
-\textbf{OCR errors.} Accent stripping can merge distinct authors differing by one tone mark—16th-c.\ \emph{Nguyen Du} (\emph{Truyen Ky Man Luc}) vs.\ 18th-c.\ \emph{Nguyen Du} (\emph{Truyen Kieu})—or invert clean spellings into typos. An offline audit of clean-volume attestation and document overlap blocks 7/178 diacritic rules (9 events, incl.\ \emph{Nguyen Du}, \emph{Nha Nguyen} [Nguyen vs.\ Yuan]; 1/3 known collisions) and reverses 55/171 rules to clean canonicals (109 events; 5/5 curated: \emph{Tran Anh Tong}, \emph{Pham Tu Chau}); rules remain offline.
+\textbf{OCR errors.} Removing accents collapses \emph{Nguyễn Dữ}, author of \emph{Truyen Ky Man Luc}, and \emph{Nguyễn Du}, author of \emph{Truyen Kieu}. An offline audit using clean-volume spellings and document overlap blocks 7/178 diacritic rules and reverses 55/171 others. It detects one of three known collisions and corrects all five curated direction errors.
 
 \section{Conclusion and Future Work}
-Upgrading our midterm Sino-Vietnamese corpus CV04 enabled a controlled study of summaries vs.\ passage grounding. TagRAG indexes 2.63$\times$ faster than LightRAG (96.5\% v4 reuse) and wins source-blind judging, yet loses facts pre-generation and incurs 30/99 strict errors. TagRAG-Hybrid recovers 73/99 context facts and 58/99 lexical hits, cuts errors to 20/99, and wins on clean VPO~04 prose (62.5\%), though its margin over NaiveRAG remains uncertain. Limitations (4B ceiling, Aya's 90.4\% bias, VPO~03 footnote clutter, 1-reader human check) motivate future work: separating dates from book codes, stripping footnotes, adaptive routing, 4-rater evaluation, and online OCR gating.
+Adding source passages to TagRAG improves lexical coverage over Full, but the difference from NaiveRAG remains uncertain. Hybrid retains the most strict matches, yet even exact names and years can accompany an incomplete explanation. Our evaluation uses a single 4B generator, position-sensitive judges and one reader. Future work should test event-specific date matching with more readers and examine how footnotes affect generation.
 
 \section{Summary of the Proposed Method}
-Our pipeline pairs: (1) midterm scan-audited Sino-Vietnamese corpus CV04 with deduplicated philology; (2) incremental TagRAG (v1$\rightarrow$v4, 96.5\% reuse); (3) zero-rebuild TagRAG-Hybrid (1.2k summaries + 2.0k dense passages); and (4) an offline context-gated OCR audit.
+We combine incremental TagRAG indexing with dense passage retrieval under a shared token budget. We then audit stored answers on CPU for missing names and dates and compare matches with independent fact reviews.
 
 \section{Data, Source Code and Notebooks}
 \href{https://github.com/LGKAI/TagRAG}{GitHub (LGKAI/TagRAG)} hosts CV04/extra data, code, six Kaggle notebooks, outputs, and audit tools; v1--v3 graphs are on \href{https://www.kaggle.com/datasets/phmchnkhoa/tagrag-artifacts-v1-v3}{Kaggle}.

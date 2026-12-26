@@ -77,6 +77,7 @@ Project1_TagRAG/
 │   ├── stage4_evaluate.py                         # Stage 4: Đánh giá 3 lớp (ROUGE-L/BERTScore/KFR, LLM-as-a-Judge đảo vị trí)
 │   ├── stage4_build_efficiency_table.py           # Stage 4: Tổng hợp bảng so sánh Performance–Efficiency
 │   ├── stage5_analyze_results.py                  # Stage 5: Tổng hợp định lượng, kiểm tra checksum & vẽ biểu đồ (300 DPI)
+│   ├── stage5_kfr_strict.py                       # Stage 5: Đối chiếu tên riêng và mốc thời gian trên CPU
 │   ├── stage5_audit_ocr_merges.py                 # Stage 5: Kiểm toán Context-Gated + Frequency-Guided OCR Merge
 │   ├── stage5_tagrag_hybrid.py                    # Stage 5: TagRAG-Hybrid (Summary + NaiveRAG Source Spans)
 │   ├── human_eval.py, human_eval.html             # Tạo phiếu Check6 trên máy cá nhân
@@ -129,6 +130,12 @@ Project1_TagRAG/
   - **Kiểm toán OCR ngoại tuyến** đánh dấu 7/178 quy tắc và đề xuất đảo chiều 55/171 quy tắc còn lại. Bộ lọc phát hiện 1/3 ca gộp nhầm thực thể và xử lý đúng 5/5 ca kiểm tra chiều chuẩn hóa. Các thay đổi này chưa được áp dụng vào lượt sinh câu trả lời.
   - **Mở rộng Stage 5** thêm 91 đoạn *Truyền kỳ mạn lục* trong 0,70 giờ, tái sử dụng 96,53% miền. Qwen2.5-14B chấm Hybrid so với Full đạt 25% trên CV04, 62,5% trên VPO_04 và 43,75% trên EXT_01. Mỗi tập mới chỉ có 8 câu. Full và Hybrid cùng khớp 15/16 và 12/12 dữ kiện tương ứng.
   - Xem lộ trình đầy đủ Stage 0 → Stage 5 tại [docs/TEAM_WORKFLOW.md](docs/TEAM_WORKFLOW.md) và báo cáo đầy đủ tại [report/LM40_Report.pdf](report/LM40_Report.pdf).
+
+### Kiểm tra tên riêng và mốc thời gian trên CPU
+
+Chạy `python -B src/stage5_kfr_strict.py` để chấm lại câu trả lời đã lưu trên CV04, VPO_04 và EXT_01. Thêm `--check6` để đối chiếu với phiếu chấm tay có sẵn trên máy. KFR nghiêm ngặt yêu cầu đủ các tên và mốc thời gian đã đánh dấu trong từng cụm dữ kiện. Điểm gốc của Stage 4 được giữ riêng.
+
+[Cách tính và giới hạn](outputs/analysis/kfr_strict/README.md) · [Dữ kiện đã đánh dấu](data/eval/kfr_requirements.json) · [Kết quả từng phương pháp](outputs/analysis/kfr_strict/summary.json)
 
 ### Đối chiếu AI và người chấm
 

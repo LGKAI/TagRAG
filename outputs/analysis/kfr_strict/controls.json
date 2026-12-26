@@ -1,0 +1,20 @@
+{
+  "unchanged": {
+    "total": 127,
+    "legacy": 127,
+    "masked": 127,
+    "strict": 127
+  },
+  "altered_name": {
+    "total": 324,
+    "legacy": 324,
+    "masked": 324,
+    "strict": 0
+  },
+  "altered_year": {
+    "total": 58,
+    "legacy": 45,
+    "masked": 42,
+    "strict": 0
+  }
+}
