@@ -1,4 +1,6 @@
-# Tổng Quan Đồ Án TagRAG — Vi-HanNom-RAG Benchmark
+# LM40 — Tổng quan đồ án TagRAG
+
+LM40 là mã đề tài cuối kỳ. CV04 là bộ dữ liệu Hán–Việt nhóm xây dựng từ giữa kỳ. [Đánh giá bổ sung](HUMAN_EVALUATION.md) gồm 24 câu do AI chấm và 6 câu do một thành viên chấm đối chiếu.
 
 Tài liệu tổng hợp toàn diện về **mục tiêu nghiên cứu**, **dữ liệu chuẩn CV04**, **8 phương pháp tái hiện + 1 phương pháp cải tiến**, **lộ trình Stage 0 → Stage 5**, **ước tính thời lượng GPU** và **mức độ phụ thuộc song song** để cả nhóm thống nhất trước khi phân công chạy thực nghiệm.
 

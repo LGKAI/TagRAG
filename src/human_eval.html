@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; connect-src 'none'">
+<title>LM40 · Phiếu đánh giá CV04</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#172e45;background:#f4f6f9;font:15px/1.5 "Segoe UI",Arial,sans-serif}
+header{background:#142e48;color:white;border-bottom:4px solid #34b5a7}
+main,.bar{max-width:1520px;margin:auto;padding:16px 3vw}
+.bar,.row,.actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.bar{justify-content:space-between}
+h1{font-size:19px;margin:0}h2{font-size:19px;line-height:1.5;margin:8px 0 16px}
+h3{margin:0;font-size:16px}button,select,input{font:inherit;border:1px solid #bdcbd7;background:white;color:inherit;border-radius:6px;padding:7px 12px;cursor:pointer}
+button:hover,select:hover{border-color:#08786f;background:#edf8f6}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #efaa42}
+button:disabled{cursor:default;opacity:.5}
+.primary,.primary:hover,button[aria-pressed=true]{background:#006b63;border-color:#006b63;color:white}
+header button,header select{color:#173147;font-size:14px}
+#state{font-size:13px;color:#bce8df}#status{font-size:14px}
+details{background:white;border:1px solid #d4dfe6;border-radius:8px;padding:10px 14px;margin-bottom:15px}
+summary{font-weight:600;cursor:pointer}li+li{margin-top:6px}
+progress{accent-color:#229b91;display:block;height:7px;width:100%;margin-top:5px}
+#meta,.muted{color:#506980;font-size:14px}
+#meta{font-weight:bold;letter-spacing:.5px}
+.spacer{flex:1}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+article,.panel{background:white;border:1px solid #d2dee6;border-radius:9px;overflow:hidden}
+article h3{padding:8px 16px;background:#e7eef6}
+.answer{height:clamp(250px,36vh,540px);padding:12px 16px;white-space:pre-wrap;overflow:auto;overflow-wrap:anywhere;scrollbar-gutter:stable}
+.answer strong{font-weight:600}
+.panel{padding:14px 16px;margin-top:14px}
+#fact{margin:8px 0 14px;font-size:16px}
+.choices{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.choices b{min-width:20px}
+.choices button{padding:5px 12px;font-size:14px}
+#steps button{padding:4px 10px;font-size:14px}
+#steps .done{box-shadow:inset 0 -3px #22ad96}
+#score{margin:4px 0;color:#52667c;font-size:14px}
+textarea{width:100%;font:inherit;border:1px solid #cedae4;border-radius:6px;padding:7px 10px;resize:vertical}
+footer{margin:15px 0 24px}
+dialog{width:min(960px,95vw);max-height:92vh;border:0;border-radius:10px;padding:20px;color:inherit}
+dialog::backdrop{background:#0c2039a6}
+#source{white-space:pre-wrap;overflow:auto;max-height:60vh;line-height:1.65;margin-top:10px}
+#doc{max-width:100%}mark{background:#ffe08a}
+#message{color:#8f370b;font-weight:600}
+@media(max-width:870px){.cols{grid-template-columns:1fr}.answer{height:210px}.bar{padding:10px}.bar button,.bar select{font-size:13px}.actions{gap:6px}}
+</style>
+<header><div class="bar">
+<div><h1 id="heading"></h1><div id="state" role="status"></div></div>
+<div><div id="status"></div><progress id="progress"></progress></div>
+<div class="actions"><button id="load">Nhập bản lưu</button><input hidden type="file" accept=".json" id="file">
+<button id="draft">Tải bản nháp</button><button id="export" class="primary">Xuất phiếu</button></div>
+</div></header>
+<main>
+<details id="help" open><summary>Hướng dẫn chấm độc lập</summary>
+<p><b>Ví dụ tập chấm ngoài bộ đề.</b> Dữ kiện giả định là “Bài thơ được in tại Huế năm 1920”. Chọn <b>Đủ</b> cho “Năm 1920, bài thơ được in ở Huế”, <b>Thiếu</b> cho “Bài thơ được in ở Huế” và <b>Sai</b> cho “Bài thơ được in tại Huế năm 1922”.</p>
+<ol>
+<li>Đọc câu hỏi và ba câu trả lời A, B, C. Thứ tự thay đổi theo câu. Chấm theo nội dung, bỏ qua cách trình bày và đừng trao đổi kết quả trước khi nộp.</li>
+<li>Đối chiếu từng dữ kiện với cả ba câu trả lời. Dùng <b>Tra văn bản</b> để kiểm tra nguồn, nhất là tên người, năm và quan hệ giữa các sự kiện.</li>
+<li><b>Đủ</b> khi đúng toàn bộ ý chính, kể cả diễn đạt khác. <b>Thiếu</b> khi bỏ sót một phần hoặc toàn bộ. <b>Sai</b> khi mâu thuẫn với nguồn, kể cả khi có ý đúng. Nếu nghi dữ kiện tham chiếu sai, ghi mã tài liệu và lý do ở ô ghi chú để nhóm rà soát.</li>
+<li>Chọn câu trả lời tốt nhất theo độ chính xác, đầy đủ, rồi đến sự mạch lạc. Chọn <b>Hòa</b> nếu không có đáp án tốt nhất duy nhất.</li>
+<li>Phiếu tự lưu trong trình duyệt nếu được phép. Hãy tải bản nháp trước khi đổi máy hoặc đóng cửa sổ. Khi hoàn tất, chọn <b>Xuất phiếu</b> và gửi tệp JSON cho người tổng hợp.</li>
+</ol></details>
+<div class="row"><select id="jump" aria-label="Chọn câu"></select><span id="meta"></span><span class="spacer"></span><button id="lookup">Tra văn bản</button></div>
+<h2 id="question"></h2>
+<div id="answers" class="cols"></div>
+<div class="panel">
+<div class="row"><h3>Dữ kiện đối chiếu</h3><div class="row" id="steps"></div><span class="spacer"></span><span id="score"></span></div>
+<div id="fact"></div><div id="grades" class="cols"></div>
+<div class="row" style="margin-top:14px"><span class="muted">Thiếu một ý → Thiếu · Mâu thuẫn → Sai</span><span class="spacer"></span><button id="advance">Dữ kiện tiếp theo →</button></div>
+</div>
+<div class="panel"><div class="row"><h3>Câu trả lời tốt nhất</h3><div class="choices" id="best"></div></div>
+<label for="note" class="muted">Ghi chú về bằng chứng, lỗi hoặc lý do chọn (tùy chọn)</label>
+<textarea id="note" rows="2" maxlength="3000"></textarea></div>
+<footer class="row"><button id="prev">← Câu trước</button><span id="message" role="status"></span><span class="spacer"></span><button class="primary" id="next">Câu tiếp theo →</button></footer>
+</main>
+<dialog id="reader"><div class="row"><h3>Văn bản CV04</h3><span class="spacer"></span><button id="close">Đóng</button></div>
+<p><select id="doc" aria-label="Tài liệu"></select></p>
+<div class="row"><input id="find" placeholder="Tìm trong tài liệu" aria-label="Tìm trong tài liệu"><button id="search">Tìm tiếp</button><span id="found"></span></div>
+<div id="source" tabindex="0"></div></dialog>
+<script id="payload" type="application/json">__PAYLOAD__</script>
+<script>
+"use strict";
+const $=id=>document.getElementById(id);
+const {id,token,name:reader,tasks,docs}=JSON.parse($("payload").textContent);
+const key="CV04-"+token, ABC=["A","B","C"], labels={full:"Đủ",missing:"Thiếu",wrong:"Sai"};
+const choices=[...ABC,"tie"], blank=()=>Object.fromEntries(tasks.map(t=>[t.id,{grades:t.facts.map(()=>["","",""]),best:"",note:""}]));
+let votes=blank(),pos=0,idx=0,canSave=true;
+function valid(b){
+ return b && b.id===id && b.token===token && b.name===reader && b.votes && tasks.every(t=>{
+   const v=b.votes[t.id];
+   return v && typeof v.note==="string" && ["",...choices].includes(v.best) &&
+     Array.isArray(v.grades) && v.grades.length===t.facts.length && v.grades.every(g=>Array.isArray(g)&&g.length===3&&g.every(x=>["",...Object.keys(labels)].includes(x)));
+ });
+}
+function finished(t){const v=votes[t.id];return !!v.best && v.grades.every(g=>g.every(Boolean))}
+function bundle(complete=false){return {id,token,name:reader,votes,complete,pos,idx}}
+function restore(b){
+ if(!valid(b))throw Error("Tệp không thuộc phiếu này hoặc sai định dạng.");
+ votes=b.votes;
+ pos=Number.isInteger(b.pos)&&tasks[b.pos]?b.pos:0;
+ idx=Number.isInteger(b.idx)&&tasks[pos].facts[b.idx]?b.idx:0;
+ $("help").open=false;
+}
+try{const data=localStorage.getItem(key);if(data)restore(JSON.parse(data))}
+catch(e){canSave=false}
+function save(){
+ if(canSave)try{localStorage.setItem(key,JSON.stringify(bundle()))}catch(e){canSave=false}
+ $("state").textContent=canSave?"Đã lưu trên trình duyệt này":"Không tự lưu được · Hãy tải bản nháp";
+}
+function make(tag,text){const e=document.createElement(tag);e.textContent=text;return e}
+function button(title,fn,on){
+ const e=make("button",title);e.onclick=fn;e.setAttribute("aria-pressed",String(on));return e;
+}
+function progress(){
+ const n=tasks.filter(finished).length;
+ $("status").textContent=n+" / "+tasks.length+" câu hoàn tất";
+ $("progress").max=tasks.length;$("progress").value=n;
+ $("jump").replaceChildren(...tasks.map((t,i)=>new Option((finished(t)?"✓ ":"")+"Câu "+(i+1),i)));
+ $("jump").value=String(pos);
+ $("export").disabled=n!==tasks.length;
+ $("score").textContent=votes[tasks[pos].id].grades.filter(g=>g.every(Boolean)).length+" / "+tasks[pos].facts.length+" dữ kiện";
+}
+function refresh(){
+ const t=tasks[pos],v=votes[t.id],g=v.grades[idx];
+ $("fact").textContent=t.facts[idx];
+ $("steps").replaceChildren(...t.facts.map((f,i)=>{
+  const b=button(String(i+1),()=>{idx=i;refresh()},idx===i);
+  if(v.grades[i].every(Boolean))b.classList.add("done");return b;
+ }));
+ $("grades").replaceChildren(...ABC.map((letter,j)=>{
+  const box=make("div","");box.className="choices";box.append(make("b",letter));
+  for(const [code,label] of Object.entries(labels)){
+    const b=button(label,()=>{g[j]=code;refresh()},g[j]===code);
+    b.setAttribute("aria-label",letter+" · "+label);box.append(b);
+  }return box;
+ }));
+ $("best").replaceChildren(...choices.map(c=>button(c==="tie"?"Hòa":c,()=>{v.best=c;refresh()},v.best===c)));
+ $("advance").disabled=idx===t.facts.length-1;$("message").textContent="";
+ progress();save();
+}
+function draw(){
+ const t=tasks[pos];
+ $("question").textContent=t.question;$("meta").textContent=t.id+"  ·  "+t.scope;
+ $("answers").replaceChildren(...t.answers.map((a,i)=>{
+   const card=make("article","");card.append(make("h3","Câu trả lời "+ABC[i]));
+   const area=make("div","");area.tabIndex=0;area.className="answer";
+   for(const [k,part] of a.replace(/^#{1,6} +/gm,"").split("**").entries())
+      area.append(k%2?make("strong",part):document.createTextNode(part));
+   card.append(area);return card;
+ }));
+ $("note").value=votes[t.id].note;$("prev").disabled=pos===0;
+ $("next").textContent=pos===tasks.length-1?"Kiểm tra phiếu":"Câu tiếp theo →";
+ refresh();
+}
+function go(n){
+ pos=n;idx=Math.max(0,votes[tasks[n].id].grades.findIndex(g=>!g.every(Boolean)));
+ $("help").open=false;draw();window.scrollTo(0,0);
+}
+$("heading").textContent="LM40  /  CV04  /  Nhóm B  ·  "+reader;
+$("advance").onclick=()=>{idx++;refresh()};
+$("jump").onchange=e=>go(Number(e.target.value));
+$("prev").onclick=()=>go(pos-1);
+$("next").onclick=()=>{
+ if(!finished(tasks[pos])){
+   const i=votes[tasks[pos].id].grades.findIndex(g=>!g.every(Boolean));
+   if(i!==-1){idx=i;refresh()}
+   $("message").textContent=i!==-1?"Còn thiếu đánh giá ở dữ kiện "+(i+1):"Hãy chọn đáp án tốt nhất hoặc Hòa.";return;
+ }
+ if(pos+1<tasks.length)return go(pos+1);
+ const i=tasks.findIndex(t=>!finished(t));if(i!==-1)return go(i);
+ window.scrollTo(0,0);$("export").focus();$("export").textContent="Xuất phiếu hoàn tất";
+};
+$("note").oninput=e=>{votes[tasks[pos].id].note=e.target.value;save()};
+function download(done){
+ if(done && !tasks.every(finished))return;
+ const link=make("a","");link.href=URL.createObjectURL(new Blob([JSON.stringify(bundle(done),null,2)],{type:"application/json"}));
+ link.download="CV04_"+reader+(done?"_final":"_draft")+".json";link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),3000);
+}
+$("draft").onclick=()=>download(false);$("export").onclick=()=>download(true);
+$("load").onclick=()=>$("file").click();
+$("file").onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const b=JSON.parse(await file.text());
+  if(!valid(b))throw Error("Tệp sai định dạng hoặc thuộc mã phiếu khác.");
+  if(confirm("Thay nội dung hiện tại bằng bản lưu này?")){restore(b);draw()}
+ }catch(err){alert(err.message)}finally{e.target.value=""}
+};
+let hit=-1;
+function search(next){
+ const s=docs[$("doc").value].text,term=$("find").value.trim(),area=$("source");
+ if(!term){area.textContent=s;area.scrollTop=0;$("found").textContent="";return}
+ const re=new RegExp(term.replace(/[.*+?^$()|[\]\\]/g,"\\$&"),"giu");
+ const matches=Array.from(s.matchAll(re));hit=next?(hit+1)%Math.max(1,matches.length):0;
+ if(!matches.length){area.textContent=s;$("found").textContent="Không tìm thấy";return}
+ const m=matches[hit],mark=make("mark",m[0]);area.replaceChildren(s.slice(0,m.index),mark,s.slice(m.index+m[0].length));
+ mark.scrollIntoView({block:"center"});$("found").textContent=(hit+1)+" / "+matches.length;
+}
+$("lookup").onclick=()=>{
+ $("doc").replaceChildren(...tasks[pos].sources.map(k=>{const d=docs[k];return new Option(k+" · tr. "+d.page_start+"–"+d.page_end+" · "+d.section,k)}));
+ $("reader").showModal();$("find").value="";search(false)
+};
+$("close").onclick=()=>$("reader").close();$("doc").onchange=()=>search(false);
+$("find").oninput=()=>search(false);$("search").onclick=()=>search(true);
+$("find").onkeydown=e=>{if(e.key==="Enter")search(true)};
+draw();
+</script>
+</html>

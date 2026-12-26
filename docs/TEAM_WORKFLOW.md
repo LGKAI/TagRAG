@@ -1,4 +1,6 @@
-# Quy Trình Thực Nghiệm & Lộ Trình Stage 0 → Stage 5
+# LM40 — Quy trình thực nghiệm Stage 0 → Stage 5
+
+Nhóm dùng bộ dữ liệu giữa kỳ CV04 cho đề tài cuối kỳ LM40. Sau thực nghiệm trên Kaggle, nhóm [đối chiếu AI và người chấm](HUMAN_EVALUATION.md) trên máy cá nhân.
 
 Tài liệu này tổng hợp **lộ trình đầy đủ từ Stage 0 đến Stage 5**, hướng dẫn **chia sẻ dữ liệu**, **setup chạy trên Kaggle GPU `T4 × 2`**, và **mức độ phụ thuộc giữa các Stage** để 4 thành viên chủ động bàn bạc, phân công theo quỹ thời gian và quota GPU thực tế của từng người.
 
@@ -46,13 +48,13 @@ Mọi thành viên chạy trên Kaggle **KHÔNG cần tải thư mục gốc `CV
    - **Việc làm:**
      - **Khánh:** Layer 1 + **Judge 1 (`qwen14b`)** (`~2.5h` GPU).
      - **Hiếu:** **Judge 2** (`~2.0h` GPU) → Khánh gom phiếu và commit `outputs/evaluation/*`.
-3. **Cả nhóm — Stage 5 & Đồng bộ Báo cáo ACL 4 trang (`report/report.tex`, không có slide):**
+3. **Cả nhóm — Stage 5 & Đồng bộ Báo cáo ACL 4 trang (`report/LM40_Report.tex`, không có slide):**
    - **Cần đợi:** Hoàn tất **Stage 1–4** trên `main` *(riêng Khoa đã chạy được `stage5_audit_ocr_merges.py` ngay từ bây giờ vì chỉ cần `artifacts/tagrag_v3/graph.json` hoặc `outputs/graph/graph_metrics.json`)*.
    - **Phân công:**
      - **Hiếu:** Chạy `notebooks/stage5_kaggle_tagrag_hybrid.ipynb` (`~25p` GPU) + cập nhật phần Ablation & Graph Analysis.
      - **Khoa:** Chạy `src/stage5_audit_ocr_merges.py` (CPU) + cập nhật Sec. 4 (Method, Incremental DAG, OCR Audit) + đóng gói Google Drive (Sec. 9).
      - **Kin:** Cập nhật Sec. 5 (Setup & Baselines) & bảng Performance–Efficiency.
-     - **Khánh:** Chạy `src/stage5_analyze_results.py` + 4–6 case studies đối chiếu bản in CV04 + đồng bộ toàn bộ số liệu mới & biên dịch cuối `report/report.tex` → `report.pdf` đúng 4 trang.
+     - **Khánh:** Chạy `src/stage5_analyze_results.py` + 4–6 case studies đối chiếu bản in CV04 + đồng bộ toàn bộ số liệu mới & biên dịch cuối `report/LM40_Report.tex` → `LM40_Report.pdf` đúng 4 trang.
 
 ### C. Bảng tóm tắt phân công theo thành viên
 
@@ -61,7 +63,7 @@ Mọi thành viên chạy trên Kaggle **KHÔNG cần tải thư mục gốc `CV
 | **Phạm Chấn Khoa** (`24122038`) | **Stage 1 — ĐÃ XONG** (`v1→v3`, 4.32h GPU, dataset `phmchnkhoa/tagrag-artifacts-v1-v3` đã public) | Không còn phụ thuộc chặn — có thể chạy `stage5_audit_ocr_merges.py` (CPU) ngay | Sec. 4 (Method, Incremental DAG, OCR Audit) & đóng gói Google Drive (Sec. 9) |
 | **Cái Hoàng Bảo Kin** (`24122040`) | **Stage 3 — LightRAG** (`~9–11h` GPU, 1–2 phiên resume) | `stage4_build_efficiency_table.py` (CPU) *(đợi đủ Stage 2–3 trên `main`)* | Sec. 5 (Setup & Baselines) & bảng Performance–Efficiency |
 | **Trần Trung Hiếu** (`24122033`) | **Stage 2 — `NaiveRAG` + `TagRAG`** (`~1.5–2.0h` GPU, gắn **`phmchnkhoa/tagrag-artifacts-v1-v3`**) | **Stage 4 — Judge 2** (`~2.0h` GPU, *đợi đủ 8/8 `outputs/inference/*`*) | `stage5_kaggle_tagrag_hybrid.ipynb` (`~25p` GPU) & phần Ablation + Graph Analysis |
-| **Lê Gia Khánh** (`24122005` — Nhóm trưởng) | Chốt cấu hình Judge 2 & kiểm tra cờ `CPU_ONLY=False`, `LIMIT_QUESTIONS=0` trong Stage 4 | **Stage 4 — Layer 1 + Judge 1 (`qwen14b`)** (`~2.5h` GPU, *đợi đủ 8/8 `outputs/inference/*`*) + gom phiếu `outputs/evaluation/*` | `stage5_analyze_results.py`, 4–6 case studies đối chiếu bản in CV04, đồng bộ & biên dịch `report.pdf` (4 trang ACL) |
+| **Lê Gia Khánh** (`24122005` — Nhóm trưởng) | Chốt cấu hình Judge 2 & kiểm tra cờ `CPU_ONLY=False`, `LIMIT_QUESTIONS=0` trong Stage 4 | **Stage 4 — Layer 1 + Judge 1 (`qwen14b`)** (`~2.5h` GPU, *đợi đủ 8/8 `outputs/inference/*`*) + gom phiếu `outputs/evaluation/*` | `stage5_analyze_results.py`, 4–6 case studies đối chiếu bản in CV04, đồng bộ & biên dịch `LM40_Report.pdf` (4 trang ACL) |
 
 ### Lưu ý kỹ thuật trước khi bấm chạy
 - **Cấu hình Kaggle chung:** `Accelerator = GPU T4 × 2` và `Internet = ON` (tất cả notebook tự clone `LGKAI/TagRAG` nhánh `main`).

@@ -1,0 +1,175 @@
+{
+  "mode": "one_human_vs_one_ai",
+  "human_questions": 6,
+  "ai_questions": 24,
+  "paired_questions": 6,
+  "facts": {
+    "n": 75,
+    "matches": 65,
+    "agreement": 0.86667,
+    "cohen_kappa": 0.7553,
+    "human_rows_ai_columns": {
+      "Đủ": {
+        "Đủ": 4,
+        "Thiếu": 0,
+        "Sai": 0
+      },
+      "Thiếu": {
+        "Đủ": 1,
+        "Thiếu": 37,
+        "Sai": 0
+      },
+      "Sai": {
+        "Đủ": 0,
+        "Thiếu": 9,
+        "Sai": 24
+      }
+    }
+  },
+  "preferences": {
+    "n": 6,
+    "matches": 5,
+    "agreement": 0.83333,
+    "cohen_kappa": 0.73913,
+    "human_rows_ai_columns": {
+      "naiverag": {
+        "naiverag": 3,
+        "tagrag_full": 0,
+        "tagrag_hybrid": 0,
+        "tie": 0
+      },
+      "tagrag_full": {
+        "naiverag": 0,
+        "tagrag_full": 0,
+        "tagrag_hybrid": 0,
+        "tie": 0
+      },
+      "tagrag_hybrid": {
+        "naiverag": 0,
+        "tagrag_full": 0,
+        "tagrag_hybrid": 1,
+        "tie": 0
+      },
+      "tie": {
+        "naiverag": 0,
+        "tagrag_full": 0,
+        "tagrag_hybrid": 1,
+        "tie": 1
+      }
+    }
+  },
+  "choices": [
+    {
+      "qid": "q_063",
+      "human": "naiverag",
+      "ai": "naiverag"
+    },
+    {
+      "qid": "q_068",
+      "human": "tie",
+      "ai": "tagrag_hybrid"
+    },
+    {
+      "qid": "q_084",
+      "human": "naiverag",
+      "ai": "naiverag"
+    },
+    {
+      "qid": "q_064",
+      "human": "tie",
+      "ai": "tie"
+    },
+    {
+      "qid": "q_074",
+      "human": "tagrag_hybrid",
+      "ai": "tagrag_hybrid"
+    },
+    {
+      "qid": "q_079",
+      "human": "naiverag",
+      "ai": "naiverag"
+    }
+  ],
+  "fact_disagreements": [
+    {
+      "qid": "q_063",
+      "method": "tagrag_hybrid",
+      "fact": 1,
+      "reference": "Phạm Trọng Yêm (tự Hy Văn) từng giữ chức Khu mật viện phó sứ, Tham tri chính sự và khiến quân Tây Hạ kiêng sợ khi trấn thủ Diên An.",
+      "human": "Sai",
+      "ai": "Thiếu"
+    },
+    {
+      "qid": "q_063",
+      "method": "naiverag",
+      "fact": 3,
+      "reference": "Âu Dương Tu (1007–1072), tự Vĩnh Thúc, hiệu Lục nhất cư sĩ, làm đến Binh bộ thượng thư rồi rút lui vì bất đồng với Vương An Thạch.",
+      "human": "Sai",
+      "ai": "Thiếu"
+    },
+    {
+      "qid": "q_068",
+      "method": "tagrag_hybrid",
+      "fact": 1,
+      "reference": "Tiêu chí cốt lõi để xác định bài từ là phải có tên từ điệu được ghi nhận trong từ phổ/từ luật, hoặc thuộc từ tập chuyên biệt đúng thể thức.",
+      "human": "Thiếu",
+      "ai": "Đủ"
+    },
+    {
+      "qid": "q_084",
+      "method": "tagrag_hybrid",
+      "fact": 1,
+      "reference": "VPO_01 (Lãng Nhân) tổ chức văn bản gồm tiểu dẫn tác giả/sách, phiên âm đối chiếu dịch nghĩa từng đoạn, bản dịch thơ và chú thích điển cố.",
+      "human": "Sai",
+      "ai": "Thiếu"
+    },
+    {
+      "qid": "q_064",
+      "method": "tagrag_full",
+      "fact": 2,
+      "reference": "Tái ông thất mã (sách Hoài Nam tử của Lưu An) minh họa lẽ họa phúc chuyển hóa qua chuyện mất ngựa, được ngựa tốt, con ngã gãy chân rồi thoát chết ngoài chiến trận.",
+      "human": "Sai",
+      "ai": "Thiếu"
+    },
+    {
+      "qid": "q_064",
+      "method": "naiverag",
+      "fact": 4,
+      "reference": "Trong Mại cam giả ngôn, Lưu Cơ dùng hình ảnh quả cam Hàng Châu vỏ vàng đẹp nhưng trong thối mốc để phúng dụ bọn quan lại hư danh bất tài.",
+      "human": "Sai",
+      "ai": "Thiếu"
+    },
+    {
+      "qid": "q_074",
+      "method": "naiverag",
+      "fact": 1,
+      "reference": "Trần Tung là con Trần Liễu, anh Hoàng hậu Nguyên Thánh Thiên Cảm, được Trần Thái Tông phong tước Hưng Ninh vương sau năm 1251.",
+      "human": "Sai",
+      "ai": "Thiếu"
+    },
+    {
+      "qid": "q_074",
+      "method": "naiverag",
+      "fact": 2,
+      "reference": "Trong kháng chiến chống Nguyên–Mông, ông từng cùng Trần Quốc Tuấn đuổi Thoát Hoan năm 1285 và thực hiện mưu kế ngoại giao đánh lừa giặc ở lần thứ ba.",
+      "human": "Sai",
+      "ai": "Thiếu"
+    },
+    {
+      "qid": "q_079",
+      "method": "tagrag_hybrid",
+      "fact": 1,
+      "reference": "Trong VPO_02, Khuông Việt đại sư Ngô Chân Lưu thuộc thế hệ thứ tư dòng thiền Quan Bích, giữ chức Tăng thống thời Đinh và sáng tác bài từ ngoại giao Nguyễn lang quy năm 987.",
+      "human": "Sai",
+      "ai": "Thiếu"
+    },
+    {
+      "qid": "q_079",
+      "method": "tagrag_full",
+      "fact": 4,
+      "reference": "Đệ nhị tổ Pháp Loa (nhận y bát năm 1308) kết nối di sản bằng việc ghi chép và khắc in tác phẩm của Trần Tung và Trần Nhân Tông.",
+      "human": "Sai",
+      "ai": "Thiếu"
+    }
+  ]
+}

@@ -11,7 +11,7 @@ from matplotlib.patches import FancyBboxPatch, FancyArrowPatch
 import numpy as np
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent
+ROOT = HERE.parent.parent
 OUT = ROOT / "outputs"
 sys.path.insert(0, str(ROOT / "src"))
 from stage4_evaluate import score_key_fact_lexical

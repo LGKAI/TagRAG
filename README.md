@@ -1,8 +1,9 @@
-# TagRAG
+# LM40 — TagRAG
 
-Đồ án Xử lý ngôn ngữ tự nhiên
+Đồ án cuối kỳ môn Xử lý ngôn ngữ tự nhiên. Nhóm sử dụng lại bộ dữ liệu Hán–Việt **CV04** từ đồ án giữa kỳ.
 
-- [Báo cáo khoa học ACL 4 trang (PDF)](report/report.pdf) ([LaTeX](report/report.tex))
+- [Báo cáo khoa học ACL 4 trang (PDF)](report/LM40_Report.pdf) ([LaTeX](report/LM40_Report.tex))
+- [Đánh giá 24 câu bằng AI và đối chiếu 6 câu với người chấm](docs/HUMAN_EVALUATION.md)
 - [Tổng quan đồ án, dữ liệu CV04 & hệ thống 9 phương pháp](docs/OVERVIEW.md)
 - [Lộ trình thực nghiệm Stage 0–5 & Hướng dẫn chạy Kaggle](docs/TEAM_WORKFLOW.md)
 - [Phân tích định lượng](outputs/analysis/quantitative.md) · [6 Case Studies đối chiếu nguồn](outputs/analysis/results_analysis.md) · [Mở rộng VPO_04 & EXT_01](outputs/extra/extra_eval_report.md)
@@ -78,7 +79,13 @@ Project1_TagRAG/
 │   ├── stage5_analyze_results.py                  # Stage 5: Tổng hợp định lượng, kiểm tra checksum & vẽ biểu đồ (300 DPI)
 │   ├── stage5_audit_ocr_merges.py                 # Stage 5: Kiểm toán Context-Gated + Frequency-Guided OCR Merge
 │   ├── stage5_tagrag_hybrid.py                    # Stage 5: TagRAG-Hybrid (Summary + NaiveRAG Source Spans)
+│   ├── human_eval.py, human_eval.html             # Tạo phiếu Check6 trên máy cá nhân
+│   ├── compare_ai_human.py                        # Đối chiếu nhãn và lựa chọn của AI với người chấm
 │   └── stage5_extra_experiments.py                # Stage 5: Mở rộng VPO_04 (tăng dần v3->v4) & EXT_01 (đa miền AI/NLP)
+├── local/                                         # AI chấm 24 câu, người chấm 6 câu
+│   ├── ai_check/                                  # Nhãn và nhận xét của AI
+│   ├── human_eval/check6/                         # Phiếu và ánh xạ A/B/C giữ trên máy người chấm
+│   └── agreement.json                             # Kết quả đối chiếu trên 6 câu chung
 ├── notebooks/
 │   ├── stage1_kaggle_tagrag_build.ipynb           # Kaggle T4 x2: Build đồ thị TagRAG tăng dần v1 -> v3 & phân tích DAG
 │   ├── stage2_kaggle_baselines_and_infer.ipynb    # Kaggle T4 x2: TagRAG Inference, Ablation & NaiveRAG Baseline
@@ -93,7 +100,7 @@ Project1_TagRAG/
 │   ├── analysis/                                  # Bảng, biểu đồ (300 DPI), 6 case studies & kiểm toán OCR Merge
 │   ├── evaluation/                                # Báo cáo, điểm tự động Lớp 1 và 17 phiếu chấm LLM-as-a-Judge
 │   └── extra/                                     # Kết quả mở rộng VPO_04 (v3->v4, 96.53% reuse) & EXT_01 (AI/NLP)
-├── report/                                        # Báo cáo ACL Short Paper 4 trang (acl.sty, report.tex, references.bib, report.pdf)
+├── report/                                        # Báo cáo ACL Short Paper 4 trang (LM40_Report.tex, LM40_Report.pdf và thư mục assets/)
 ├── docs/                                          # Bài báo gốc, hướng dẫn đề tài LM, OVERVIEW.md & TEAM_WORKFLOW.md
 ├── tests/
 │   ├── test_stage0_corpus_and_eval.py             # Stage 0: Kiểm chứng ngữ liệu CV04 (129 docs, 746 chunks) & 99 key_facts
@@ -101,6 +108,7 @@ Project1_TagRAG/
 │   ├── test_stage2_inference_and_baselines.py     # Stage 2: Kiểm chứng truy xuất chuỗi DAG, Ablation & NaiveRAG budget
 │   ├── test_stage3_lightrag.py                    # Stage 3: Kiểm chứng LightRAG GraphML, resume checkpoint & mock pipeline
 │   ├── test_stage4_evaluate.py                    # Stage 4: Unit test offline cho pipeline đánh giá 3 lớp & 2 Judges
+│   ├── test_compare_ai_human.py                   # Đối chiếu thứ tự đáp án và hệ số đồng thuận
 │   └── test_stage5_improvements.py                # Stage 5: Unit test offline cho TagRAG-Hybrid & OCR Merge Audit
 └── README.md
 ```
@@ -120,15 +128,21 @@ Project1_TagRAG/
   - **Kiểm tra độ nhạy** trên chính các câu trả lời đã lưu. Khi bỏ mã sách khỏi câu trả lời và dữ kiện tham chiếu, Hybrid còn 52 lượt khớp, NaiveRAG 51 và Full 38. Khoảng tin cậy bootstrap 95% cho chênh lệch Hybrid trừ NaiveRAG ở thước đo gốc là [−8,1, 14,3] điểm phần trăm, chưa đủ để kết luận Hybrid vượt NaiveRAG.
   - **Kiểm toán OCR ngoại tuyến** đánh dấu 7/178 quy tắc và đề xuất đảo chiều 55/171 quy tắc còn lại. Bộ lọc phát hiện 1/3 ca gộp nhầm thực thể và xử lý đúng 5/5 ca kiểm tra chiều chuẩn hóa. Các thay đổi này chưa được áp dụng vào lượt sinh câu trả lời.
   - **Mở rộng Stage 5** thêm 91 đoạn *Truyền kỳ mạn lục* trong 0,70 giờ, tái sử dụng 96,53% miền. Qwen2.5-14B chấm Hybrid so với Full đạt 25% trên CV04, 62,5% trên VPO_04 và 43,75% trên EXT_01. Mỗi tập mới chỉ có 8 câu. Full và Hybrid cùng khớp 15/16 và 12/12 dữ kiện tương ứng.
-  - Xem lộ trình đầy đủ Stage 0 → Stage 5 tại [docs/TEAM_WORKFLOW.md](docs/TEAM_WORKFLOW.md) và báo cáo đầy đủ tại [report/report.pdf](report/report.pdf).
+  - Xem lộ trình đầy đủ Stage 0 → Stage 5 tại [docs/TEAM_WORKFLOW.md](docs/TEAM_WORKFLOW.md) và báo cáo đầy đủ tại [report/LM40_Report.pdf](report/LM40_Report.pdf).
+
+### Đối chiếu AI và người chấm
+
+AI đánh giá 72 câu trả lời của NaiveRAG, TagRAG Full và TagRAG-Hybrid trên 24 câu nhóm B của CV04. Một thành viên nhóm chấm 6 câu với tên phương pháp được ẩn. Trên cùng 25 cụm dữ kiện và ba phương pháp, hai bên trùng **65/75 nhãn** (86,7%, Cohen’s κ = 0,755) và **5/6 lựa chọn tổng thể**. Trong 9/10 lần lệch nhãn, người chấm chọn *Sai* còn AI chọn *Thiếu*.
+
+[Xem cách chọn mẫu](docs/HUMAN_EVALUATION.md) · [Nhận xét từng câu](local/ai_check/README.md) · [Kết quả đối chiếu](local/agreement.json)
 
 ### Tái tạo báo cáo
 
 Từ thư mục gốc, dùng Python có NumPy và Matplotlib, Tectonic và phông Times New Roman. Lệnh đầu đối chiếu điểm từ khóa với kết quả lưu trong `outputs/`, in các kiểm tra bổ sung và tạo ba hình PDF vector. Lệnh sau biên dịch báo cáo. Không cần GPU hay gọi lại mô hình.
 
 ```bash
-python -B report/figures.py
-tectonic report/report.tex
+python -B report/assets/figures.py
+tectonic report/LM40_Report.tex
 ```
 
 ## 4. Kiểm tra cục bộ (Local CPU)
@@ -138,7 +152,7 @@ git clone https://github.com/LGKAI/TagRAG.git
 cd TagRAG
 pip install -r requirements.txt
 
-# Chạy toàn bộ 24 unit test kiểm chứng đầy đủ Stage 0 -> Stage 5
+# Kiểm tra Stage 0–5 và công cụ tổng hợp phiếu đánh giá thủ công
 python -B -m unittest discover -s tests -v
 ```
 
