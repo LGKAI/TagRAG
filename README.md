@@ -78,6 +78,9 @@ Project1_TagRAG/
 │   ├── stage4_build_efficiency_table.py           # Stage 4: Tổng hợp bảng so sánh Performance–Efficiency
 │   ├── stage5_analyze_results.py                  # Stage 5: Tổng hợp định lượng, kiểm tra checksum & vẽ biểu đồ (300 DPI)
 │   ├── stage5_kfr_strict.py                       # Stage 5: Đối chiếu tên riêng và mốc thời gian trên CPU
+│   ├── stage5_evidence_retention.py               # Bước 5.6: Ghép dữ kiện giữa ngữ cảnh và câu trả lời
+│   ├── stage5_significance.py                     # Bước 5.7: Bootstrap và kiểm định hoán vị theo câu hỏi
+│   ├── stage5_error_analysis.py                   # Bước 5.8: Truy vết lỗi và đối chiếu với AI, người chấm
 │   ├── stage5_audit_ocr_merges.py                 # Stage 5: Kiểm toán Context-Gated + Frequency-Guided OCR Merge
 │   ├── stage5_tagrag_hybrid.py                    # Stage 5: TagRAG-Hybrid (Summary + NaiveRAG Source Spans)
 │   ├── human_eval.py, human_eval.html             # Tạo phiếu Check6 trên máy cá nhân
@@ -137,6 +140,18 @@ Chạy `python -B src/stage5_kfr_strict.py` để chấm lại câu trả lời 
 
 [Cách tính và giới hạn](outputs/analysis/kfr_strict/README.md) · [Dữ kiện đã đánh dấu](data/eval/kfr_requirements.json) · [Kết quả từng phương pháp](outputs/analysis/kfr_strict/summary.json)
 
+### 5.6 · Dữ kiện từ ngữ cảnh đến câu trả lời
+
+Chạy `python -B src/stage5_evidence_retention.py` trên CPU. Trên CV04, Hybrid khớp 23 cụm trong ngữ cảnh và 19 trong câu trả lời, với 16 cụm khớp ở cả hai nơi. [Phân tích theo từng phương pháp và từng phần ngữ cảnh](outputs/analysis/evidence_retention/README.md) · [Dữ liệu từng lượt](outputs/analysis/evidence_retention/facts.jsonl)
+
+### 5.7 · Kiểm định theo câu hỏi
+
+Chạy `python -B src/stage5_significance.py` với NumPy và dữ liệu bước 5.6. Trên 24 câu nhóm B của CV04, Hybrid hơn Full 14,1 điểm phần trăm về Strict KFR trong ngữ cảnh. Sau hiệu chỉnh Holm cho tám phép so sánh, chưa có kết quả nào đạt ngưỡng 0,05. [Bảng kiểm định và phân tích độ nhạy](outputs/analysis/significance/README.md) · [Số liệu theo câu hỏi](outputs/analysis/significance/per_question.json)
+
+### 5.8 · Phân tích lỗi
+
+Chạy `python -B src/stage5_error_analysis.py` với kết quả bước 5.6. Trong 30 lượt mà ngữ cảnh và câu trả lời của ba hệ thống chính đều đạt Strict KFR, AI đánh giá 9 lượt đủ, 14 lượt thiếu và 7 lượt sai. [Ví dụ đối chiếu văn bản CV04 và đánh giá của người chấm](outputs/analysis/error_analysis/README.md) · [Chi tiết từng lượt](outputs/analysis/error_analysis/facts.jsonl)
+
 ### Đối chiếu AI và người chấm
 
 AI đánh giá 72 câu trả lời của NaiveRAG, TagRAG Full và TagRAG-Hybrid trên 24 câu nhóm B của CV04. Một thành viên nhóm chấm 6 câu với tên phương pháp được ẩn. Trên cùng 25 cụm dữ kiện và ba phương pháp, hai bên trùng **65/75 nhãn** (86,7%, Cohen’s κ = 0,755) và **5/6 lựa chọn tổng thể**. Trong 9/10 lần lệch nhãn, người chấm chọn *Sai* còn AI chọn *Thiếu*.
@@ -145,9 +160,12 @@ AI đánh giá 72 câu trả lời của NaiveRAG, TagRAG Full và TagRAG-Hybrid
 
 ### Tái tạo báo cáo
 
-Từ thư mục gốc, dùng Python có NumPy và Matplotlib, Tectonic và phông Times New Roman. Lệnh đầu đối chiếu điểm từ khóa với kết quả lưu trong `outputs/`, in các kiểm tra bổ sung và tạo ba hình PDF vector. Lệnh sau biên dịch báo cáo. Không cần GPU hay gọi lại mô hình.
+Từ thư mục gốc, dùng Python có NumPy và Matplotlib, Tectonic và phông Times New Roman. Các lệnh dưới đây chạy lại phân tích 5.6–5.8 từ dữ liệu đã lưu, tạo ba hình PDF vector và biên dịch báo cáo. Không cần GPU hay gọi lại mô hình. Nếu dùng kết quả đã lưu trong `outputs/analysis/`, chỉ cần hai lệnh cuối.
 
 ```bash
+python -B src/stage5_evidence_retention.py
+python -B src/stage5_significance.py
+python -B src/stage5_error_analysis.py
 python -B report/assets/figures.py
 tectonic report/LM40_Report.tex
 ```

@@ -110,25 +110,33 @@ def lexical():
     return summary
 
 
-def coverage(summary):
+def coverage():
+    """Partition strict matches by the stage at which they occur."""
     methods = ["tagrag_full", "naiverag", "tagrag_hybrid"]
-    context = read(OUT / "analysis/tagrag_hybrid_context_check.json")["context_lexical_hits"]
+    data = read(OUT / "analysis/evidence_retention/summary.json")["CV04"]["systems"]
     fig, ax = plt.subplots(figsize=(3.02, 1.63))
-    fig.subplots_adjust(left=.26, right=.94, bottom=.2, top=.76)
-    for j, (name, color, hits) in enumerate([
-        ("Context", BLUE, [context[m] for m in methods]),
-        ("Answer", TEAL, [summary[m][:, 0].sum() for m in methods])]):
-        y = np.arange(3) + (.17 if j == 0 else -.17)
-        bars = ax.barh(y, hits, height=.29, color=color, label=name)
-        ax.bar_label(bars, padding=2, fontsize=8)
-    ax.set(yticks=range(3), yticklabels=["Full", "NaiveRAG", "Hybrid"], xlim=(0, 99),
-           xticks=[0, 25, 50, 75, 99])
-    ax.legend(loc="lower center", bbox_to_anchor=(.42, 1.01), ncol=2, frameon=False,
-              handlelength=1, columnspacing=1, borderaxespad=0)
+    fig.subplots_adjust(left=.26, right=.96, bottom=.2, top=.76)
+    segments = [("both", "Both", TEAL), ("context_only", "Context only", BLUE),
+                ("answer_only", "Answer only", RUST)]
+    for i, method in enumerate(methods):
+        r = data[method]["strict"]
+        assert r["both"] + r["context_only"] == r["context_hits"]
+        assert r["both"] + r["answer_only"] == r["answer_hits"]
+        left = 0
+        for key, label, color in segments:
+            n = r[key]
+            ax.barh(i, n, height=.72, left=left, color=color, label=label if not i else None)
+            ax.text(left + n / 2, i, str(n), ha="center", va="center", color="white",
+                    size=8.5, weight="bold")
+            left += n
+    ax.set(yticks=range(3), yticklabels=["Full", "NaiveRAG", "Hybrid"],
+           xlim=(0, 27), xticks=range(0, 26, 5))
+    ax.legend(loc="lower center", bbox_to_anchor=(.34, 1.01), ncol=3, frameon=False,
+              fontsize=7.6, handlelength=.9, columnspacing=.85, handletextpad=.35, borderaxespad=0)
     ax.spines[:].set_visible(False)
     ax.tick_params(length=0)
     ax.set_axisbelow(True)
-    ax.grid(axis="x", color="#dce2e7", lw=.65)
+    ax.grid(axis="x", color="#dce2e7", lw=.6)
     save(fig, "coverage")
 
 
@@ -165,5 +173,6 @@ def preferences():
 
 if __name__ == "__main__":
     architecture()
-    coverage(lexical())
+    lexical()
+    coverage()
     preferences()

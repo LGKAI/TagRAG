@@ -1,0 +1,1254 @@
+{
+  "tagrag_full": {
+    "q_061": {
+      "context": [
+        5,
+        5,
+        2,
+        5
+      ],
+      "answer": [
+        5,
+        5,
+        1,
+        5
+      ],
+      "retention": [
+        5,
+        5,
+        1,
+        2
+      ],
+      "shared_retention": [
+        2,
+        2,
+        1,
+        2
+      ]
+    },
+    "q_062": {
+      "context": [
+        4,
+        5,
+        3,
+        5
+      ],
+      "answer": [
+        4,
+        5,
+        2,
+        5
+      ],
+      "retention": [
+        4,
+        4,
+        2,
+        3
+      ],
+      "shared_retention": [
+        3,
+        3,
+        2,
+        3
+      ]
+    },
+    "q_063": {
+      "context": [
+        2,
+        5,
+        0,
+        5
+      ],
+      "answer": [
+        1,
+        5,
+        1,
+        5
+      ],
+      "retention": [
+        0,
+        2,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_064": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_065": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        1,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_066": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_067": {
+      "context": [
+        4,
+        4,
+        1,
+        4
+      ],
+      "answer": [
+        2,
+        4,
+        1,
+        4
+      ],
+      "retention": [
+        2,
+        4,
+        1,
+        1
+      ],
+      "shared_retention": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "q_068": {
+      "context": [
+        2,
+        4,
+        1,
+        4
+      ],
+      "answer": [
+        2,
+        4,
+        1,
+        4
+      ],
+      "retention": [
+        2,
+        2,
+        1,
+        1
+      ],
+      "shared_retention": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "q_069": {
+      "context": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "answer": [
+        1,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        1,
+        1,
+        0,
+        1
+      ],
+      "shared_retention": [
+        1,
+        1,
+        0,
+        1
+      ]
+    },
+    "q_070": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_071": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_072": {
+      "context": [
+        2,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        1,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        1,
+        2,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_073": {
+      "context": [
+        1,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_074": {
+      "context": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "answer": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "retention": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "shared_retention": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "q_075": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_076": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_077": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_078": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_079": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_080": {
+      "context": [
+        1,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        1,
+        4,
+        2,
+        4
+      ],
+      "retention": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_081": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_082": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_083": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        2,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_084": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "naiverag": {
+    "q_061": {
+      "context": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "answer": [
+        5,
+        5,
+        1,
+        5
+      ],
+      "retention": [
+        5,
+        5,
+        1,
+        5
+      ],
+      "shared_retention": [
+        5,
+        5,
+        1,
+        5
+      ]
+    },
+    "q_062": {
+      "context": [
+        4,
+        5,
+        4,
+        5
+      ],
+      "answer": [
+        4,
+        5,
+        2,
+        5
+      ],
+      "retention": [
+        4,
+        4,
+        2,
+        4
+      ],
+      "shared_retention": [
+        4,
+        4,
+        2,
+        4
+      ]
+    },
+    "q_063": {
+      "context": [
+        2,
+        5,
+        2,
+        5
+      ],
+      "answer": [
+        1,
+        5,
+        1,
+        5
+      ],
+      "retention": [
+        0,
+        2,
+        0,
+        2
+      ],
+      "shared_retention": [
+        0,
+        2,
+        0,
+        2
+      ]
+    },
+    "q_064": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_065": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        1,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_066": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_067": {
+      "context": [
+        4,
+        4,
+        4,
+        4
+      ],
+      "answer": [
+        2,
+        4,
+        2,
+        4
+      ],
+      "retention": [
+        2,
+        4,
+        2,
+        4
+      ],
+      "shared_retention": [
+        2,
+        4,
+        2,
+        4
+      ]
+    },
+    "q_068": {
+      "context": [
+        2,
+        4,
+        2,
+        4
+      ],
+      "answer": [
+        2,
+        4,
+        2,
+        4
+      ],
+      "retention": [
+        2,
+        2,
+        2,
+        2
+      ],
+      "shared_retention": [
+        2,
+        2,
+        2,
+        2
+      ]
+    },
+    "q_069": {
+      "context": [
+        1,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        1,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        1,
+        1,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_070": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_071": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_072": {
+      "context": [
+        2,
+        4,
+        2,
+        4
+      ],
+      "answer": [
+        1,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        1,
+        2,
+        0,
+        2
+      ],
+      "shared_retention": [
+        1,
+        2,
+        0,
+        2
+      ]
+    },
+    "q_073": {
+      "context": [
+        1,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        1,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_074": {
+      "context": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "answer": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "retention": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "shared_retention": [
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    "q_075": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_076": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_077": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_078": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_079": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_080": {
+      "context": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "answer": [
+        1,
+        4,
+        1,
+        4
+      ],
+      "retention": [
+        0,
+        1,
+        0,
+        1
+      ],
+      "shared_retention": [
+        0,
+        1,
+        0,
+        1
+      ]
+    },
+    "q_081": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_082": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_083": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        2,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "q_084": {
+      "context": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "answer": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "retention": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "shared_retention": [
+        0,
+        0,
+        0,
+        0
+      ]
+    }
+  }
+}

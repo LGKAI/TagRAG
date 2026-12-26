@@ -1,0 +1,519 @@
+{
+  "by_scope": {
+    "CV04": {
+      "naiverag": {
+        "total": 99,
+        "transitions": {
+          "context_only": 13,
+          "both": 8,
+          "neither": 72,
+          "answer_only": 6
+        },
+        "flags": {
+          "name_absent": 81,
+          "name_in_context_only": 26,
+          "year_absent": 27,
+          "name_missing_both": 65,
+          "year_missing_both": 22,
+          "accent_candidate": 2,
+          "variant_in_source_and_context": 2,
+          "year_in_context_only": 9,
+          "year_unlinked": 3,
+          "lexical_only_failure": 1
+        },
+        "ai": {
+          "n": 99,
+          "grades_by_transition": {
+            "neither": {
+              "missing": 57,
+              "wrong": 14,
+              "full": 1
+            },
+            "answer_only": {
+              "missing": 4,
+              "wrong": 2
+            },
+            "context_only": {
+              "missing": 10,
+              "wrong": 3
+            },
+            "both": {
+              "missing": 5,
+              "full": 2,
+              "wrong": 1
+            }
+          },
+          "strict": {
+            "tn": 84,
+            "fp": 12,
+            "tp": 2,
+            "fn": 1
+          },
+          "legacy": {
+            "fp": 51,
+            "tn": 45,
+            "tp": 3
+          }
+        },
+        "human": {
+          "n": 25,
+          "grades_by_transition": {
+            "neither": {
+              "wrong": 7,
+              "missing": 11,
+              "full": 1
+            },
+            "answer_only": {
+              "missing": 1
+            },
+            "context_only": {
+              "missing": 2
+            },
+            "both": {
+              "wrong": 1,
+              "full": 1,
+              "missing": 1
+            }
+          },
+          "strict": {
+            "tn": 20,
+            "fp": 3,
+            "fn": 1,
+            "tp": 1
+          },
+          "legacy": {
+            "fp": 11,
+            "tn": 12,
+            "tp": 2
+          }
+        }
+      },
+      "tagrag_full": {
+        "total": 99,
+        "transitions": {
+          "context_only": 3,
+          "both": 6,
+          "neither": 83,
+          "answer_only": 7
+        },
+        "flags": {
+          "name_absent": 81,
+          "name_in_context_only": 15,
+          "name_missing_both": 77,
+          "lexical_only_failure": 3,
+          "year_absent": 30,
+          "year_missing_both": 30,
+          "year_in_context_only": 1,
+          "accent_candidate": 4,
+          "variant_in_source_and_context": 1,
+          "year_unlinked": 2,
+          "date_pair_conflict": 1
+        },
+        "ai": {
+          "n": 99,
+          "grades_by_transition": {
+            "neither": {
+              "missing": 61,
+              "wrong": 22
+            },
+            "answer_only": {
+              "wrong": 4,
+              "missing": 3
+            },
+            "context_only": {
+              "missing": 3
+            },
+            "both": {
+              "missing": 2,
+              "wrong": 4
+            }
+          },
+          "strict": {
+            "tn": 86,
+            "fp": 13
+          },
+          "legacy": {
+            "fp": 42,
+            "tn": 57
+          }
+        },
+        "human": {
+          "n": 25,
+          "grades_by_transition": {
+            "neither": {
+              "wrong": 14,
+              "missing": 8
+            },
+            "answer_only": {
+              "wrong": 1
+            },
+            "context_only": {},
+            "both": {
+              "wrong": 1,
+              "missing": 1
+            }
+          },
+          "strict": {
+            "tn": 22,
+            "fp": 3
+          },
+          "legacy": {
+            "tn": 16,
+            "fp": 9
+          }
+        }
+      },
+      "tagrag_wo_chain": {
+        "total": 99,
+        "transitions": {
+          "context_only": 2,
+          "both": 4,
+          "neither": 84,
+          "answer_only": 9
+        },
+        "flags": {
+          "name_absent": 81,
+          "name_in_context_only": 7,
+          "name_missing_both": 78,
+          "year_absent": 31,
+          "year_missing_both": 31,
+          "lexical_only_failure": 2,
+          "year_in_context_only": 1,
+          "accent_candidate": 2,
+          "year_unlinked": 1,
+          "date_pair_conflict": 1
+        }
+      },
+      "tagrag_wo_fusion": {
+        "total": 99,
+        "transitions": {
+          "both": 6,
+          "neither": 87,
+          "answer_only": 5,
+          "context_only": 1
+        },
+        "flags": {
+          "lexical_only_failure": 6,
+          "name_absent": 80,
+          "name_missing_both": 79,
+          "name_in_context_only": 4,
+          "year_absent": 31,
+          "year_missing_both": 31,
+          "accent_candidate": 1,
+          "year_unlinked": 3,
+          "date_pair_conflict": 1
+        }
+      },
+      "tagrag_v1": {
+        "total": 99,
+        "transitions": {
+          "both": 5,
+          "context_only": 2,
+          "neither": 86,
+          "answer_only": 6
+        },
+        "flags": {
+          "lexical_only_failure": 6,
+          "name_absent": 81,
+          "name_missing_both": 79,
+          "name_in_context_only": 4,
+          "year_absent": 31,
+          "year_missing_both": 31
+        }
+      },
+      "tagrag_v2": {
+        "total": 99,
+        "transitions": {
+          "both": 7,
+          "context_only": 2,
+          "neither": 83,
+          "answer_only": 7
+        },
+        "flags": {
+          "lexical_only_failure": 4,
+          "name_absent": 79,
+          "name_missing_both": 78,
+          "year_absent": 30,
+          "year_missing_both": 30,
+          "year_in_context_only": 1,
+          "name_in_context_only": 6,
+          "year_unlinked": 1,
+          "date_pair_conflict": 1,
+          "accent_candidate": 1
+        }
+      },
+      "lightrag": {
+        "total": 99,
+        "transitions": {
+          "neither": 88,
+          "answer_only": 8,
+          "both": 2,
+          "context_only": 1
+        },
+        "flags": {
+          "name_absent": 83,
+          "name_missing_both": 81,
+          "name_in_context_only": 15,
+          "lexical_only_failure": 5,
+          "year_absent": 31,
+          "year_missing_both": 30,
+          "year_in_context_only": 3,
+          "date_pair_conflict": 1,
+          "year_unlinked": 1
+        }
+      },
+      "tagrag_hybrid": {
+        "total": 99,
+        "transitions": {
+          "both": 16,
+          "neither": 73,
+          "context_only": 7,
+          "answer_only": 3
+        },
+        "flags": {
+          "name_absent": 75,
+          "name_in_context_only": 23,
+          "year_absent": 27,
+          "name_missing_both": 65,
+          "year_missing_both": 21,
+          "accent_candidate": 3,
+          "variant_in_source_and_context": 2,
+          "date_pair_conflict": 2,
+          "year_unlinked": 5,
+          "year_in_context_only": 9,
+          "lexical_only_failure": 1
+        },
+        "ai": {
+          "n": 99,
+          "grades_by_transition": {
+            "neither": {
+              "missing": 55,
+              "wrong": 17,
+              "full": 1
+            },
+            "answer_only": {
+              "missing": 2,
+              "wrong": 1
+            },
+            "context_only": {
+              "missing": 7
+            },
+            "both": {
+              "full": 7,
+              "missing": 7,
+              "wrong": 2
+            }
+          },
+          "strict": {
+            "tp": 7,
+            "fp": 12,
+            "tn": 79,
+            "fn": 1
+          },
+          "legacy": {
+            "tp": 8,
+            "fp": 50,
+            "tn": 41
+          }
+        },
+        "human": {
+          "n": 25,
+          "grades_by_transition": {
+            "neither": {
+              "wrong": 8,
+              "missing": 10,
+              "full": 1
+            },
+            "answer_only": {
+              "missing": 1
+            },
+            "context_only": {
+              "wrong": 1,
+              "missing": 1
+            },
+            "both": {
+              "missing": 2,
+              "full": 1
+            }
+          },
+          "strict": {
+            "tn": 20,
+            "fp": 3,
+            "fn": 1,
+            "tp": 1
+          },
+          "legacy": {
+            "fp": 13,
+            "tn": 10,
+            "tp": 2
+          }
+        }
+      }
+    },
+    "VPO_04": {
+      "naiverag": {
+        "total": 16,
+        "transitions": {
+          "both": 8,
+          "neither": 6,
+          "context_only": 1,
+          "answer_only": 1
+        },
+        "flags": {
+          "name_absent": 7,
+          "name_missing_both": 6,
+          "name_in_context_only": 1
+        }
+      },
+      "tagrag_full": {
+        "total": 16,
+        "transitions": {
+          "both": 9,
+          "neither": 6,
+          "context_only": 1
+        },
+        "flags": {
+          "name_absent": 7,
+          "name_missing_both": 6,
+          "name_in_context_only": 1
+        }
+      },
+      "tagrag_hybrid": {
+        "total": 16,
+        "transitions": {
+          "both": 9,
+          "neither": 4,
+          "context_only": 3
+        },
+        "flags": {
+          "name_absent": 7,
+          "name_missing_both": 4,
+          "name_in_context_only": 4
+        }
+      }
+    },
+    "EXT_01": {
+      "naiverag": {
+        "total": 12,
+        "transitions": {
+          "both": 10,
+          "context_only": 2
+        },
+        "flags": {
+          "name_absent": 1,
+          "name_in_context_only": 1,
+          "lexical_only_failure": 1
+        }
+      },
+      "tagrag_full": {
+        "total": 12,
+        "transitions": {
+          "answer_only": 1,
+          "both": 9,
+          "neither": 2
+        },
+        "flags": {
+          "name_absent": 2,
+          "name_missing_both": 2
+        }
+      },
+      "tagrag_hybrid": {
+        "total": 12,
+        "transitions": {
+          "both": 12
+        },
+        "flags": {}
+      }
+    }
+  },
+  "cv04_focus": {
+    "total": 297,
+    "transitions": {
+      "context_only": 23,
+      "both": 30,
+      "neither": 228,
+      "answer_only": 16
+    },
+    "flags": {
+      "name_absent": 237,
+      "name_in_context_only": 64,
+      "year_absent": 84,
+      "name_missing_both": 207,
+      "year_missing_both": 73,
+      "accent_candidate": 9,
+      "variant_in_source_and_context": 5,
+      "year_in_context_only": 19,
+      "year_unlinked": 10,
+      "lexical_only_failure": 5,
+      "date_pair_conflict": 3
+    },
+    "ai": {
+      "n": 297,
+      "grades_by_transition": {
+        "neither": {
+          "missing": 173,
+          "wrong": 53,
+          "full": 2
+        },
+        "answer_only": {
+          "missing": 9,
+          "wrong": 7
+        },
+        "context_only": {
+          "missing": 20,
+          "wrong": 3
+        },
+        "both": {
+          "missing": 14,
+          "full": 9,
+          "wrong": 7
+        }
+      },
+      "strict": {
+        "tn": 249,
+        "fp": 37,
+        "tp": 9,
+        "fn": 2
+      },
+      "legacy": {
+        "fp": 143,
+        "tn": 143,
+        "tp": 11
+      }
+    },
+    "human": {
+      "n": 75,
+      "grades_by_transition": {
+        "neither": {
+          "wrong": 29,
+          "missing": 29,
+          "full": 2
+        },
+        "answer_only": {
+          "missing": 2,
+          "wrong": 1
+        },
+        "context_only": {
+          "missing": 3,
+          "wrong": 1
+        },
+        "both": {
+          "wrong": 2,
+          "full": 2,
+          "missing": 4
+        }
+      },
+      "strict": {
+        "tn": 62,
+        "fp": 9,
+        "fn": 2,
+        "tp": 2
+      },
+      "legacy": {
+        "fp": 33,
+        "tn": 38,
+        "tp": 4
+      }
+    }
+  }
+}

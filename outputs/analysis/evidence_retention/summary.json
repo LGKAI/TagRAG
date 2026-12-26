@@ -1,0 +1,896 @@
+{
+  "CV04": {
+    "systems": {
+      "naiverag": {
+        "strict": {
+          "total": 99,
+          "context_hits": 21,
+          "answer_hits": 14,
+          "neither": 72,
+          "answer_only": 6,
+          "context_only": 13,
+          "both": 8,
+          "retention": 0.380952
+        },
+        "legacy": {
+          "total": 99,
+          "context_hits": 71,
+          "answer_hits": 54,
+          "neither": 23,
+          "answer_only": 5,
+          "context_only": 22,
+          "both": 49,
+          "retention": 0.690141
+        },
+        "strict_by_book": {
+          "CROSS": {
+            "total": 24,
+            "context_hits": 1,
+            "answer_hits": 3,
+            "neither": 20,
+            "answer_only": 3,
+            "context_only": 1,
+            "both": 0,
+            "retention": 0.0
+          },
+          "VPO_01": {
+            "total": 27,
+            "context_hits": 11,
+            "answer_hits": 6,
+            "neither": 13,
+            "answer_only": 3,
+            "context_only": 8,
+            "both": 3,
+            "retention": 0.272727
+          },
+          "VPO_02": {
+            "total": 24,
+            "context_hits": 8,
+            "answer_hits": 4,
+            "neither": 16,
+            "answer_only": 0,
+            "context_only": 4,
+            "both": 4,
+            "retention": 0.5
+          },
+          "VPO_03": {
+            "total": 24,
+            "context_hits": 1,
+            "answer_hits": 1,
+            "neither": 23,
+            "answer_only": 0,
+            "context_only": 0,
+            "both": 1,
+            "retention": 1.0
+          }
+        }
+      },
+      "tagrag_full": {
+        "strict": {
+          "total": 99,
+          "context_hits": 9,
+          "answer_hits": 13,
+          "neither": 83,
+          "answer_only": 7,
+          "context_only": 3,
+          "both": 6,
+          "retention": 0.666667
+        },
+        "legacy": {
+          "total": 99,
+          "context_hits": 34,
+          "answer_hits": 42,
+          "neither": 48,
+          "answer_only": 17,
+          "context_only": 9,
+          "both": 25,
+          "retention": 0.735294
+        },
+        "strict_by_book": {
+          "CROSS": {
+            "total": 24,
+            "context_hits": 0,
+            "answer_hits": 4,
+            "neither": 20,
+            "answer_only": 4,
+            "context_only": 0,
+            "both": 0,
+            "retention": null
+          },
+          "VPO_01": {
+            "total": 27,
+            "context_hits": 5,
+            "answer_hits": 6,
+            "neither": 19,
+            "answer_only": 3,
+            "context_only": 2,
+            "both": 3,
+            "retention": 0.6
+          },
+          "VPO_02": {
+            "total": 24,
+            "context_hits": 3,
+            "answer_hits": 2,
+            "neither": 21,
+            "answer_only": 0,
+            "context_only": 1,
+            "both": 2,
+            "retention": 0.666667
+          },
+          "VPO_03": {
+            "total": 24,
+            "context_hits": 1,
+            "answer_hits": 1,
+            "neither": 23,
+            "answer_only": 0,
+            "context_only": 0,
+            "both": 1,
+            "retention": 1.0
+          }
+        }
+      },
+      "tagrag_wo_chain": {
+        "strict": {
+          "total": 99,
+          "context_hits": 6,
+          "answer_hits": 13,
+          "neither": 84,
+          "answer_only": 9,
+          "context_only": 2,
+          "both": 4,
+          "retention": 0.666667
+        },
+        "legacy": {
+          "total": 99,
+          "context_hits": 23,
+          "answer_hits": 49,
+          "neither": 48,
+          "answer_only": 28,
+          "context_only": 2,
+          "both": 21,
+          "retention": 0.913043
+        },
+        "strict_by_book": {
+          "CROSS": {
+            "total": 24,
+            "context_hits": 0,
+            "answer_hits": 3,
+            "neither": 21,
+            "answer_only": 3,
+            "context_only": 0,
+            "both": 0,
+            "retention": null
+          },
+          "VPO_01": {
+            "total": 27,
+            "context_hits": 4,
+            "answer_hits": 7,
+            "neither": 19,
+            "answer_only": 4,
+            "context_only": 1,
+            "both": 3,
+            "retention": 0.75
+          },
+          "VPO_02": {
+            "total": 24,
+            "context_hits": 2,
+            "answer_hits": 2,
+            "neither": 21,
+            "answer_only": 1,
+            "context_only": 1,
+            "both": 1,
+            "retention": 0.5
+          },
+          "VPO_03": {
+            "total": 24,
+            "context_hits": 0,
+            "answer_hits": 1,
+            "neither": 23,
+            "answer_only": 1,
+            "context_only": 0,
+            "both": 0,
+            "retention": null
+          }
+        }
+      },
+      "tagrag_wo_fusion": {
+        "strict": {
+          "total": 99,
+          "context_hits": 7,
+          "answer_hits": 11,
+          "neither": 87,
+          "answer_only": 5,
+          "context_only": 1,
+          "both": 6,
+          "retention": 0.857143
+        },
+        "legacy": {
+          "total": 99,
+          "context_hits": 24,
+          "answer_hits": 45,
+          "neither": 51,
+          "answer_only": 24,
+          "context_only": 3,
+          "both": 21,
+          "retention": 0.875
+        },
+        "strict_by_book": {
+          "CROSS": {
+            "total": 24,
+            "context_hits": 0,
+            "answer_hits": 2,
+            "neither": 22,
+            "answer_only": 2,
+            "context_only": 0,
+            "both": 0,
+            "retention": null
+          },
+          "VPO_01": {
+            "total": 27,
+            "context_hits": 3,
+            "answer_hits": 6,
+            "neither": 21,
+            "answer_only": 3,
+            "context_only": 0,
+            "both": 3,
+            "retention": 1.0
+          },
+          "VPO_02": {
+            "total": 24,
+            "context_hits": 3,
+            "answer_hits": 3,
+            "neither": 21,
+            "answer_only": 0,
+            "context_only": 0,
+            "both": 3,
+            "retention": 1.0
+          },
+          "VPO_03": {
+            "total": 24,
+            "context_hits": 1,
+            "answer_hits": 0,
+            "neither": 23,
+            "answer_only": 0,
+            "context_only": 1,
+            "both": 0,
+            "retention": 0.0
+          }
+        }
+      },
+      "tagrag_v1": {
+        "strict": {
+          "total": 99,
+          "context_hits": 7,
+          "answer_hits": 11,
+          "neither": 86,
+          "answer_only": 6,
+          "context_only": 2,
+          "both": 5,
+          "retention": 0.714286
+        },
+        "legacy": {
+          "total": 99,
+          "context_hits": 27,
+          "answer_hits": 38,
+          "neither": 53,
+          "answer_only": 19,
+          "context_only": 8,
+          "both": 19,
+          "retention": 0.703704
+        },
+        "strict_by_book": {
+          "CROSS": {
+            "total": 24,
+            "context_hits": 0,
+            "answer_hits": 3,
+            "neither": 21,
+            "answer_only": 3,
+            "context_only": 0,
+            "both": 0,
+            "retention": null
+          },
+          "VPO_01": {
+            "total": 27,
+            "context_hits": 6,
+            "answer_hits": 7,
+            "neither": 18,
+            "answer_only": 3,
+            "context_only": 2,
+            "both": 4,
+            "retention": 0.666667
+          },
+          "VPO_02": {
+            "total": 24,
+            "context_hits": 1,
+            "answer_hits": 1,
+            "neither": 23,
+            "answer_only": 0,
+            "context_only": 0,
+            "both": 1,
+            "retention": 1.0
+          },
+          "VPO_03": {
+            "total": 24,
+            "context_hits": 0,
+            "answer_hits": 0,
+            "neither": 24,
+            "answer_only": 0,
+            "context_only": 0,
+            "both": 0,
+            "retention": null
+          }
+        }
+      },
+      "tagrag_v2": {
+        "strict": {
+          "total": 99,
+          "context_hits": 9,
+          "answer_hits": 14,
+          "neither": 83,
+          "answer_only": 7,
+          "context_only": 2,
+          "both": 7,
+          "retention": 0.777778
+        },
+        "legacy": {
+          "total": 99,
+          "context_hits": 35,
+          "answer_hits": 44,
+          "neither": 45,
+          "answer_only": 19,
+          "context_only": 10,
+          "both": 25,
+          "retention": 0.714286
+        },
+        "strict_by_book": {
+          "CROSS": {
+            "total": 24,
+            "context_hits": 0,
+            "answer_hits": 4,
+            "neither": 20,
+            "answer_only": 4,
+            "context_only": 0,
+            "both": 0,
+            "retention": null
+          },
+          "VPO_01": {
+            "total": 27,
+            "context_hits": 6,
+            "answer_hits": 8,
+            "neither": 18,
+            "answer_only": 3,
+            "context_only": 1,
+            "both": 5,
+            "retention": 0.833333
+          },
+          "VPO_02": {
+            "total": 24,
+            "context_hits": 3,
+            "answer_hits": 2,
+            "neither": 21,
+            "answer_only": 0,
+            "context_only": 1,
+            "both": 2,
+            "retention": 0.666667
+          },
+          "VPO_03": {
+            "total": 24,
+            "context_hits": 0,
+            "answer_hits": 0,
+            "neither": 24,
+            "answer_only": 0,
+            "context_only": 0,
+            "both": 0,
+            "retention": null
+          }
+        }
+      },
+      "lightrag": {
+        "strict": {
+          "total": 99,
+          "context_hits": 3,
+          "answer_hits": 10,
+          "neither": 88,
+          "answer_only": 8,
+          "context_only": 1,
+          "both": 2,
+          "retention": 0.666667
+        },
+        "legacy": {
+          "total": 99,
+          "context_hits": 16,
+          "answer_hits": 39,
+          "neither": 55,
+          "answer_only": 28,
+          "context_only": 5,
+          "both": 11,
+          "retention": 0.6875
+        },
+        "strict_by_book": {
+          "CROSS": {
+            "total": 24,
+            "context_hits": 0,
+            "answer_hits": 4,
+            "neither": 20,
+            "answer_only": 4,
+            "context_only": 0,
+            "both": 0,
+            "retention": null
+          },
+          "VPO_01": {
+            "total": 27,
+            "context_hits": 1,
+            "answer_hits": 4,
+            "neither": 23,
+            "answer_only": 3,
+            "context_only": 0,
+            "both": 1,
+            "retention": 1.0
+          },
+          "VPO_02": {
+            "total": 24,
+            "context_hits": 1,
+            "answer_hits": 1,
+            "neither": 23,
+            "answer_only": 0,
+            "context_only": 0,
+            "both": 1,
+            "retention": 1.0
+          },
+          "VPO_03": {
+            "total": 24,
+            "context_hits": 1,
+            "answer_hits": 1,
+            "neither": 22,
+            "answer_only": 1,
+            "context_only": 1,
+            "both": 0,
+            "retention": 0.0
+          }
+        }
+      },
+      "tagrag_hybrid": {
+        "strict": {
+          "total": 99,
+          "context_hits": 23,
+          "answer_hits": 19,
+          "neither": 73,
+          "answer_only": 3,
+          "context_only": 7,
+          "both": 16,
+          "retention": 0.695652
+        },
+        "legacy": {
+          "total": 99,
+          "context_hits": 73,
+          "answer_hits": 58,
+          "neither": 21,
+          "answer_only": 5,
+          "context_only": 20,
+          "both": 53,
+          "retention": 0.726027
+        },
+        "strict_by_book": {
+          "CROSS": {
+            "total": 24,
+            "context_hits": 1,
+            "answer_hits": 1,
+            "neither": 22,
+            "answer_only": 1,
+            "context_only": 1,
+            "both": 0,
+            "retention": 0.0
+          },
+          "VPO_01": {
+            "total": 27,
+            "context_hits": 11,
+            "answer_hits": 11,
+            "neither": 14,
+            "answer_only": 2,
+            "context_only": 2,
+            "both": 9,
+            "retention": 0.818182
+          },
+          "VPO_02": {
+            "total": 24,
+            "context_hits": 9,
+            "answer_hits": 6,
+            "neither": 15,
+            "answer_only": 0,
+            "context_only": 3,
+            "both": 6,
+            "retention": 0.666667
+          },
+          "VPO_03": {
+            "total": 24,
+            "context_hits": 2,
+            "answer_hits": 1,
+            "neither": 22,
+            "answer_only": 0,
+            "context_only": 1,
+            "both": 1,
+            "retention": 0.5
+          }
+        },
+        "strict_by_part": {
+          "combined_only": {
+            "total": 1,
+            "context_hits": 1,
+            "answer_hits": 0,
+            "neither": 0,
+            "answer_only": 0,
+            "context_only": 1,
+            "both": 0,
+            "retention": 0.0
+          },
+          "passages_only": {
+            "total": 15,
+            "context_hits": 15,
+            "answer_hits": 9,
+            "neither": 0,
+            "answer_only": 0,
+            "context_only": 6,
+            "both": 9,
+            "retention": 0.6
+          },
+          "summaries_only": {
+            "total": 1,
+            "context_hits": 1,
+            "answer_hits": 1,
+            "neither": 0,
+            "answer_only": 0,
+            "context_only": 0,
+            "both": 1,
+            "retention": 1.0
+          },
+          "both": {
+            "total": 6,
+            "context_hits": 6,
+            "answer_hits": 6,
+            "neither": 0,
+            "answer_only": 0,
+            "context_only": 0,
+            "both": 6,
+            "retention": 1.0
+          }
+        }
+      }
+    },
+    "paired_strict": [
+      {
+        "left": "tagrag_hybrid",
+        "right": "naiverag",
+        "common_context": 21,
+        "both_answers": 8,
+        "left_answer_only": 7,
+        "right_answer_only": 0,
+        "neither_answer": 6,
+        "disagreements_by_question": {
+          "q_061": 4,
+          "q_062": 2,
+          "q_072": 1
+        }
+      },
+      {
+        "left": "tagrag_hybrid",
+        "right": "tagrag_full",
+        "common_context": 9,
+        "both_answers": 6,
+        "left_answer_only": 3,
+        "right_answer_only": 0,
+        "neither_answer": 0,
+        "disagreements_by_question": {
+          "q_061": 1,
+          "q_062": 1,
+          "q_069": 1
+        }
+      },
+      {
+        "left": "naiverag",
+        "right": "tagrag_full",
+        "common_context": 8,
+        "both_answers": 5,
+        "left_answer_only": 1,
+        "right_answer_only": 1,
+        "neither_answer": 1,
+        "disagreements_by_question": {
+          "q_062": 2
+        }
+      }
+    ]
+  },
+  "VPO_04": {
+    "systems": {
+      "naiverag": {
+        "strict": {
+          "total": 16,
+          "context_hits": 9,
+          "answer_hits": 9,
+          "neither": 6,
+          "answer_only": 1,
+          "context_only": 1,
+          "both": 8,
+          "retention": 0.888889
+        },
+        "legacy": {
+          "total": 16,
+          "context_hits": 15,
+          "answer_hits": 14,
+          "neither": 0,
+          "answer_only": 1,
+          "context_only": 2,
+          "both": 13,
+          "retention": 0.866667
+        }
+      },
+      "tagrag_full": {
+        "strict": {
+          "total": 16,
+          "context_hits": 10,
+          "answer_hits": 9,
+          "neither": 6,
+          "answer_only": 0,
+          "context_only": 1,
+          "both": 9,
+          "retention": 0.9
+        },
+        "legacy": {
+          "total": 16,
+          "context_hits": 15,
+          "answer_hits": 15,
+          "neither": 1,
+          "answer_only": 0,
+          "context_only": 0,
+          "both": 15,
+          "retention": 1.0
+        }
+      },
+      "tagrag_hybrid": {
+        "strict": {
+          "total": 16,
+          "context_hits": 12,
+          "answer_hits": 9,
+          "neither": 4,
+          "answer_only": 0,
+          "context_only": 3,
+          "both": 9,
+          "retention": 0.75
+        },
+        "legacy": {
+          "total": 16,
+          "context_hits": 16,
+          "answer_hits": 15,
+          "neither": 0,
+          "answer_only": 0,
+          "context_only": 1,
+          "both": 15,
+          "retention": 0.9375
+        },
+        "strict_by_part": {
+          "combined_only": {
+            "total": 0,
+            "context_hits": 0,
+            "answer_hits": 0,
+            "neither": 0,
+            "answer_only": 0,
+            "context_only": 0,
+            "both": 0,
+            "retention": null
+          },
+          "passages_only": {
+            "total": 2,
+            "context_hits": 2,
+            "answer_hits": 1,
+            "neither": 0,
+            "answer_only": 0,
+            "context_only": 1,
+            "both": 1,
+            "retention": 0.5
+          },
+          "summaries_only": {
+            "total": 3,
+            "context_hits": 3,
+            "answer_hits": 1,
+            "neither": 0,
+            "answer_only": 0,
+            "context_only": 2,
+            "both": 1,
+            "retention": 0.333333
+          },
+          "both": {
+            "total": 7,
+            "context_hits": 7,
+            "answer_hits": 7,
+            "neither": 0,
+            "answer_only": 0,
+            "context_only": 0,
+            "both": 7,
+            "retention": 1.0
+          }
+        }
+      }
+    },
+    "paired_strict": [
+      {
+        "left": "tagrag_hybrid",
+        "right": "naiverag",
+        "common_context": 9,
+        "both_answers": 8,
+        "left_answer_only": 0,
+        "right_answer_only": 0,
+        "neither_answer": 1,
+        "disagreements_by_question": {}
+      },
+      {
+        "left": "tagrag_hybrid",
+        "right": "tagrag_full",
+        "common_context": 10,
+        "both_answers": 8,
+        "left_answer_only": 0,
+        "right_answer_only": 1,
+        "neither_answer": 1,
+        "disagreements_by_question": {
+          "qx_007": 1
+        }
+      },
+      {
+        "left": "naiverag",
+        "right": "tagrag_full",
+        "common_context": 7,
+        "both_answers": 7,
+        "left_answer_only": 0,
+        "right_answer_only": 0,
+        "neither_answer": 0,
+        "disagreements_by_question": {}
+      }
+    ]
+  },
+  "EXT_01": {
+    "systems": {
+      "naiverag": {
+        "strict": {
+          "total": 12,
+          "context_hits": 12,
+          "answer_hits": 10,
+          "neither": 0,
+          "answer_only": 0,
+          "context_only": 2,
+          "both": 10,
+          "retention": 0.833333
+        },
+        "legacy": {
+          "total": 12,
+          "context_hits": 12,
+          "answer_hits": 11,
+          "neither": 0,
+          "answer_only": 0,
+          "context_only": 1,
+          "both": 11,
+          "retention": 0.916667
+        }
+      },
+      "tagrag_full": {
+        "strict": {
+          "total": 12,
+          "context_hits": 9,
+          "answer_hits": 10,
+          "neither": 2,
+          "answer_only": 1,
+          "context_only": 0,
+          "both": 9,
+          "retention": 1.0
+        },
+        "legacy": {
+          "total": 12,
+          "context_hits": 11,
+          "answer_hits": 12,
+          "neither": 0,
+          "answer_only": 1,
+          "context_only": 0,
+          "both": 11,
+          "retention": 1.0
+        }
+      },
+      "tagrag_hybrid": {
+        "strict": {
+          "total": 12,
+          "context_hits": 12,
+          "answer_hits": 12,
+          "neither": 0,
+          "answer_only": 0,
+          "context_only": 0,
+          "both": 12,
+          "retention": 1.0
+        },
+        "legacy": {
+          "total": 12,
+          "context_hits": 12,
+          "answer_hits": 12,
+          "neither": 0,
+          "answer_only": 0,
+          "context_only": 0,
+          "both": 12,
+          "retention": 1.0
+        },
+        "strict_by_part": {
+          "combined_only": {
+            "total": 0,
+            "context_hits": 0,
+            "answer_hits": 0,
+            "neither": 0,
+            "answer_only": 0,
+            "context_only": 0,
+            "both": 0,
+            "retention": null
+          },
+          "passages_only": {
+            "total": 3,
+            "context_hits": 3,
+            "answer_hits": 3,
+            "neither": 0,
+            "answer_only": 0,
+            "context_only": 0,
+            "both": 3,
+            "retention": 1.0
+          },
+          "summaries_only": {
+            "total": 0,
+            "context_hits": 0,
+            "answer_hits": 0,
+            "neither": 0,
+            "answer_only": 0,
+            "context_only": 0,
+            "both": 0,
+            "retention": null
+          },
+          "both": {
+            "total": 9,
+            "context_hits": 9,
+            "answer_hits": 9,
+            "neither": 0,
+            "answer_only": 0,
+            "context_only": 0,
+            "both": 9,
+            "retention": 1.0
+          }
+        }
+      }
+    },
+    "paired_strict": [
+      {
+        "left": "tagrag_hybrid",
+        "right": "naiverag",
+        "common_context": 12,
+        "both_answers": 10,
+        "left_answer_only": 2,
+        "right_answer_only": 0,
+        "neither_answer": 0,
+        "disagreements_by_question": {
+          "qx_014": 2
+        }
+      },
+      {
+        "left": "tagrag_hybrid",
+        "right": "tagrag_full",
+        "common_context": 9,
+        "both_answers": 9,
+        "left_answer_only": 0,
+        "right_answer_only": 0,
+        "neither_answer": 0,
+        "disagreements_by_question": {}
+      },
+      {
+        "left": "naiverag",
+        "right": "tagrag_full",
+        "common_context": 9,
+        "both_answers": 7,
+        "left_answer_only": 0,
+        "right_answer_only": 2,
+        "neither_answer": 0,
+        "disagreements_by_question": {
+          "qx_014": 2
+        }
+      }
+    ]
+  }
+}
