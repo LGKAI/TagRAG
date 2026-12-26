@@ -115,10 +115,21 @@ Project1_TagRAG/
   - Tập mở rộng `data/extra/` (`VPO_04` *Truyền kỳ mạn lục* + `EXT_01` *Vi-AI-NLP* + 16 câu hỏi) và kết quả `outputs/inference/zeroshot.jsonl` đã sẵn sàng.
 - **Stage 1 → Stage 5 — Kết quả Thực nghiệm Hoàn thiện (Kaggle GPU `T4 × 2`, `Qwen/Qwen3-4B` + `BAAI/bge-m3`):**
   - **Đồ thị tăng dần CV04 (`v1 → v3`):** `4.32h` (`9,710` calls, `0` lỗi), `Vo=3,575`, `Vd=4,675`, `Ed=5,066` (DAG chuẩn bậc 3, tái sử dụng miền **86.20%** ở `v3`, semantic inheritance cosine `0.8101` vs `0.6368` ngẫu nhiên) — nhanh gấp **2.63×** `LightRAG` (`11.35h`).
-  - **Đánh giá CV04 (`84` câu hỏi, `9` phương pháp):** `TagRAG Full` thắng cả `NaiveRAG` (**61.90%**) và `LightRAG` (**61.61%**) trên điểm gộp 2 giám khảo (`Qwen2.5-14B` + `Aya-8B`); **`TagRAG-Hybrid`** dẫn đầu toàn bộ độ đo Lớp 1 (`58/99` KFR từ khóa, `13/99` ngữ nghĩa, `0.1447` ROUGE-L, `0.8431` BERTScore, `73/99` ngữ cảnh trong trần `3,200` tokens).
-  - **Kiểm toán OCR Merge:** Bộ lọc `Context-Gated + Frequency-Guided` chặn **7/178** quy tắc gộp nhầm thực thể (như `NGUYỄN DỮ → NGUYỄN DU`) và đảo đúng chiều **55/171** quy tắc (`109` sự kiện; **100%** trên tập kiểm chứng).
-  - **Mở rộng Stage 5 (`VPO_04` `v3 → v4` & `EXT_01` AI/NLP):** Cập nhật `v3 → v4` (+91 chunks *Truyền kỳ mạn lục*) đạt **96.53% tái sử dụng miền** (`0.70h`, `0` va chạm `Nguyễn Dữ/Du`); trên văn bản sạch `VPO_04`, `TagRAG-Hybrid` thắng cả `Full` (**62.5%**) và `NaiveRAG` (**56.3%**) dưới `Qwen2.5-14B`. Trên miền mới `EXT_01` (`0.40h`), `Full` và `Hybrid` cùng đạt **12/12 (100%)** KFR từ khóa.
+  - **Đánh giá CV04** gồm 84 câu hỏi và 9 phương pháp. Khi đảo thứ tự rồi tính nửa điểm cho mỗi phiếu bất đồng, Full đạt 61,90% trước NaiveRAG và 61,61% trước LightRAG. Riêng với NaiveRAG, Full thắng cả hai chiều ở 59/168 phiếu (35,12%). Aya chọn vị trí thứ hai trong 90,4% lượt chấm.
+  - **Trên 24 câu đa dữ kiện**, Hybrid khớp từ khóa với 73/99 dữ kiện trong ngữ cảnh và 58/99 trong câu trả lời. Hybrid có ROUGE-L 0,1447, BERTScore 0,8431 và cùng đạt 13/99 khớp ngữ nghĩa với bản bỏ fusion. Ngân sách mục tiêu là 3.200 token, tối đa quan sát được là 3.236 token ước tính.
+  - **Kiểm tra độ nhạy** trên chính các câu trả lời đã lưu. Khi bỏ mã sách khỏi câu trả lời và dữ kiện tham chiếu, Hybrid còn 52 lượt khớp, NaiveRAG 51 và Full 38. Khoảng tin cậy bootstrap 95% cho chênh lệch Hybrid trừ NaiveRAG ở thước đo gốc là [−8,1, 14,3] điểm phần trăm, chưa đủ để kết luận Hybrid vượt NaiveRAG.
+  - **Kiểm toán OCR ngoại tuyến** đánh dấu 7/178 quy tắc và đề xuất đảo chiều 55/171 quy tắc còn lại. Bộ lọc phát hiện 1/3 ca gộp nhầm thực thể và xử lý đúng 5/5 ca kiểm tra chiều chuẩn hóa. Các thay đổi này chưa được áp dụng vào lượt sinh câu trả lời.
+  - **Mở rộng Stage 5** thêm 91 đoạn *Truyền kỳ mạn lục* trong 0,70 giờ, tái sử dụng 96,53% miền. Qwen2.5-14B chấm Hybrid so với Full đạt 25% trên CV04, 62,5% trên VPO_04 và 43,75% trên EXT_01. Mỗi tập mới chỉ có 8 câu. Full và Hybrid cùng khớp 15/16 và 12/12 dữ kiện tương ứng.
   - Xem lộ trình đầy đủ Stage 0 → Stage 5 tại [docs/TEAM_WORKFLOW.md](docs/TEAM_WORKFLOW.md) và báo cáo đầy đủ tại [report/report.pdf](report/report.pdf).
+
+### Tái tạo báo cáo
+
+Từ thư mục gốc, dùng Python có NumPy và Matplotlib, Tectonic và phông Times New Roman. Lệnh đầu đối chiếu điểm từ khóa với kết quả lưu trong `outputs/`, in các kiểm tra bổ sung và tạo ba hình PDF vector. Lệnh sau biên dịch báo cáo. Không cần GPU hay gọi lại mô hình.
+
+```bash
+python -B report/figures.py
+tectonic report/report.tex
+```
 
 ## 4. Kiểm tra cục bộ (Local CPU)
 
