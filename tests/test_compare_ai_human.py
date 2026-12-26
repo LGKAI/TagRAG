@@ -1,11 +1,9 @@
 import json
-import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-import compare_ai_human as check
+from src.stage4 import compare_ai_human as check
 
 
 class TestCheck6(unittest.TestCase):

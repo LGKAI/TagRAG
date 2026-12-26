@@ -3,18 +3,15 @@
 from __future__ import annotations
 
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT / "src") not in sys.path:
-    sys.path.insert(0, str(ROOT / "src"))
 
-import stage1_analyze_graph as ag  # noqa: E402
-import stage1_tagrag_builder as tb  # noqa: E402
-from llm_client import MockLLMClient, load_config  # noqa: E402
+from src.stage1 import analyze_graph as ag
+from src.stage1 import tagrag_builder as tb
+from src.common.llm_client import MockLLMClient, load_config
 
 
 class TestStage1TagRAGBuild(unittest.TestCase):

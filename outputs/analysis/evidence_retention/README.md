@@ -46,7 +46,7 @@ Trong nhóm câu hỏi liên sách, Hybrid khớp một cụm trong ngữ cảnh
 
 ## Cách tái lập và giới hạn
 
-Chạy `python -B src/stage5_evidence_retention.py` từ thư mục gốc. Mã dùng CPU, đọc các câu trả lời và ngữ cảnh đã lưu, kiểm tra điểm câu trả lời với [kết quả Strict KFR](../kfr_strict/README.md) và đối chiếu số lượt khớp từ khóa trong ngữ cảnh với [kết quả cũ](../tagrag_hybrid_context_check.json).
+Chạy `python -B -m src.stage5.evidence_retention` từ thư mục gốc. Mã dùng CPU, đọc các câu trả lời và ngữ cảnh đã lưu, kiểm tra điểm câu trả lời với [kết quả Strict KFR](../kfr_strict/README.md) và đối chiếu số lượt khớp từ khóa trong ngữ cảnh với [kết quả cũ](../tagrag_hybrid_context_check.json).
 
 - [summary.json](summary.json) chứa hai cách chấm, số liệu theo từng nhóm sách, từng phần của Hybrid và giao giữa các cặp phương pháp. Tỷ lệ có mẫu số bằng 0 được ghi là `null`.
 - [facts.jsonl](facts.jsonl) chứa 876 lượt, gồm 8 × 99 trên CV04 và 3 × (16 + 12) trên hai tập mở rộng. Ghép theo `scope`, `method`, `qid`, `fact` với [điểm từng câu trả lời](../kfr_strict/facts.jsonl). Chỉ số `fact` bắt đầu từ 1. Trường `failed_checks` liệt kê điều kiện câu trả lời chưa đạt khi ngữ cảnh đã đạt.

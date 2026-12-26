@@ -1,12 +1,9 @@
 """Offline tests for the Stage 5.8 diagnostic audit."""
 import json
-import sys
 import unittest
 from collections import Counter
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-import stage5_error_analysis as audit
+from src.stage5 import error_analysis as audit
 
 
 class TestErrorAnalysis(unittest.TestCase):

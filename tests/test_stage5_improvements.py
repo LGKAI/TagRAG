@@ -3,22 +3,19 @@
 from __future__ import annotations
 
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 from typing import Any
 
 _ROOT = Path(__file__).resolve().parent.parent
-if str(_ROOT / "src") not in sys.path:
-    sys.path.insert(0, str(_ROOT / "src"))
 
-import stage5_audit_ocr_merges as ocr_audit  # noqa: E402
-import stage4_evaluate as ev  # noqa: E402
-import stage5_extra_experiments as extra_exp  # noqa: E402
-import stage5_tagrag_hybrid as hybrid  # noqa: E402
-from llm_client import MockLLMClient, load_config  # noqa: E402
-import stage1_tagrag_builder as s1  # noqa: E402
+from src.stage5 import audit_ocr_merges as ocr_audit
+from src.stage4 import evaluate as ev
+from src.stage5 import extra_experiments as extra_exp
+from src.stage5 import tagrag_hybrid as hybrid
+from src.common.llm_client import MockLLMClient, load_config
+from src.stage1 import tagrag_builder as s1
 
 
 class FakeHybridClient:
@@ -175,7 +172,7 @@ class TestImprovementsOffline(unittest.TestCase):
 
             # 4. Verify decode_vdb_domains 3-tuple unpacking works cleanly with real NanoVectorDB format
             import array, base64
-            import stage2_tagrag_infer as s2t
+            from src.stage2 import tagrag_infer as s2t
             vdb_file = tmp / "mini_vdb.json"
             arr = array.array("f", [1.0, 0.0, 0.0, 1.0])
             vdb_file.write_text(

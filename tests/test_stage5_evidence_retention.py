@@ -1,11 +1,8 @@
 """Stage 5.6 offline checks for transitions, denominators and archived runs."""
 import json
-import sys
 import unittest
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-import stage5_evidence_retention as er
+from src.stage5 import evidence_retention as er
 
 
 class TestEvidenceRetention(unittest.TestCase):

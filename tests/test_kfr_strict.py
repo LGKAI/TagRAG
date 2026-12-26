@@ -1,11 +1,8 @@
 """CPU regression tests for exact entities and dates in saved KFR references."""
-import sys
 import unittest
 import unicodedata
-from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-import stage5_kfr_strict as kfr
+from src.stage5 import kfr_strict as kfr
 
 
 class TestStrictKFR(unittest.TestCase):

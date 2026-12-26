@@ -13,9 +13,8 @@ from types import SimpleNamespace
 from unittest.mock import patch
 import zipfile
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-import stage5_evidence_guided as eg
-import stage5_bundle_evidence as bundle
+from src.stage5 import evidence_guided as eg
+from src.stage5 import bundle_evidence as bundle
 
 
 def response(text, n=8):
@@ -112,22 +111,22 @@ class TestEvidenceGuided(unittest.TestCase):
             return [response("E01" if selecting else baseline[t.qid]) for t in tasks]
 
         with tempfile.TemporaryDirectory() as folder, contextlib.redirect_stdout(io.StringIO()):
-            out = Path(folder) / "stage59"
+            out = Path(folder) / "stage5_evidence"
             eg.inference(self.tasks, out, replay)
             eg.evaluate(out, self.tasks)
-            with zipfile.ZipFile(out.parent / "stage59_outputs_core.zip") as zipf:
-                result = json.loads(zipf.read("outputs/stage59/summary.json"))
+            with zipfile.ZipFile(out.parent / "stage5_evidence_outputs_core.zip") as zipf:
+                result = json.loads(zipf.read("outputs/stage5_evidence/summary.json"))
                 self.assertEqual(result["methods"][eg.NEW], result["methods"][eg.BASE])
                 self.assertEqual(result["methods"][eg.NEW]["retained"], 16)
                 self.assertEqual(result["methods"][eg.NEW]["strict_hits"], 19)
                 self.assertEqual(result["strict_gains"] + result["strict_losses"], 0)
                 self.assertEqual(result["exploratory_strict_answer"]["delta_pp"], 0)
                 self.assertEqual(result["exploratory_strict_answer"]["p"], 1)
-                self.assertEqual(len(zipf.read("outputs/stage59/facts.jsonl").splitlines()), 99)
-                self.assertEqual(len(zipf.read("outputs/stage59/answers.jsonl").splitlines()), 24)
+                self.assertEqual(len(zipf.read("outputs/stage5_evidence/facts.jsonl").splitlines()), 99)
+                self.assertEqual(len(zipf.read("outputs/stage5_evidence/answers.jsonl").splitlines()), 24)
 
-    def test_archived_stage59_results(self):
-        folder = eg.ROOT / "outputs/stage59"
+    def test_archived_stage5_evidence_results(self):
+        folder = eg.ROOT / "outputs/stage5_evidence"
 
         def read(name):
             return (folder / name).read_text(encoding="utf-8")
@@ -135,17 +134,23 @@ class TestEvidenceGuided(unittest.TestCase):
         rows = [json.loads(line) for line in read("answers.jsonl").splitlines()]
         self.assertEqual([r["qid"] for r in rows], eg.IDS)
         candidates = {r["qid"]: r for r in rows}
-        with tempfile.TemporaryDirectory() as tmp:
-            for t in self.tasks:
-                r = candidates[t.qid]
-                eg.write(eg.checkpoint(Path(tmp), t), eg.as_json(r))
-                self.assertEqual(eg.load_done(Path(tmp), t), r)
-                self.assertEqual((r["selection_finish"], r["answer_finish"]), ("stop", "stop"))
-                self.assertEqual(len(r["selected"]), 8)
+        # Commit 2ee7600 preserves the exact pre-migration runner and its checkpoint signatures.
+        inputs = [[t.qid, t.question, t.context] for t in self.tasks]
+        self.assertEqual(eg.digest(eg.as_json(inputs)),
+                         "fd3c6234dfbfe4202e1b54c9c2e0f382e50d4d8c4a28099bf2ffd96c3070c8f7")
+        self.assertEqual(eg.digest(read("answers.jsonl")),
+                         "dfff2706887d5438919185947b55d42a64b1fa18bfc8937c13dde171b1515ba6")
+        for t in self.tasks:
+            r = candidates[t.qid]
+            self.assertEqual(r["context_sha256"], eg.digest(t.context))
+            self.assertEqual(r["selected"], eg.pick(r["selector_output"], eg.spans(t.context)))
+            self.assertEqual((r["selection_finish"], r["answer_finish"]), ("stop", "stop"))
+            self.assertLessEqual(r["answer_tokens"] + r["selection_tokens"], eg.BUDGET)
+            self.assertEqual(len(r["selected"]), 8)
 
         saved = json.loads(read("summary.json"))
         run = saved.pop("generation")
-        self.assertEqual(run["program_sha256"], eg.digest(Path(eg.__file__).read_text(encoding="utf-8")))
+        self.assertEqual(run["program_sha256"], "071fd04f38de337f5d34a55e15d7fe9acaf462e2d4f6e3eb83e52ef7b50c6257")
         self.assertEqual(run["calls"], 2 * len(rows))
         self.assertEqual(run["prompt_tokens"], sum(sum(r["prompt_tokens"]) for r in rows))
         self.assertEqual(run["completion_tokens"], sum(r["selection_tokens"] + r["answer_tokens"] for r in rows))
@@ -170,7 +175,7 @@ class TestEvidenceGuided(unittest.TestCase):
         for cell in code:
             compile(cell, "<notebook>", "exec")
         self.assertIn(eg.CODES, code[0])
-        self.assertTrue(nb == bundle.sync(copy.deepcopy(nb)), "Run stage5_bundle_evidence.py")
+        self.assertTrue(nb == bundle.sync(copy.deepcopy(nb)), "Run python -m src.stage5.bundle_evidence")
         self.assertIn(Path(eg.__file__).read_text(encoding="utf-8"), code[2])
 
     def test_packaged_notebook_check(self):
@@ -180,7 +185,7 @@ class TestEvidenceGuided(unittest.TestCase):
             tmp = Path(folder).as_posix()
             code[0] = (code[0].replace('MODE = "full"', 'MODE = "check"')
                        .replace('/kaggle/working', tmp + '/working')
-                       .replace('tempfile.mkdtemp(prefix="lm40_stage59_")', repr(tmp + '/snapshot')))
+                       .replace('tempfile.mkdtemp(prefix="lm40_stage5_evidence_")', repr(tmp + '/snapshot')))
             env = {}
             for cell in code:
                 exec(cell, env)

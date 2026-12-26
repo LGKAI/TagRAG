@@ -1,14 +1,11 @@
 """Independent checks of CV04 question-level resampling and paired swaps."""
 import itertools
-import sys
 import unittest
 from fractions import Fraction
-from pathlib import Path
 
 import numpy as np
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
-import stage5_significance as sig
+from src.stage5 import significance as sig
 
 
 def brute_force(rows):

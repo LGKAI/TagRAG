@@ -1,9 +1,8 @@
-"""Offline unit tests for Stage 4 evaluation pipeline (src/stage4_evaluate.py)."""
+"""Offline unit tests for Stage 4 evaluation pipeline (src/stage4/evaluate.py)."""
 
 from __future__ import annotations
 
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -11,10 +10,8 @@ from typing import Any
 
 # Ensure src is importable
 _ROOT = Path(__file__).resolve().parent.parent
-if str(_ROOT / "src") not in sys.path:
-    sys.path.insert(0, str(_ROOT / "src"))
 
-import stage4_evaluate as ev  # noqa: E402
+from src.stage4 import evaluate as ev
 
 
 class FakeJudgeClient:

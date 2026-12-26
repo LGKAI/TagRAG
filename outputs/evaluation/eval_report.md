@@ -1,4 +1,4 @@
-# Báo Cáo Đánh Giá Toàn Diện TagRAG (Stage 4 — Vi-HanNom-RAG)
+# Đánh giá các phương pháp trên CV04
 
 - **Thời điểm tổng hợp:** `2026-12-25 03:21:39`
 - **Phương pháp có sẵn:** `lightrag`, `naiverag`, `tagrag_full`, `tagrag_hybrid`, `tagrag_v1`, `tagrag_v2`, `tagrag_wo_chain`, `tagrag_wo_fusion`, `zeroshot`
@@ -59,11 +59,11 @@
 | Empowerment | 588 | 42.18% | 0.1126 |
 | Overall Winner | 588 | 42.18% | 0.1126 |
 
-## 3. Lớp 3 — Ứng viên Phân tích Định tính & Error Analysis
+## 3. Các câu cần đối chiếu với nguồn
 
-- **TagRAG thắng tuyệt đối NaiveRAG trên câu `CROSS`:** `1` ứng viên.
-- **NaiveRAG thắng tuyệt đối TagRAG (nghi ngờ Local-detail loss):** `1` ứng viên.
-- **TagRAG Full thắng tuyệt đối w/o Chain:** `4` ứng viên.
+- **Các câu TagRAG được chọn trước NaiveRAG ở nhóm `CROSS`:** `1` ứng viên.
+- **Các câu NaiveRAG được chọn trước TagRAG:** `1` ứng viên.
+- **Các câu Full được chọn trước bản bỏ chuỗi nhãn:** `4` ứng viên.
 - **Câu hỏi liên quan thực thể kiểm toán OCR-merge:** `15` câu.
 
 ### Ví dụ TagRAG thắng NaiveRAG (CROSS)

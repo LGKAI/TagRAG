@@ -4,19 +4,17 @@ from __future__ import annotations
 
 import json
 import re
-import sys
 import unittest
 from collections import Counter
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(ROOT / "src"))
 
-import stage0_build_extra_eval as bee  # noqa: E402
-import stage0_fetch_extra_data as fved  # noqa: E402
-import stage0_preprocess_corpus as corpus  # noqa: E402
-import stage0_build_eval_dataset as evaluation  # noqa: E402
-import stage4_evaluate as ev  # noqa: E402
+from src.stage0 import build_extra_eval as bee
+from src.stage0 import fetch_extra_data as fved
+from src.stage0 import preprocess_corpus as corpus
+from src.stage0 import build_eval_dataset as evaluation
+from src.stage4 import evaluate as ev
 
 
 class TestStage0CorpusAndEval(unittest.TestCase):

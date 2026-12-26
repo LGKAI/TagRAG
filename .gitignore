@@ -20,7 +20,7 @@ env/
 .env.local
 
 # Dữ liệu gốc nặng (PDF/PNG scan/OCR thô ~1.5 GB) — KHÔNG push lên GitHub
-# Chỉ commit các tập đã tiền xử lý nhẹ (processed, eval, extra) để cả nhóm pull về chạy thẳng Stage 1–6
+# Chỉ commit các tập đã tiền xử lý nhẹ (processed, eval, extra) để cả nhóm pull về chạy thẳng Stage 1–5
 data/*
 data/CV04/
 data/raw/
@@ -51,3 +51,6 @@ storage/
 # Chia sẻ toàn bộ kết quả thực nghiệm (JSON/JSONL/MD/biểu đồ), kể cả thư mục con
 !/outputs/
 !/outputs/**
+
+# Gói nộp cục bộ, gồm cả đầu vào CV04 ngoài Git
+/submission/

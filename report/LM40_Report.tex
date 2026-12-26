@@ -17,33 +17,23 @@
 \usepackage{graphicx,booktabs}
 \graphicspath{{assets/}}
 \usepackage{microtype}
-\raggedbottom
-\setlength{\parskip}{0pt}
-\setlength{\textfloatsep}{7pt plus 1pt minus 1pt}
-\setlength{\dbltextfloatsep}{7pt plus 1pt minus 1pt}
-\setlength{\floatsep}{5pt plus 1pt minus 1pt}
-\setlength{\abovecaptionskip}{3.5pt}
-\setlength{\belowcaptionskip}{0pt}
-\setlength{\bibsep}{0pt}
 \hypersetup{colorlinks=true,linkcolor=black,citecolor=black,urlcolor=[rgb]{0.05,0.26,0.44}}
 
 \title{Do Hierarchical Summaries Preserve Evidence?\\
 Evaluating TagRAG on Bilingual Sino-Vietnamese Classical Literature}
 \author{%
-  \makebox[\textwidth][c]{\normalsize\mdseries
-    Le Gia Khanh\qquad
-    Tran Trung Hieu\qquad
-    Pham Chan Khoa\qquad
-    Cai Hoang Bao Kin%
-  }\\[3pt]
-  {\normalsize\mdseries NLP Final Project LM40, University of Science, VNU-HCM, Ho Chi Minh City, Vietnam}%
+  \begin{tabular}{cccc}
+    \mdseries Lê Gia Khánh & \mdseries Trần Trung Hiếu & \mdseries Phạm Chấn Khoa & \mdseries Cái Hoàng Bảo Kin\\
+    \mdseries 24122005 & \mdseries 24122033 & \mdseries 24122038 & \mdseries 24122040
+  \end{tabular}\\
+  NLP Final Project LM40, University of Science, VNU-HCM, Ho Chi Minh City, Vietnam
 }
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-A summary can name a diplomat yet omit the year of a mission. We compare nine systems using Qwen3-4B on 84 Vietnamese questions about 544 classical works in CV04. Adding passages to TagRAG summaries raises lexical answer matches from 42 to 58 of 99 facts. Under stricter name and date checks, Hybrid matches 23 facts in context and retains 16 in answers, versus 9 and 6 for Full. None of eight paired tests reaches significance after Holm correction. An AI reviewer rates only 9 of 30 facts matched at both stages across three systems as complete. In a two-pass follow-up, shorter answers score higher on text similarity yet retain only 11 of 23 facts.
+Can retrieval preserve a name and the year of a mission across volumes? We compare nine systems on 84 Vietnamese questions about 544 classical works. Adding passages to TagRAG summaries raises lexical answer matches from 42 to 58 of 99 facts. With name and date checks, Hybrid retains 16 of 23 retrieved facts versus 6 of 9 for Full. No paired test survives Holm correction. A two-pass variant scores higher on text similarity yet retains only 11 of 23 facts.
 \end{abstract}
 
 \begin{figure*}[t]
@@ -54,22 +44,22 @@ A summary can name a diplomat yet omit the year of a mission. We compare nine sy
 \end{figure*}
 
 \section{Introduction}
-In Sino-Vietnamese anthologies, a poem, its author's biography, and philological notes often reside in separate volumes. A reader tracing diplomatic poetry needs cross-volume synthesis plus exact dates, names, and attributions. Hierarchical graph retrieval finds conceptual links despite low lexical overlap, yet compressing texts into summaries risks erasing verbatim evidence.
+A poem, its author's biography and the notes on its manuscript may appear in different volumes. A graph can connect these texts, but a summary may omit the very date or attribution a reader needs.
 
-We adapt TagRAG \citep{tao} to CV04 \citep{corpus}, our midterm corpus of classical poetry and prose. We compare nine systems with one generator and propose \emph{TagRAG-Hybrid}, which adds passages at inference time without rebuilding the graph. We track evidence from retrieval to generation, compare automatic scores with blind reviews, and test incremental indexing on VPO~04 and transfer to Vietnamese AI/NLP prose on EXT~01.
+We adapt TagRAG \citep{tao} to CV04 \citep{corpus}, our midterm corpus. Our \emph{TagRAG-Hybrid} adds passages at inference time without rebuilding the graph. We trace individual facts from retrieval to generation, compare metrics with blind reviews and test transfer to new literary and technical texts.
 
 \section{Problem Description}
-Given a Vietnamese question, a system retrieves context with a target budget of 3,200 tokens. A fixed generator has up to 768 tokens to connect relevant texts and preserve names, dates and qualifications in its Vietnamese answer.
+Given a Vietnamese question about CV04, retrieve evidence within a 3,200-token target and synthesize a Vietnamese answer in up to 768 tokens. Names, dates and attributions must survive compression.
 
 \textbf{Example (question 82, abridged).}
 \emph{Which writers in volumes 2 and 3 welcomed foreign envoys or served as envoys themselves, and on what occasions?}
-A complete answer distinguishes the two roles. Ngo Chan Luu composed a farewell lyric for Song envoy Ly Giac in 987 (VPO~02). Mac Dinh Chi travelled to the Yuan court as an envoy in 1308 (VPO~03).
+Ngô Chân Lưu composed a farewell lyric for Song envoy Lý Giác in 987 (VPO~02). Mạc Đĩnh Chi travelled to the Yuan court as an envoy in 1308 (VPO~03).
 
 \section{Related Work}
-Dense RAG \citep{lewis} retrieves local passages accurately but lacks global cross-book structure. LightRAG \citep{guo} builds entity--relation graphs at high LLM indexing cost. TagRAG \citep{tao} replaces community detection with a directed acyclic graph (DAG) of object tags and domain tag chains fused into reusable summaries. We retain its hierarchy, localize prompts and merging for Vietnamese, and add a passage path to test what summaries omit.
+Dense RAG \citep{lewis} retrieves passages by similarity. LightRAG \citep{guo} connects entities and relations. TagRAG \citep{tao} organizes object tags into domain chains and fuses them into summaries on a directed acyclic graph (DAG). We adapt its prompts and tag merging to Vietnamese and add a passage path.
 
 \section{Method}
-\textbf{Indexing.} Qwen3-4B extracts up to eight object tags per chunk and groups them into domain chains using Vietnamese prompts. We merge spelling variants, block 90 cycles and reuse unchanged summaries (Table~\ref{tab:index}). Across 5,066 edges, mean BGE-M3 \citep{m3} cosine similarity is 0.8101 for parent--child pairs and 0.6368 for 2,000 sampled non-edges.
+\textbf{Indexing.} Qwen3-4B extracts up to eight object tags per chunk and groups them into domain chains. We merge spelling variants, block 90 cycles and reuse unchanged summaries (Table~\ref{tab:index}). Mean BGE-M3 \citep{m3} cosine is .8101 for 5,066 edges and .6368 for 2,000 sampled non-edges.
 
 \textbf{Retrieval.} Full expands the top three domains ranked by BGE-M3 with their ancestors and children. Hybrid allocates 1,200 tokens to summaries and 2,000 to 1--3 passages (Figure~\ref{fig:arch}). Its estimated context averages 3,087 tokens and peaks at 3,236.
 
@@ -93,11 +83,11 @@ EXT~01 (AI) & 59 & 546 & --- & 0.40\\
 \end{table}
 
 \section{Experimental Setup}
-\textbf{Midterm corpus (CV04).} Our bilingual corpus \citep{corpus} covers \emph{Han Van Tinh Tuy} (VPO~01, 25 works), \emph{The Loai Tu Viet Nam Thoi Trung Dai} (VPO~02, 179), and \emph{Tho Van Ly--Tran, Vol.~II, Part~1} (VPO~03, 340). Its 9,557 aligned rows pair Classical Chinese with Sino-Vietnamese readings and literal and poetic translations. We made 12,199 edits against scans, removed 7,216 duplicate OCR lines and 1,481 headers, and combined texts with biographies and notes. The 129 documents yield 746 chunks (target 820 words, overlap 70).
+\textbf{Midterm corpus (CV04).} We aligned 9,557 rows of Classical Chinese, Sino-Vietnamese readings and Vietnamese translations from \emph{Hán văn tinh túy} (VPO~01, 25 works), \emph{Thể loại từ Việt Nam thời trung đại} (VPO~02, 179) and \emph{Thơ văn Lý--Trần} II.1 (VPO~03, 340). We made 12,199 corrections against scans and removed 7,216 duplicate OCR lines. With notes and biographies, 129 documents yield 746 chunks (820 words, 70 overlap).
 
-\textbf{Evaluation sets.} CV04 has 60 synthesis questions (Group~A) and 24 multi-fact questions (Group~B, six per book and six across books, 99 facts). We add 20 Wikisource stories from \emph{Truyen Ky Man Luc} (VPO~04) and index 12 Vietnamese Wikipedia articles on AI/NLP separately (EXT~01). Each extension adds four questions per group. We use all questions for evaluation without fine-tuning.
+\textbf{Evaluation sets.} CV04 has 60 synthesis questions (Group~A) and 24 multi-fact questions (Group~B, six per book and six across books, 99 facts). We add 20 \href{https://vi.wikisource.org/}{Wikisource} stories from \emph{Truyen Ky Man Luc} (VPO~04) and index 12 Vietnamese \href{https://vi.wikipedia.org/}{Wikipedia} articles on AI/NLP separately (EXT~01). Each extension adds four questions per group. We use no training or development split.
 
-\textbf{Systems.} All runs share Qwen3-4B \citep{qwen} (thinking off, 768-tok cap) via \href{https://github.com/vllm-project/vllm}{vLLM} on two Kaggle T4 GPUs. On CV04 we compare nine systems: Zero-shot, NaiveRAG (top-6 chunks), \href{https://github.com/HKUDS/LightRAG}{LightRAG} \citep{guo} (hybrid), TagRAG v1/v2/Full, two Full ablations (No chain, No fusion), and Hybrid (756 outputs, 0 errors). Extensions compare Zero-shot, NaiveRAG, Full, and Hybrid.
+\textbf{Systems.} All runs share Qwen3-4B \citep{qwen} (thinking off) via \href{https://github.com/vllm-project/vllm}{vLLM} on two Kaggle T4 GPUs. On CV04 we compare nine systems: Zero-shot, NaiveRAG (top-6 chunks), \href{https://github.com/HKUDS/LightRAG}{LightRAG} \citep{guo} (hybrid), TagRAG v1/v2/Full, two Full ablations (No chain, No fusion), and Hybrid (756 outputs, 0 errors). Extensions compare Zero-shot, NaiveRAG, Full, and Hybrid.
 
 \textbf{Automatic metrics.} On Group~B we measure ROUGE-L \citep{lin}, XLM-R-large BERTScore \citep{bert}, BGE-M3 cosine, and key-fact recall (KFR). Lexical KFR requires 45\% word overlap and half the numeric tokens, with 0.85 credit for accent-stripped word matches. Semantic KFR uses a cosine threshold of 0.72.
 
@@ -107,7 +97,7 @@ EXT~01 (AI) & 59 & 546 & --- & 0.40\\
 
 \textbf{Fact review.} An OpenAI assistant in Codex rated each fact in anonymized NaiveRAG, Full and Hybrid answers as complete, incomplete or incorrect (297 labels), then chose a winner or tie per question. One team member independently reviewed six stratified questions with sources (75 labels).
 
-\textbf{Paired analysis.} We resample 24 questions with replacement, keeping each question's facts and systems together. We recompute pooled rates in each of 10,000 draws (seed 42) and report individual 95\% percentile intervals. For exact two-sided tests we swap system labels within each question. Holm correction covers four strict measures against each of two baselines (Table~\ref{tab:paired}).
+\textbf{Paired analysis.} We bootstrap 24 questions with all their facts, recomputing pooled rates over 10,000 draws (seed 42) for 95\% percentile intervals. Exact two-sided tests swap labels within questions. We apply Holm correction to the eight tests in Table~\ref{tab:paired}.
 
 \begin{table}[t]
 \centering
@@ -140,11 +130,11 @@ No fusion & .1214 & .8365 & .7029 & 45 & \textbf{13} & 11\\\midrule
 
 \section{Results and Analysis}
 \subsection{Where does evidence disappear?}
-Adding passages to Full raises lexical hits from 34 to 73 in contexts and 42 to 58 in answers (Table~\ref{tab:metrics}). On question 61, Hybrid recovers the fire analogy and the account of banditry, raising answer hits from 2/5 to 5/5. Removing the chain or fusion alone adds seven or three hits to Full. Hybrid leads Full by 16.2 percentage points on lexical answer KFR (95\% CI [6.1, 26.0]) and NaiveRAG by 4.0 [$-8.1$, 14.3].
+Adding passages raises lexical hits from 34 to 73 in contexts and 42 to 58 in answers (Table~\ref{tab:metrics}). On question 61, Hybrid recovers the fire analogy and the account of banditry (5/5 versus 2/5). Hybrid leads Full by 16.2 percentage points on lexical answer KFR (95\% CI [6.1, 26.0]) and NaiveRAG by 4.0 [$-8.1$, 14.3].
 
-\textbf{Tracing strict matches.} On question 82, the digits \texttt{03} in \texttt{VPO\_03} satisfy half the numeric check. Full, NaiveRAG and Hybrid all omit Mac Dinh Chi and 1308 from both stages. Under strict scoring Hybrid matches 23 facts in context and 19 in answers. Only 16 overlap (Figure~\ref{fig:coverage}). We define retention as this overlap divided by context hits. Hybrid retains 16/23 (69.6\%), Full 6/9 (66.7\%) and NaiveRAG 8/21 (38.1\%).
+\textbf{Tracing strict matches.} On question 82, \texttt{03} in \texttt{VPO\_03} satisfies half the numeric check. Full, NaiveRAG and Hybrid omit Mạc Đĩnh Chi and 1308. We measure retention as the fraction of strict context hits also matched in answers (Figure~\ref{fig:coverage}). Hybrid retains 16/23, Full 6/9 and NaiveRAG 8/21.
 
-Scoring Hybrid's two inputs separately reveals 15 facts that only passages match, one that only summaries match and six that both match independently. One further fact requires the combined text. Hybrid retains nine of the 15 passage-only facts and all six matched by both components.
+Of Hybrid's 23 context hits, 15 come from passages alone, one from summaries alone and six from either input. One requires both. Answers retain nine of the 15 passage-only hits and all six found in either input.
 
 \begin{figure}[t]
 \centering
@@ -197,17 +187,17 @@ Strict & 9 & 2 & 18.2\% & 50\% & .267\\
 
 \textbf{Checking KFR against the reader.} Strict scoring cuts false positives from 33 to nine but misses two of four complete cases (Table~\ref{tab:reader}). Both misses concern question 68. The reader accepted \emph{Liễu chỉ}, also found in the processed text, where the reference says \emph{Liễu chi}.
 
-\textbf{Controlled substitutions.} We replaced the last word of each marked name with XYZ or changed one year at a time. Lexical KFR still accepted 324/324 name edits and 45/58 year edits. Strict KFR rejected all edits and accepted all 127 original facts. These synthetic checks test only the rules.
+\textbf{Controlled substitutions.} Lexical KFR accepts 324/324 altered names and 45/58 altered years in isolation. Strict KFR rejects all edits and accepts all 127 originals. This tests the rules only.
 
 \subsection{What do strict matches miss?}
-Across three systems, the AI rated 9 of 30 facts matched at both stages complete, 14 incomplete and seven incorrect. On question 62 Hybrid quotes a snake catcher who survived, then says all three generations died. On question 69 it repeats a summary's error by treating two title variants as separate works.
+The AI rated 9 of 30 facts matched at both stages complete, 14 incomplete and seven incorrect. On question 62 Hybrid quotes a survivor yet claims all three generations died. On question 69 it repeats a summary's error, treating title variants as separate works.
 
-Hybrid omits a name in six of seven facts matched only in context. On question 73 it drops both Tran Lieu and 1237. On question 71 it gives Phan Huy Ich's lifespan as 1733--1806 instead of 1751--1822.
+Six of Hybrid's seven context-only hits lose a name. Question 73 loses both Trần Liễu and 1237. On question 71 Hybrid gives Phan Huy Ích's lifespan as 1733--1806 instead of 1751--1822.
 
 \subsection{Does highlighting evidence help?}
-For each of the 24 Group~B questions, Qwen3-4B proposed evidence spans. We highlighted the first eight valid spans in the full Hybrid context for a second pass. Eight questions had additional proposals. Both passes shared 768 output tokens. With a new 300-word guideline, answers averaged 281 words versus 504 for Hybrid. This limits what we can attribute to highlighting.
+For Group~B, Qwen3-4B proposed spans, then answered with the first eight valid spans highlighted in each full Hybrid context. Both passes shared 768 output tokens. A new length instruction confounds this comparison (281 vs.\ 504 words on average).
 
-When we rescored both sets together, ROUGE-L rose from .1447 to .1566 and BERTScore from .8432 to .8555. Lexical hits fell from 58 to 45 and strict hits from 19 to 14 of 99 ($-5.1$ points, 95\% CI [$-10.8$, 0], exploratory $p=.1875$). The model retained 11 of 23 context hits, losing five and recovering none of the seven prior omissions. On question 62 it omitted both Confucius and Zilu despite their names appearing together in a highlighted span.
+Rescoring both sets, ROUGE-L rose from .1447 to .1566 and BERTScore from .8432 to .8555. Lexical hits fell from 58 to 45 and strict hits from 19 to 14 ($-5.1$ points, 95\% CI [$-10.8$, 0], exploratory $p=.1875$). Answers retained 11/23, losing five and recovering none. Question 62 omitted both Confucius and Zilu despite a highlight naming both.
 
 \subsection{Scaling, transfer, and OCR errors}
 Indexing took 4.32\,h for TagRAG and 11.35\,h for LightRAG. The 84 queries took 935\,s for Full, 614\,s for Hybrid and 3,398\,s for LightRAG. With 96.5\% reuse, adding VPO~04 took 0.70\,h. Hybrid ties Full on strict hits there and gains two on EXT~01 (Table~\ref{tab:extra}). Each extension has eight questions.
@@ -231,20 +221,18 @@ Hybrid & \textbf{.1234} & \textbf{15} & \textbf{9} & \textbf{.1849} & \textbf{12
 \label{tab:extra}
 \end{table}
 
-\textbf{OCR errors.} Stripping accents conflates \emph{Nguyễn Dữ} and \emph{Nguyễn Du}. An offline audit using document overlap and clean spellings blocks 7/178 merge rules and reverses 55/171 others. It detects one of three known collisions and fixes all five curated direction errors.
+\textbf{OCR errors.} Stripping accents conflates \emph{Nguyễn Dữ} and \emph{Nguyễn Du}. Checking document overlap and clean spellings catches one of three known collisions and fixes five of five reversed merges.
 
-In five of nine cases with diacritic variants, the same spelling occurs in the answer, context and source. Processed text alone cannot establish an OCR error.
+Five of nine diacritic variants persist from source to answer. Their origin remains unclear.
 
 \section{Conclusion and Future Work}
 Hybrid preserves more lexical detail than Full. Higher similarity after highlighting does not imply better fact retention. With one generator, one reader and 24 multi-fact questions, these results warrant a length-matched test on unseen questions.
 
 \section{Summary of the Proposed Method}
-Hybrid adds passages to a reusable summary graph at inference time. We pair context and answer matches by fact, then inspect discrepancies against source texts and independent reviews.
+Hybrid fills space left by graph summaries with source passages. We trace each fact across both inputs and the answer, then check errors against sources.
 
 \section{Data, Source Code and Notebooks}
 \href{https://github.com/LGKAI/TagRAG}{GitHub (LGKAI/TagRAG)} provides the data, code, notebooks and \href{https://github.com/LGKAI/TagRAG/tree/main/outputs/analysis}{CPU analyses}. The v1--v3 graphs are on \href{https://www.kaggle.com/datasets/phmchnkhoa/tagrag-artifacts-v1-v3}{Kaggle}.
 
-{\footnotesize
 \bibliography{assets/references}
-}
 \end{document}

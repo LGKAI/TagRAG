@@ -40,4 +40,4 @@ Chênh lệch ở khâu truy xuất so với Full vẫn còn. Chênh lệch ở 
 - Đây là phân tích thăm dò trên một bộ câu hỏi cố định. Các câu có thể dùng chung văn bản nguồn. Khoảng tin cậy phản ánh biến thiên khi lấy lại mẫu câu hỏi trong tập này, chưa bao quát thay đổi mô hình, lần sinh hoặc ngữ liệu.
 - Để kiểm tra cách lấy mẫu, mã tái tạo đúng hai KTC của KFR từ khóa trong báo cáo, từ 6,1 đến 26,0 điểm so với Full và từ −8,1 đến 14,3 điểm so với NaiveRAG. Hai kết quả này chỉ dùng để đối chiếu kỹ thuật.
 
-Từ thư mục gốc chạy `python -B src/stage5_significance.py`. [summary.json](summary.json) ghi kết quả và số lượt hợp lệ. [per_question.json](per_question.json) ghi từng hàng theo thứ tự tử số Hybrid, mẫu số Hybrid, tử số đối thủ, mẫu số đối thủ.
+Từ thư mục gốc chạy `python -B -m src.stage5.significance`. [summary.json](summary.json) ghi kết quả và số lượt hợp lệ. [per_question.json](per_question.json) ghi từng hàng theo thứ tự tử số Hybrid, mẫu số Hybrid, tử số đối thủ, mẫu số đối thủ.

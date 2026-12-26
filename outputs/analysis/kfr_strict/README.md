@@ -44,6 +44,6 @@ Cả hai lượt bỏ sót thuộc cụm 2 của `q_068`. NaiveRAG và Hybrid vi
 Từ thư mục gốc, chạy lệnh đầu để tạo lại kết quả. Lệnh thứ hai chạy cùng phép đo và đọc thêm phiếu Check6 cùng khóa giải mã trong `local/human_eval/check6/`. Chỉ số tổng hợp được ghi vào `check6.json` khi dùng tùy chọn này.
 
 ```bash
-python -B src/stage5_kfr_strict.py
-python -B src/stage5_kfr_strict.py --check6
+python -B -m src.stage5.kfr_strict
+python -B -m src.stage5.kfr_strict --check6
 ```

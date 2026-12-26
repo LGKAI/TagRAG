@@ -2,17 +2,14 @@
 
 from __future__ import annotations
 
-import sys
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT / "src") not in sys.path:
-    sys.path.insert(0, str(ROOT / "src"))
 
-import stage2_baseline_naiverag as naive  # noqa: E402
-import stage2_tagrag_infer as infer  # noqa: E402
-from llm_client import MockLLMClient  # noqa: E402
+from src.stage2 import baseline_naiverag as naive
+from src.stage2 import tagrag_infer as infer
+from src.common.llm_client import MockLLMClient
 
 
 class TestStage2InferenceAndBaselines(unittest.TestCase):

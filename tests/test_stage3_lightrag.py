@@ -4,16 +4,13 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 import tempfile
 import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT / "src") not in sys.path:
-    sys.path.insert(0, str(ROOT / "src"))
 
-import stage3_baseline_lightrag as lrag  # noqa: E402
+from src.stage3 import baseline_lightrag as lrag
 
 
 class TestStage3LightRAG(unittest.TestCase):

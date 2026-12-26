@@ -90,14 +90,14 @@ LightRAG cần 2.63 lần thời gian xây chỉ mục của Full. Ở bước t
 
 Thời gian index của v3 cộng dồn ba vòng. Hai biến thể dùng lại index của Full. Thời gian cả lô phụ thuộc số truy vấn chạy song song. TB và P95 đo độ trễ từng câu.
 
-## Các phiếu cần đọc ở Step 5.2
+## Đối chiếu một số câu hỏi
 
-- q_061 và q_082 · kiểm tra vì sao NaiveRAG khớp thêm ba ý ở mỗi câu.
+- q_061 và q_082 · NaiveRAG khớp nhiều hơn Full hai ý ở câu 61 và ít hơn ba ý ở câu 82.
 - q_075 · cả hai giám khảo ưu tiên NaiveRAG nhưng Full khớp nhiều hơn một ý theo từ khóa.
 - q_078 · kiểm tra bằng chứng Full bổ sung được khi mở rộng chuỗi nhãn.
 - q_007 · đối chiếu tên Nguyễn Du với văn bản gốc và nhật ký gộp nhãn.
 
-Các cặp có lựa chọn đối lập trực tiếp được liệt kê dưới đây. Ưu tiên q_080 vì hai cặp cùng bất đồng.
+Các phiếu dưới đây ghi nhận hai giám khảo chọn hai phương pháp khác nhau ở cả hai thứ tự trình bày.
 
 - q_058 · tagrag_full_vs_zeroshot · Qwen chọn tagrag_full, Aya chọn zeroshot.
 - q_077 · tagrag_full_vs_naiverag · Qwen chọn naiverag, Aya chọn tagrag_full.

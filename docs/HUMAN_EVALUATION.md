@@ -34,9 +34,7 @@ Mức đồng thuận cho thấy hai bên thường áp dụng tiêu chí giốn
 Trên máy đã lưu phiếu, chạy từ thư mục gốc để tính lại kết quả.
 
 ```powershell
-python -B -X utf8 src/compare_ai_human.py compare
+python -B -X utf8 -m src.stage4.compare_ai_human compare
 ```
 
-Phiếu gốc nằm ở `local/human_eval/check6/returned/CV04_Check6_final.json`. Tệp `private_key.json` cùng phiên cho biết thứ tự A/B/C. Cả hai được giữ trên máy người chấm. Bản tổng hợp `local/agreement.json` chỉ chứa kết quả đối chiếu.
-
-Trên máy mới, lệnh `python -B -X utf8 src/compare_ai_human.py prepare` tạo một phiên Check6 với thứ tự trả lời mới. Mở `local/human_eval/check6/Check6.html`, chấm và xuất phiếu vào thư mục `returned` của phiên đó. Lệnh compare cập nhật bản tổng hợp từ phiếu hiện tại.
+Phiếu đã chấm nằm ở `local/human_eval/check6/returned/CV04_Check6_final.json`. Tệp `private_key.json` lưu ánh xạ A/B/C cho từng câu. Lệnh `compare` dùng hai tệp này để tạo [bảng đối chiếu](../local/agreement.json). Lệnh `prepare` chỉ tạo phiên khi chưa có phiếu, nhằm tránh thay đổi thứ tự đáp án trong lượt đã lưu.

@@ -63,7 +63,7 @@ Giữ nguyên ngữ cảnh Hybrid và ngân sách sinh. Yêu cầu mô hình tr�
 
 ## Tái lập
 
-Chạy `python -B src/stage5_error_analysis.py` từ gốc repo với [dữ liệu bước 5.6](../evidence_retention/README.md). Mã tính lại KFR trên CPU và kiểm tra từng lượt với kết quả cũ. Nhãn người được phục dựng từ [bảng đồng thuận và các lượt bất đồng](../../../local/agreement.json) kết hợp với [phiếu AI](../../../local/ai_check/ai_review.json), rồi kiểm tra lại với [Check6](../kfr_strict/check6.json). Không gọi mô hình hay chấm thêm.
+Chạy `python -B -m src.stage5.error_analysis` từ gốc repo với [dữ liệu bước 5.6](../evidence_retention/README.md). Mã tính lại KFR trên CPU và kiểm tra từng lượt với kết quả cũ. Nhãn người được phục dựng từ [bảng đồng thuận và các lượt bất đồng](../../../local/agreement.json) kết hợp với [phiếu AI](../../../local/ai_check/ai_review.json), rồi kiểm tra lại với [Check6](../kfr_strict/check6.json). Không gọi mô hình hay chấm thêm.
 
 - [summary.json](summary.json) có số liệu theo tập và phương pháp. `cv04_focus` gộp ba phương pháp có đánh giá AI. Các nhóm có số đếm bằng 0 có thể vắng mặt.
 - [facts.jsonl](facts.jsonl) có 876 lượt. Lọc theo `scope`, `method`, `qid` và `fact` từ 1. `gaps` liệt kê tên hoặc năm thiếu trong câu trả lời, tách các mục đã có trong ngữ cảnh khỏi các mục vắng cả hai nơi. `variants` lưu dấu vết biến thể. `date_conflicts` lưu cặp năm. `ai` và `human` bằng null khi chưa chấm. Trường `*_check` dùng Strict KFR và `*_legacy` dùng KFR từ khóa.

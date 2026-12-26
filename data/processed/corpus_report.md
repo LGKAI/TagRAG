@@ -1,4 +1,4 @@
-# Báo Cáo Tiền Xử Lý Ngữ Liệu Vi-HanNom-RAG (Chuẩn Dóng Hàng CV04)
+# Tiền xử lý ngữ liệu Hán–Việt CV04
 
 ## 1. Kiến trúc tích hợp ngữ liệu
 - **Lớp song song 4 cột đã hiệu đính bản in (`04_dong_hang/VPO_0X_parallel.tsv`):** **9.557 dòng dóng hàng** trên **544 tác phẩm** (`12.199` bản sửa ô theo ảnh scan, `0` cờ lệch Hán–Âm, `0` dồn đoạn), trình bày sạch theo cấu trúc *Tiêu đề + Phiên âm Hán–Việt + Dịch nghĩa + Dịch thơ*.

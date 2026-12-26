@@ -13,8 +13,8 @@ import numpy as np
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 OUT = ROOT / "outputs"
-sys.path.insert(0, str(ROOT / "src"))
-from stage4_evaluate import score_key_fact_lexical
+sys.path.insert(0, str(ROOT))
+from src.stage4.evaluate import score_key_fact_lexical
 
 INK, BLUE, TEAL, RUST = "#172d44", "#2a5682", "#006861", "#9b4119"
 plt.rcParams.update({"font.family": "DejaVu Sans", "font.size": 8.5, "pdf.fonttype": 42,
