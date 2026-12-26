@@ -1,0 +1,48 @@
+{
+  "id": "7cfe0d1250184580b9527683736c0013",
+  "forms": {
+    "Check6": {
+      "token": "f383fc08865d404b865057209405cd16",
+      "mapping": {
+        "q_063": [
+          "naiverag",
+          "tagrag_full",
+          "tagrag_hybrid"
+        ],
+        "q_068": [
+          "tagrag_full",
+          "naiverag",
+          "tagrag_hybrid"
+        ],
+        "q_084": [
+          "naiverag",
+          "tagrag_hybrid",
+          "tagrag_full"
+        ],
+        "q_064": [
+          "tagrag_hybrid",
+          "tagrag_full",
+          "naiverag"
+        ],
+        "q_074": [
+          "tagrag_full",
+          "tagrag_hybrid",
+          "naiverag"
+        ],
+        "q_079": [
+          "tagrag_hybrid",
+          "naiverag",
+          "tagrag_full"
+        ]
+      }
+    }
+  },
+  "counts": {
+    "q_063": 5,
+    "q_068": 4,
+    "q_084": 4,
+    "q_064": 4,
+    "q_074": 4,
+    "q_079": 4
+  }
+}

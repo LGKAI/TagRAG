@@ -51,6 +51,3 @@ storage/
 # Chia sẻ toàn bộ kết quả thực nghiệm (JSON/JSONL/MD/biểu đồ), kể cả thư mục con
 !/outputs/
 !/outputs/**
-
-# Local blind assignments, private mapping, drafts and individual responses
-/local/human_eval/
