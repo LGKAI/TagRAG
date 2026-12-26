@@ -1,0 +1,83 @@
+{
+  "questions": 24,
+  "facts": 99,
+  "context_hits": 23,
+  "methods": {
+    "tagrag_hybrid": {
+      "rouge_l": 0.1447,
+      "lexical_hits": 58,
+      "strict_hits": 19,
+      "retained": 16,
+      "name_missing": 75,
+      "year_missing": 27,
+      "year_unlinked": 5,
+      "date_pair_conflict": 2,
+      "bertscore_f1": 0.8432
+    },
+    "tagrag_evidence": {
+      "rouge_l": 0.1566,
+      "lexical_hits": 45,
+      "strict_hits": 14,
+      "retained": 11,
+      "name_missing": 78,
+      "year_missing": 31,
+      "year_unlinked": 2,
+      "date_pair_conflict": 1,
+      "bertscore_f1": 0.8555
+    }
+  },
+  "exploratory_strict_answer": {
+    "delta_pp": -5.05051,
+    "ci95_pp": [
+      -10.78431,
+      0.0
+    ],
+    "undefined_bootstrap": 0,
+    "tagrag_evidence": [
+      14,
+      99
+    ],
+    "tagrag_hybrid": [
+      19,
+      99
+    ],
+    "active_questions": 6,
+    "valid_swaps": 64,
+    "undefined_swaps": 0,
+    "extreme_swaps": 12,
+    "p": 0.1875,
+    "draws": 10000,
+    "seed": 42,
+    "contrast": "evidence minus archived Hybrid"
+  },
+  "strict_gains": 1,
+  "strict_losses": 6,
+  "recovered_of_seven": 0,
+  "dropped_of_sixteen": 5,
+  "generation": {
+    "snapshot": "1ddf1c0b327b888d2e6a82f415ff5751df61c8a1",
+    "model": "Qwen/Qwen3-4B",
+    "packages": {
+      "torch": "2.9.0",
+      "transformers": "4.57.3",
+      "vllm": "0.11.2",
+      "numpy": "2.1.3",
+      "bert-score": "0.3.13"
+    },
+    "dtype": "float16",
+    "budget": 768,
+    "selector_limit": 64,
+    "seed": 42,
+    "enable_thinking": false,
+    "temperature": 0.6,
+    "top_p": 0.95,
+    "selection_temperature": 0.0,
+    "program_sha256": "071fd04f38de337f5d34a55e15d7fe9acaf462e2d4f6e3eb83e52ef7b50c6257",
+    "calls": 48,
+    "empty_selection": [],
+    "answer_at_limit": [],
+    "selector_at_limit": [],
+    "prompt_tokens": 179083,
+    "completion_tokens": 10007
+  }
+}

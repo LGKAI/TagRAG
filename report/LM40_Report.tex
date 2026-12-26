@@ -43,7 +43,7 @@ Evaluating TagRAG on Bilingual Sino-Vietnamese Classical Literature}
 \maketitle
 
 \begin{abstract}
-A summary can name a diplomat yet omit the year of a mission. We test whether adding passages to TagRAG summaries preserves such details. We compare nine systems using Qwen3-4B on 84 Vietnamese questions about 544 classical works in CV04. Across 99 reference facts, TagRAG-Hybrid raises lexical answer matches from 42 to 58 over TagRAG Full. Under stricter name and date checks, Hybrid matches 23 facts in context and retains 16 in answers, versus 9 and 6 for Full. The strongest difference is in retrieval, but none of eight paired tests reaches significance after Holm correction. Across three systems, an AI reviewer rates only 9 of 30 facts matched at both stages as complete. A six-question human check likewise shows that matching names and dates can miss factual errors.
+A summary can name a diplomat yet omit the year of a mission. We compare nine systems using Qwen3-4B on 84 Vietnamese questions about 544 classical works in CV04. Adding passages to TagRAG summaries raises lexical answer matches from 42 to 58 of 99 facts. Under stricter name and date checks, Hybrid matches 23 facts in context and retains 16 in answers, versus 9 and 6 for Full. None of eight paired tests reaches significance after Holm correction. An AI reviewer rates only 9 of 30 facts matched at both stages across three systems as complete. In a two-pass follow-up, shorter answers score higher on text similarity yet retain only 11 of 23 facts.
 \end{abstract}
 
 \begin{figure*}[t]
@@ -200,12 +200,17 @@ Strict & 9 & 2 & 18.2\% & 50\% & .267\\
 \textbf{Controlled substitutions.} We replaced the last word of each marked name with XYZ or changed one year at a time. Lexical KFR still accepted 324/324 name edits and 45/58 year edits. Strict KFR rejected all edits and accepted all 127 original facts. These synthetic checks test only the rules.
 
 \subsection{What do strict matches miss?}
-Of 30 cases matching at both stages across the three systems, the AI rated nine complete, 14 incomplete and seven incorrect. On question 62 Hybrid quotes a snake catcher who narrowly survived, then claims that all three generations died. On question 69 the retrieved summary treats two manuscript variants of a title as successive works. Hybrid repeats the error.
+Across three systems, the AI rated 9 of 30 facts matched at both stages complete, 14 incomplete and seven incorrect. On question 62 Hybrid quotes a snake catcher who survived, then says all three generations died. On question 69 it repeats a summary's error by treating two title variants as separate works.
 
-\textbf{Omissions and contradictions.} In six of the seven cases where only Hybrid's context matches, the answer omits a marked name. On question 73 the passage includes Tran Lieu and 1237, but the answer drops both. On question 71 Hybrid gives Phan Huy Ich's lifespan as 1733--1806. The source biography lists \mbox{1751--1822}. On question 74 Hybrid reports 49 poems and all three print years yet omits the editor's role. These cases illustrate why a reader must check the relationship between a claim and the cited evidence.
+Hybrid omits a name in six of seven facts matched only in context. On question 73 it drops both Tran Lieu and 1237. On question 71 it gives Phan Huy Ich's lifespan as 1733--1806 instead of 1751--1822.
+
+\subsection{Does highlighting evidence help?}
+For each of the 24 Group~B questions, Qwen3-4B proposed evidence spans. We highlighted the first eight valid spans in the full Hybrid context for a second pass. Eight questions had additional proposals. Both passes shared 768 output tokens. With a new 300-word guideline, answers averaged 281 words versus 504 for Hybrid. This limits what we can attribute to highlighting.
+
+When we rescored both sets together, ROUGE-L rose from .1447 to .1566 and BERTScore from .8432 to .8555. Lexical hits fell from 58 to 45 and strict hits from 19 to 14 of 99 ($-5.1$ points, 95\% CI [$-10.8$, 0], exploratory $p=.1875$). The model retained 11 of 23 context hits, losing five and recovering none of the seven prior omissions. On question 62 it omitted both Confucius and Zilu despite their names appearing together in a highlighted span.
 
 \subsection{Scaling, transfer, and OCR errors}
-Indexing took 4.32\,h for TagRAG and 11.35\,h for LightRAG. The 84 queries took 935\,s for Full, 614\,s for Hybrid and 3,398\,s for LightRAG. Adding VPO~04 took 0.70\,h with 96.5\% reuse (Table~\ref{tab:index}). Full and Hybrid tie at 9/16 strict hits on VPO~04. Hybrid matches 12/12 versus Full's 10/12 on EXT~01 (Table~\ref{tab:extra}). Qwen2.5 scores Hybrid at 62.5\% and 43.8\% against Full, respectively. Each extension has only eight questions.
+Indexing took 4.32\,h for TagRAG and 11.35\,h for LightRAG. The 84 queries took 935\,s for Full, 614\,s for Hybrid and 3,398\,s for LightRAG. With 96.5\% reuse, adding VPO~04 took 0.70\,h. Hybrid ties Full on strict hits there and gains two on EXT~01 (Table~\ref{tab:extra}). Each extension has eight questions.
 
 \begin{table}[t]
 \centering
@@ -226,18 +231,18 @@ Hybrid & \textbf{.1234} & \textbf{15} & \textbf{9} & \textbf{.1849} & \textbf{12
 \label{tab:extra}
 \end{table}
 
-\textbf{OCR errors.} Removing accents collapses \emph{Nguyễn Dữ}, author of \emph{Truyen Ky Man Luc}, and \emph{Nguyễn Du}, author of \emph{Truyen Kieu}. An offline audit using clean-volume spellings and document overlap blocks 7/178 diacritic rules and reverses 55/171 others. It detects one of three known collisions and corrects all five curated direction errors.
+\textbf{OCR errors.} Stripping accents conflates \emph{Nguyễn Dữ} and \emph{Nguyễn Du}. An offline audit using document overlap and clean spellings blocks 7/178 merge rules and reverses 55/171 others. It detects one of three known collisions and fixes all five curated direction errors.
 
-Across 297 reviewed cases we found nine answers with a name variant differing in diacritics. In five cases the variant also appears in the retrieved context and a source document. We cannot determine from processed text alone whether OCR introduced the discrepancy.
+In five of nine cases with diacritic variants, the same spelling occurs in the answer, context and source. Processed text alone cannot establish an OCR error.
 
 \section{Conclusion and Future Work}
-Hybrid preserves more lexical detail than Full on CV04. Strict retrieval gains are promising, but none of eight comparisons clears the adjusted 5\% threshold. One generator, one reader and only 24 multi-fact questions limit generalization. We plan to test whether linking each claim to a passage before generation reduces contradictions on unseen questions.
+Hybrid preserves more lexical detail than Full. Higher similarity after highlighting does not imply better fact retention. With one generator, one reader and 24 multi-fact questions, these results warrant a length-matched test on unseen questions.
 
 \section{Summary of the Proposed Method}
 Hybrid adds passages to a reusable summary graph at inference time. We pair context and answer matches by fact, then inspect discrepancies against source texts and independent reviews.
 
 \section{Data, Source Code and Notebooks}
-\href{https://github.com/LGKAI/TagRAG}{GitHub (LGKAI/TagRAG)} provides the data, code, six notebooks and \href{https://github.com/LGKAI/TagRAG/tree/main/outputs/analysis}{CPU analyses}. The v1--v3 graphs are on \href{https://www.kaggle.com/datasets/phmchnkhoa/tagrag-artifacts-v1-v3}{Kaggle}.
+\href{https://github.com/LGKAI/TagRAG}{GitHub (LGKAI/TagRAG)} provides the data, code, notebooks and \href{https://github.com/LGKAI/TagRAG/tree/main/outputs/analysis}{CPU analyses}. The v1--v3 graphs are on \href{https://www.kaggle.com/datasets/phmchnkhoa/tagrag-artifacts-v1-v3}{Kaggle}.
 
 {\footnotesize
 \bibliography{assets/references}

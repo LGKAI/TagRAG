@@ -81,6 +81,8 @@ Project1_TagRAG/
 │   ├── stage5_evidence_retention.py               # Bước 5.6: Ghép dữ kiện giữa ngữ cảnh và câu trả lời
 │   ├── stage5_significance.py                     # Bước 5.7: Bootstrap và kiểm định hoán vị theo câu hỏi
 │   ├── stage5_error_analysis.py                   # Bước 5.8: Truy vết lỗi và đối chiếu với AI, người chấm
+│   ├── stage5_evidence_guided.py                  # Bước 5.9: Chọn đoạn bằng chứng, sinh và chấm 24 câu CV04
+│   ├── stage5_bundle_evidence.py                  # Đồng bộ dữ liệu và mã vào notebook 5.9
 │   ├── stage5_audit_ocr_merges.py                 # Stage 5: Kiểm toán Context-Gated + Frequency-Guided OCR Merge
 │   ├── stage5_tagrag_hybrid.py                    # Stage 5: TagRAG-Hybrid (Summary + NaiveRAG Source Spans)
 │   ├── human_eval.py, human_eval.html             # Tạo phiếu Check6 trên máy cá nhân
@@ -96,13 +98,15 @@ Project1_TagRAG/
 │   ├── stage3_kaggle_lightrag_baseline.ipynb      # Kaggle T4 x2: Chạy LightRAG baseline (hỗ trợ resume)
 │   ├── stage4_kaggle_evaluation.ipynb             # Kaggle T4 x2: Đánh giá Lớp 1 + 2 Open-Weights Judges + Tổng hợp
 │   ├── stage5_kaggle_tagrag_hybrid.ipynb          # Kaggle T4 x2: Suy luận & chấm điểm TagRAG-Hybrid trên CV04
-│   └── stage5_kaggle_extra_experiments.ipynb      # Kaggle T4 x2: Kiểm chứng VPO_04 (v3->v4) & EXT_01 (đa miền)
+│   ├── stage5_kaggle_extra_experiments.ipynb      # Kaggle T4 x2: Kiểm chứng VPO_04 (v3->v4) & EXT_01 (đa miền)
+│   └── stage5_kaggle_evidence_guided.ipynb        # Bước 5.9: Qwen3-4B trên 24 ngữ cảnh Hybrid đã lưu
 ├── outputs/
 │   ├── graph/                                     # Đồ thị v1–v3, thống kê xây dựng và sơ đồ DAG
 │   ├── inference/                                 # Câu trả lời và thống kê 9 phương pháp trên CV04 (84 QA)
 │   ├── efficiency/                                # Bảng so sánh thời gian và chi phí (TagRAG vs LightRAG)
 │   ├── analysis/                                  # Bảng, biểu đồ (300 DPI), 6 case studies & kiểm toán OCR Merge
 │   ├── evaluation/                                # Báo cáo, điểm tự động Lớp 1 và 17 phiếu chấm LLM-as-a-Judge
+│   ├── stage59/                                   # Thí nghiệm chọn bằng chứng, 24 câu và 99 cụm dữ kiện CV04
 │   └── extra/                                     # Kết quả mở rộng VPO_04 (v3->v4, 96.53% reuse) & EXT_01 (AI/NLP)
 ├── report/                                        # Báo cáo ACL Short Paper 4 trang (LM40_Report.tex, LM40_Report.pdf và thư mục assets/)
 ├── docs/                                          # Bài báo gốc, hướng dẫn đề tài LM, OVERVIEW.md & TEAM_WORKFLOW.md
@@ -151,6 +155,12 @@ Chạy `python -B src/stage5_significance.py` với NumPy và dữ liệu bướ
 ### 5.8 · Phân tích lỗi
 
 Chạy `python -B src/stage5_error_analysis.py` với kết quả bước 5.6. Trong 30 lượt mà ngữ cảnh và câu trả lời của ba hệ thống chính đều đạt Strict KFR, AI đánh giá 9 lượt đủ, 14 lượt thiếu và 7 lượt sai. [Ví dụ đối chiếu văn bản CV04 và đánh giá của người chấm](outputs/analysis/error_analysis/README.md) · [Chi tiết từng lượt](outputs/analysis/error_analysis/facts.jsonl)
+
+### 5.9 · Sinh câu trả lời dựa trên bằng chứng
+
+Đã chạy đủ 24 câu nhóm B trên cùng ngữ cảnh Hybrid. Khi đánh dấu bằng chứng trước khi viết, ROUGE-L tăng từ 0,1447 lên 0,1566, nhưng Strict KFR giảm từ 19 xuống 14/99 và số cụm giữ được từ ngữ cảnh giảm từ 16 xuống 11/23. Chênh lệch Strict KFR chưa có ý nghĩa thống kê (p = 0,1875). Lời nhắc mới cũng yêu cầu trả lời ngắn hơn. Nhóm giữ Hybrid làm phương pháp chính và trình bày thí nghiệm này ở mục 6.4 của báo cáo. Xem [phân tích và dữ liệu 5.9](outputs/stage59/README.md).
+
+Nhập [notebook 5.9](notebooks/stage5_kaggle_evidence_guided.ipynb) vào Kaggle, chọn GPU T4 ×2, bật Internet và chạy tất cả các ô. Notebook có sẵn mã và dữ liệu. Qwen3-4B chọn các đoạn hỗ trợ trước khi trả lời, dùng chung giới hạn 768 token sinh cho cả hai lượt. [Hướng dẫn chạy thử, chạy tiếp và tải kết quả](docs/STAGE_5_9_KAGGLE.md).
 
 ### Đối chiếu AI và người chấm
 
